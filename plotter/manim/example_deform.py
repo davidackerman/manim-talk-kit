@@ -7,7 +7,7 @@ image, and on a volume.
 """
 
 import numpy as np
-from manim import DOWN, LEFT, RIGHT, UP, FadeIn, FadeOut, ImageMobject, LaggedStart, Line, Rectangle, Scene, Square, VGroup, VMobject
+from manim import DOWN, LEFT, RIGHT, UP, FadeIn, FadeOut, GrowFromPoint, ImageMobject, LaggedStart, Line, Rectangle, Scene, Square, VGroup, VMobject
 
 from scipy.ndimage import map_coordinates
 
@@ -194,30 +194,28 @@ class ExampleDeform(Scene):
         unit_ = W / fixed.shape[1]
         at = [(r_, c_) for r_ in range(30, 300, 60) for c_ in range(30, 480, 60)]
 
-        def arrows(part):
-            g = VGroup()
-            for r_, c_ in at:
-                tail = centre + RIGHT * (c_ * unit_ - W / 2) + UP * (H / 2 - r_ * unit_)
-                d = (RIGHT * by[1][r_, c_] + DOWN * by[0][r_, c_]) * unit_ * times * part
-                if np.linalg.norm(d) > 0.06:
-                    g.add(vector(tail, tail + d))
-            return g
-
-        drawn = arrows(1.0)
+        drawn = VGroup()
+        for r_, c_ in at:
+            tail = centre + RIGHT * (c_ * unit_ - W / 2) + UP * (H / 2 - r_ * unit_)
+            d = (RIGHT * by[1][r_, c_] + DOWN * by[0][r_, c_]) * unit_ * times
+            if np.linalg.norm(d) > 0.14:
+                drawn.add(vector(tail, tail + d))
         scale = number(f"arrows x {times}", 22, MUTED).move_to(side + DOWN * 0.6, aligned_edge=LEFT)
-        self.play(LaggedStart(*[FadeIn(a) for a in drawn], lag_ratio=0.04), FadeIn(scale), run_time=1.2)
+        self.play(*[GrowFromPoint(a, a[0].get_start()) for a in drawn], FadeIn(scale), run_time=1.3)
         self.wait(0.5)
 
         self.next_section("applied")
+        # the arrows stay where they are, fainter: the tissue is the thing to watch
+        self.play(drawn.animate.set_opacity(0.4), run_time=0.3)
         n = 30
         for k in range(1, n + 1):
-            part = 1 - k / n
-            self.remove(im, drawn, value)
-            (im, r), drawn = picture(part), arrows(part)
+            t = k / n
+            self.remove(im, value)
+            im, r = picture(1 - t * t * (3 - 2 * t))
             value = reading(r)
             self.add(im, box, drawn, value)
             self.wait(1 / 15)
-        self.play(FadeOut(scale), run_time=0.3)
+        self.play(FadeOut(scale), FadeOut(drawn), run_time=0.4)
         self.wait(0.6)
 
 
@@ -255,15 +253,13 @@ class ExampleDeform3D(Scene):
         times = 4
         starts = [(0, rr, cc) for rr in range(24, ny, 48) for cc in range(24, nx, 48)] + [(zz, 0, cc) for zz in (33, 66) for cc in range(24, nx, 48)] + [(zz, rr, nx - 1) for zz in (33, 66) for rr in range(24, ny, 48)]
 
-        def arrows(part):
-            g = VGroup()
-            for zz, rr, cc in starts:
-                f = by[:, zz, rr, cc] * times * part
-                tail = spot(zz, rr, cc)
-                head = spot(zz + f[0], rr + f[1], cc + f[2])
-                if np.linalg.norm(head - tail) > 0.07:
-                    g.add(vector(tail, head))
-            return g
+        drawn = VGroup()
+        for zz, rr, cc in starts:
+            f = by[:, zz, rr, cc] * times
+            tail = spot(zz, rr, cc)
+            head = spot(zz + f[0], rr + f[1], cc + f[2])
+            if np.linalg.norm(head - tail) > 0.14:
+                drawn.add(vector(tail, head, width=1.8 if zz == 0 else 1.4))  # thinner on the faces that lean away
 
         edges = box(w, h, d, at)
         key = VGroup(number("fixed", 22, FIXED), number("moving", 22, MOVING)).arrange(RIGHT, buff=0.35)
@@ -285,18 +281,18 @@ class ExampleDeform3D(Scene):
         self.wait(0.5)
 
         self.next_section("arrows, then applied")  # one press
-        drawn = arrows(1.0)
         scale = number(f"arrows x {times}", 22, MUTED).move_to(side + UP * 0.2, aligned_edge=LEFT)
-        self.play(LaggedStart(*[FadeIn(a) for a in drawn], lag_ratio=0.04), FadeIn(scale), run_time=1.2)
-        self.wait(0.7)
+        self.play(*[GrowFromPoint(a, a[0].get_start()) for a in drawn], FadeIn(scale), run_time=1.3)
+        self.wait(0.9)  # the arrows alone, before anything moves
+        self.play(drawn.animate.set_opacity(0.4), run_time=0.3)
         n = 36
         for k in range(1, n + 1):
             t = k / n
             part = 1 - t * t * (3 - 2 * t)
-            self.remove(picture, drawn, value)
-            (picture, score), drawn = faces(part), arrows(part)
+            self.remove(picture, value)
+            picture, score = faces(part)
             value = reading(score)
             self.add(picture, edges, drawn, value)
             self.wait(1 / 15)
-        self.play(FadeOut(scale), run_time=0.3)
+        self.play(FadeOut(scale), FadeOut(drawn), run_time=0.4)
         self.wait(0.6)

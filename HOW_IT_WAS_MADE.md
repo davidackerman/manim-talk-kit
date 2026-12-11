@@ -102,8 +102,9 @@ stay put on the shape as it bends.
 1. Show the two images, not lined up.
 2. Draw the displacement as arrows on a coarse grid. If they are drawn longer than they are,
    say by how much ("arrows x 4").
-3. Apply the deformation a part at a time (a run of saved pictures), shrinking the arrows with
-   it, and let one number follow along.
+3. Each arrow grows from its tail and then stays where it is, fainter, while the deformation is
+   applied a part at a time (a run of saved pictures). The tissue slides along the arrows, and
+   the number follows it.
 
 A deformed grid was tried and dropped: arrows say where things go, a bent grid does not.
 
@@ -135,7 +136,6 @@ keeping on made-up data. Each is a scene in `example_extra.py`.
 | **Slices and a measure of each** | A chart of one number per slice with a dashed threshold and hatching over the slices past it. Stepping through the slices swaps the picture and moves a dot and drop line on the chart. |
 | **A zoom that stays sharp** | The width in view shrinks by the same factor every frame, so the zoom looks steady. Far out, the whole image is averaged down. Close in, the part around the box exists four times finer, and the view blends to it before the coarse one runs out of pixels. A zoom is only as sharp as the finest level you have. |
 | **A volume, turning** | For each frame the volume is resampled at the new angle and the brightest value along each line of sight is kept. The box's corners go through the same rotation; the edges at the far corner are thin and grey. |
-| **Data bent into a shape** | Each pixel of the strip has two numbers: how far along and how far across. The path is blended from a straight line to the shape, and each frame every screen pixel finds its nearest point on the path and reads the strip there. |
 
 Not rebuilt here, but done the same way and worth knowing:
 

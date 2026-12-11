@@ -43,10 +43,8 @@ What the examples show, each a slide in the template deck and a scene you can co
 | ![A block, a window and a map of scores](plotter/deck/steps/search/step_01.png) | ![A slice beside a chart with a cursor](plotter/deck/steps/scroll/step_02.png) |
 | **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight, in a wire box |
 | ![A zoomed view of image data](plotter/deck/steps/zoom/step_02.png) | ![A volume in a wire box](plotter/deck/steps/turn/step_01.png) |
-| **Data bent into a shape**: a strip of image data becomes a question mark | **A deformation in 3-D**: arrows through the box's projection, then applied |
-| ![A question mark made of image data](plotter/deck/steps/morph/step_01.png) | ![A box of image data with arrows](plotter/deck/steps/deform3d/step_01.png) |
-| **A plot**: a curve in a tick-marked frame | **A waiting animation**: [earth_moon.svg](plotter/svg/earth_moon.svg) |
-| ![A curve in a plot frame](plotter/deck/steps/example/step_02.png) | ![Earth, Moon and a spacecraft](plotter/svg/earth_moon.svg) |
+| **A deformation in 3-D**: arrows through the box's projection, then applied | **A plot**: a curve in a tick-marked frame |
+| ![A box of image data with arrows](plotter/deck/steps/deform3d/step_01.png) | ![A curve in a plot frame](plotter/deck/steps/example/step_02.png) |
 
 [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) says how each kind is done.
 
@@ -130,7 +128,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | File | What it gives |
 |---|---|
 | `plot_look.py` | the palette; the two fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
-| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (the same arrow with a dark edge, for over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
+| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thinner arrow with a dark edge, for over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
 | `pictures.py` | image data: `two_colour()` (two images as magenta and green), `outlines()` (data as level lines), `unit()` (contrast for real data), `coarse()` (a lower resolution), and `tissue()`, `field()`, `warped()` and `moved()` (made-up nuclei and a made-up deformation to try a figure with), `nuclei()` and `render()` (the same nuclei drawn at any scale) |
@@ -138,7 +136,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | `example_schematic.py` | three stages whose results are kept, two steps |
 | `example_more.py` | `ExampleTimeline` (bars over a seconds axis), `ExampleSolid` (a slab cut into blocks that are pulled apart and hatched, then drawn as outlines), `ExampleVolume` (data on three faces, stepped through), `ExampleViewer` (a chunked dataset and a viewer that pans and zooms) |
 | `example_deform.py` | `ExampleDrawn` (drawn outlines, fixed solid and moving dashed: a rigid fit, a coarse solve and block fits in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
-| `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn`, `ExampleMorph` (the five kinds above) |
+| `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn` |
 | `render_steps.py` | renders a scene and writes what the deck plays: `step_00.png` (held before the first press), then `step_NN.mp4` and `step_NN.png` (the frame it ends on) for each step |
 
 Each `self.next_section("...")` in a scene starts a step.

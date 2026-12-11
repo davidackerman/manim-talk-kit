@@ -41,11 +41,20 @@ def link(tail, head, width: float = BOX, length: float = 0.21) -> VGroup:
     )
 
 
-def vector(tail, head, width: float = 2.5, length: float = 0.17, halo: float = 5.0) -> VGroup:
-    """An arrow for a displacement drawn over image data: the same head as ``link``, on a dark
-    copy of its own shaft, so that it shows on bright tissue."""
+def vector(tail, head, width: float = 1.8, halo: float = 2.0) -> VGroup:
+    """An arrow for a displacement drawn over image data: a thin shaft and a small solid head,
+    three long to one wide, on a dark copy of the shaft so that it shows on bright tissue.
+    Its first part is the dark shaft, so ``v[0].get_start()`` is the tail."""
     tail, head = np.asarray(tail, dtype=float), np.asarray(head, dtype=float)
-    return VGroup(Line(tail, head, stroke_width=width + halo, color="#000000"), *link(tail, head, width, length))
+    n = np.linalg.norm(head - tail)
+    u = (head - tail) / n
+    long_ = min(0.07 + 0.035 * width, 0.6 * n)
+    side = np.array([-u[1], u[0], 0]) * long_ / 6
+    return VGroup(
+        Line(tail, head, stroke_width=width + halo, color="#000000"),
+        Line(tail, head - u * long_ * 0.6, stroke_width=width, color=FG),
+        Polygon(head, head - u * long_ + side, head - u * long_ - side, stroke_width=0, fill_color=FG, fill_opacity=1),
+    )
 
 
 def chain(labels: list[str], widths: list[float], left: float, right: float, y: float, height: float = 0.7):

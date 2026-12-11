@@ -4,7 +4,6 @@
     python render_steps.py example_extra.py ExampleScroll ../deck/steps/scroll
     python render_steps.py example_extra.py ExampleZoom ../deck/steps/zoom
     python render_steps.py example_extra.py ExampleTurn ../deck/steps/turn
-    python render_steps.py example_extra.py ExampleMorph ../deck/steps/morph
 """
 
 import numpy as np
@@ -222,61 +221,3 @@ class ExampleTurn(Scene):
             self.add(*now)
             self.wait(1 / 15)
         self.wait(0.6)
-
-
-class ExampleMorph(Scene):
-    """A strip of image data bent into a question mark, the texture carried along with it."""
-
-    def construct(self):
-        Wc, Hc, wide, long_ = 900, 520, 54, 660
-        strip = two_colour(*(lambda f: (f, moved(f, 3.0)))(tissue((wide, long_), 170, radius=(6, 11), seed=12))).astype(np.float32)
-
-        def along(points, n):  # n points evenly spaced along a run of points
-            points = np.asarray(points, float)
-            d = np.r_[0, np.cumsum(np.hypot(*np.diff(points, axis=0).T))]
-            s = np.linspace(0, d[-1], n)
-            return np.c_[np.interp(s, d, points[:, 0]), np.interp(s, d, points[:, 1])]
-
-        cx, cy, r = 450.0, 185.0, 95.0
-        arc = [(cx + r * np.cos(t), cy + r * np.sin(t)) for t in np.linspace(np.pi, 2 * np.pi + np.pi / 3, 60)]
-        pieces = [  # the part of the strip (from, to, as fractions of its length), and the path it ends on
-            (0.00, 0.84, along(arc + [(cx, cy + 135), (cx, cy + 190)], 500)),
-            (0.84, 0.90, along([(cx, cy + 190), (cx, cy + 225)], 40)),  # the gap: fades as it bends
-            (0.90, 1.00, along([(cx, cy + 225), (cx, cy + 290)], 60)),  # the dot
-        ]
-        x0, y0 = (Wc - long_) / 2, Hc / 2
-        rows, cols = np.mgrid[0:Hc, 0:Wc]
-        where = np.c_[cols.ravel(), rows.ravel()].astype(float)
-
-        def bent(e):
-            out = np.zeros((Hc * Wc, 3), np.float32)
-            for i, (a, b, path) in enumerate(pieces):
-                s = np.linspace(a, b, len(path))
-                p = (1 - e) * np.c_[x0 + s * long_, np.full(len(s), y0)] + e * path
-                tangent = np.gradient(p, axis=0)
-                step = np.hypot(*tangent.T)
-                tangent /= step[:, None]
-                dist, idx = cKDTree(p).query(where)
-                rel = where - p[idx]
-                across = rel[:, 0] * -tangent[idx, 1] + rel[:, 1] * tangent[idx, 0]
-                ahead = (rel * tangent[idx]).sum(1)
-                ends = (idx == 0) | (idx == len(p) - 1)  # past either end of the piece there is nothing
-                ok = (np.abs(across) < wide / 2 - 1) & (dist < wide / 2) & ~(ends & (np.abs(ahead) > step[idx]))
-                col = np.clip((s[idx] + ahead / step[idx] * (s[1] - s[0])) * long_, 0, long_ - 1)[ok]
-                row = (across[ok] + wide / 2)
-                value = np.stack([map_coordinates(strip[..., ch], [row, col], order=1) for ch in range(3)], -1)
-                out[ok] = np.maximum(out[ok], value * ((1 - e) if i == 1 else 1))
-            return shown(np.clip(out, 0, 255).reshape(Hc, Wc, 3).astype(np.uint8), Wc / 100, Hc / 100, np.array([0.0, -1.3, 0.0]))
-
-        now = bent(0.0)
-        self.add(now)
-
-        self.next_section("bent")
-        n = 54
-        for f in range(1, n + 1):
-            self.remove(now)
-            t = f / n
-            now = bent(t * t * t * (t * (6 * t - 15) + 10))
-            self.add(now)
-            self.wait(1 / 15)
-        self.wait(0.8)

@@ -200,13 +200,6 @@ section canvas,section img.pick{display:block;border:3px solid #fff;background:#
 <aside hidden>manim/example_extra.py, ExampleTurn. The brightest value along each line of sight, recomputed for each frame.</aside>
 </section>
 
-<section id="morph" class="clipslide">
-<video class="clipimg" muted playsinline preload="auto"></video>
-<h2 class="steptitle">Data bent into a shape</h2>
-<p class="says"></p>
-<aside hidden>manim/example_extra.py, ExampleMorph. Each pixel is looked up by how far along and how far across the strip it is.</aside>
-</section>
-
 <section id="pick">
 <h2 style="font-size:44px;margin-bottom:22px">Buttons that switch the picture</h2>
 <img class="pick" id="pickimg" width="1100" height="619" src="steps/solid/step_01.png" alt="">
@@ -323,63 +316,60 @@ section canvas,section img.pick{display:block;border:3px solid #fff;background:#
 //   at    seconds into the step at which the caption appears (default: at once)
 const STEPS = {
   clip: [
-    {clip: 'steps/example/step_01.mp4?v=10', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
-    {clip: 'steps/example/step_02.mp4?v=10', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
+    {clip: 'steps/example/step_01.mp4?v=11', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
+    {clip: 'steps/example/step_02.mp4?v=11', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
   ],
   schematic: [
-    {clip: 'steps/schematic/step_01.mp4?v=10', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
-    {clip: 'steps/schematic/step_02.mp4?v=10', says: 'A new threshold. The slow stage does not run again.'},
+    {clip: 'steps/schematic/step_01.mp4?v=11', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
+    {clip: 'steps/schematic/step_02.mp4?v=11', says: 'A new threshold. The slow stage does not run again.'},
   ],
   timeline: [
-    {clip: 'steps/timeline/step_01.mp4?v=10', says: ''},
-    {clip: 'steps/timeline/step_02.mp4?v=10', says: ''},
-    {clip: 'steps/timeline/step_03.mp4?v=10', says: 'A step needs no caption when the picture says it.'},
+    {clip: 'steps/timeline/step_01.mp4?v=11', says: ''},
+    {clip: 'steps/timeline/step_02.mp4?v=11', says: ''},
+    {clip: 'steps/timeline/step_03.mp4?v=11', says: 'A step needs no caption when the picture says it.'},
   ],
   solid: [
-    {clip: 'steps/solid/step_01.mp4?v=10', says: 'Image data on the front, the top and the side.'},
-    {clip: 'steps/solid/step_02.mp4?v=10', says: 'Cut into blocks.'},
-    {clip: 'steps/solid/step_03.mp4?v=10', says: 'Pulled apart, each block shows its own three faces.'},
-    {clip: 'steps/solid/step_04.mp4?v=10', says: 'The blocks being worked on are hatched all over.'},
-    {clip: 'steps/solid/step_05.mp4?v=10', says: 'The same data, drawn as outlines.'},
+    {clip: 'steps/solid/step_01.mp4?v=11', says: 'Image data on the front, the top and the side.'},
+    {clip: 'steps/solid/step_02.mp4?v=11', says: 'Cut into blocks.'},
+    {clip: 'steps/solid/step_03.mp4?v=11', says: 'Pulled apart, each block shows its own three faces.'},
+    {clip: 'steps/solid/step_04.mp4?v=11', says: 'The blocks being worked on are hatched all over.'},
+    {clip: 'steps/solid/step_05.mp4?v=11', says: 'The same data, drawn as outlines.'},
   ],
   volume: [
-    {clip: 'steps/volume/step_01.mp4?v=10', says: ''},
-    {clip: 'steps/volume/step_02.mp4?v=10', says: 'Planes come off the front, one at a time.'},
+    {clip: 'steps/volume/step_01.mp4?v=11', says: ''},
+    {clip: 'steps/volume/step_02.mp4?v=11', says: 'Planes come off the front, one at a time.'},
   ],
   drawn: [
-    {clip: 'steps/drawn/step_01.mp4?v=10', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
+    {clip: 'steps/drawn/step_01.mp4?v=11', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
   ],
   deform: [
-    {clip: 'steps/deform/step_01.mp4?v=10', says: 'Two images that do not line up.'},
-    {clip: 'steps/deform/step_02.mp4?v=10', says: 'The deformation between them, as arrows.'},
-    {clip: 'steps/deform/step_03.mp4?v=10', says: 'Applied, a part at a time.'},
+    {clip: 'steps/deform/step_01.mp4?v=11', says: 'Two images that do not line up.'},
+    {clip: 'steps/deform/step_02.mp4?v=11', says: 'The deformation between them, as arrows.'},
+    {clip: 'steps/deform/step_03.mp4?v=11', says: 'Applied, a part at a time.'},
   ],
   search: [
-    {clip: 'steps/search/step_01.mp4?v=10', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
+    {clip: 'steps/search/step_01.mp4?v=11', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
   ],
   scroll: [
-    {clip: 'steps/scroll/step_01.mp4?v=10', says: 'One number per slice, a threshold, and the slices past it.'},
-    {clip: 'steps/scroll/step_02.mp4?v=10', says: 'The cursor follows the slice shown.'},
+    {clip: 'steps/scroll/step_01.mp4?v=11', says: 'One number per slice, a threshold, and the slices past it.'},
+    {clip: 'steps/scroll/step_02.mp4?v=11', says: 'The cursor follows the slice shown.'},
   ],
   zoom: [
-    {clip: 'steps/zoom/step_01.mp4?v=10', says: 'A box 100 pixels wide in an image of 1600.'},
-    {clip: 'steps/zoom/step_02.mp4?v=10', says: ''},
+    {clip: 'steps/zoom/step_01.mp4?v=11', says: 'A box 100 pixels wide in an image of 1600.'},
+    {clip: 'steps/zoom/step_02.mp4?v=11', says: ''},
   ],
   turn: [
-    {clip: 'steps/turn/step_01.mp4?v=10', says: ''},
-  ],
-  morph: [
-    {clip: 'steps/morph/step_01.mp4?v=10', says: ''},
+    {clip: 'steps/turn/step_01.mp4?v=11', says: ''},
   ],
   deform3d: [
-    {clip: 'steps/deform3d/step_01.mp4?v=10', says: 'Two volumes that do not line up.'},
-    {clip: 'steps/deform3d/step_02.mp4?v=10', says: 'Arrows in 3-D, then applied, in one press.'},
+    {clip: 'steps/deform3d/step_01.mp4?v=11', says: 'Two volumes that do not line up.'},
+    {clip: 'steps/deform3d/step_02.mp4?v=11', says: 'Arrows in 3-D, then applied, in one press.'},
   ],
   viewer: [
-    {clip: 'steps/viewer/step_01.mp4?v=10', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
-    {clip: 'steps/viewer/step_02.mp4?v=10', says: 'Each is asked for, computed, and kept.'},
-    {clip: 'steps/viewer/step_03.mp4?v=10', says: 'The view pans. Two chunks are new.', at: 1.2},
-    {clip: 'steps/viewer/step_04.mp4?v=10', says: 'The view zooms in. A finer level is computed.', at: 1.2},
+    {clip: 'steps/viewer/step_01.mp4?v=11', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
+    {clip: 'steps/viewer/step_02.mp4?v=11', says: 'Each is asked for, computed, and kept.'},
+    {clip: 'steps/viewer/step_03.mp4?v=11', says: 'The view pans. Two chunks are new.', at: 1.2},
+    {clip: 'steps/viewer/step_04.mp4?v=11', says: 'The view zooms in. A finer level is computed.', at: 1.2},
   ],
 };
 const LAST = 'end';  // id of the talk's last slide: the counter shows "n / its number"
