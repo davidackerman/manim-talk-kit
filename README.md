@@ -103,7 +103,7 @@ pointer is over it; give a slide the class `progress` to keep it on screen.
 Copy `plotter/deck/` and edit `index.html`. Each `<section>` is a slide; the file has one example
 of each kind:
 
-- a title slide (the deck opens black, and the first press brings it up);
+- a title slide;
 - lines that appear one press at a time (`class="frag"`);
 - a stepped clip (`class="clipslide"`, with its steps and captions listed in `STEPS` in the script);
 - two big numbers, a table, labelled rows;

@@ -61,8 +61,6 @@ video.demo{width:100%;flex:1;min-height:0;object-fit:contain}
 .frag.seen{visibility:inherit}
 
 /* the first press: the first slide fades up */
-#stage section.poweron{animation:poweron 1.2s ease-out both}
-@keyframes poweron{0%{opacity:0}100%{opacity:1}}
 
 /* things on a slide you can touch: buttons, sliders, a canvas. Selected is hatched, as everything "on" is. */
 .live{display:flex;align-items:center;gap:28px;margin-top:26px}
@@ -96,7 +94,7 @@ section canvas,section img.pick{display:block;border:3px solid #fff;background:#
 <h1>Talk title</h1>
 <p class="lead">One line that says what it is about</p>
 <p class="by">Your name &nbsp;·&nbsp; Group &nbsp;·&nbsp; Date</p>
-<aside hidden>The deck opens black. The first press brings this slide up.</aside>
+<aside hidden>The title is up as soon as the deck opens. Key p blacks the screen.</aside>
 </section>
 
 <section id="lines">
@@ -430,7 +428,7 @@ function enter() {
   document.querySelectorAll('video.demo').forEach(d => { d.pause(); try { d.currentTime = 0; } catch (e) {} });
   if (steps(i)) { started = false; show('hold'); } else { started = true; show(true); }
 }
-function power() { const s = S[i]; stage.classList.remove('off'); s.classList.add('poweron'); s.addEventListener('animationend', () => s.classList.remove('poweron'), {once: true}); }
+function power() { stage.classList.remove('off'); }
 function next() {
   if (stage.classList.contains('off')) { power(); return; }
   const sp = steps(i), dv = S[i].querySelector('video.demo');
@@ -482,7 +480,6 @@ tick();
 fit();
 { const h = location.hash.slice(1), q = S.findIndex(x => x.id === h); i = q >= 0 ? q : Math.max(0, Math.min(S.length - 1, (parseInt(h) || 1) - 1)); }
 enter();
-if (i === 0) stage.classList.add('off');
 
 // ---- things you can touch -------------------------------------------------------------------
 document.querySelectorAll('.live input').forEach(x => x.addEventListener('change', () => x.blur()));  // give the keys back

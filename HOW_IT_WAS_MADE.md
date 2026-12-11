@@ -326,5 +326,5 @@ speaker's consent wherever it is published, so no audio is in this folder.
 
 ## The title slide
 
-Least important, so last. The deck opens black. The first press fades the title up (`poweron` in
-the CSS, 1.2 s), with no flashing. `p` blacks the screen again at any time.
+Least important, so last. The title is on screen as soon as the deck opens, with no fade and no
+flashing. `p` blacks the screen at any time, and again brings it back.
