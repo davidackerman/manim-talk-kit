@@ -22,7 +22,10 @@ key press. No slides from any talk are in here, only the styles and the tools.
    video and saves the frame it ends on.
 3. The deck, one HTML file, plays one step per key press and holds on that frame, so the speaker
    sets the pace.
-4. The scenes were written by Claude Code from plain requests. [AGENTS.md](AGENTS.md) is what to
+4. A progress bar along the bottom edge is optional per slide. It shows how far the clip has
+   played, and dragging it scrolls through the clip, forward or back. Give a slide the class
+   `progress` to keep it on screen; without it the bar shows only when the pointer is over it.
+5. The scenes were written by Claude Code from plain requests. [AGENTS.md](AGENTS.md) is what to
    hand an agent so it does the same; [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) has the requests.
 
 ## The plotter look
@@ -61,7 +64,8 @@ What the examples show, each a slide in the template deck and a scene you can co
   and hatching a thinner one (1.5).
 - Nothing is filled. Shading is hatching, all at one slant (10° off vertical): drawn into a box it
   means "running now", inside an outline it means a filled object.
-- One arrowhead everywhere: solid, narrow, three long to one wide.
+- One arrowhead between boxes: solid, narrow, three long to one wide. Displacements over image
+  data are thin strokes with an open head.
 - Schematics: a row of named boxes joined by arrows, and under each box a small framed drawing of
   what that stage produces. Drawings are stand-ins made of plotter strokes (ovals as polygons,
   hatching), and the notes say so.
@@ -128,7 +132,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | File | What it gives |
 |---|---|
 | `plot_look.py` | the palette; the two fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
-| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thinner arrow with a dark edge, for over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
+| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thin open-headed arrow with a dark edge, for displacements over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
 | `pictures.py` | image data: `two_colour()` (two images as magenta and green), `outlines()` (data as level lines), `unit()` (contrast for real data), `coarse()` (a lower resolution), and `tissue()`, `field()`, `warped()` and `moved()` (made-up nuclei and a made-up deformation to try a figure with), `nuclei()` and `render()` (the same nuclei drawn at any scale) |

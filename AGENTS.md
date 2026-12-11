@@ -57,7 +57,9 @@ from pictures import *       # tissue, nuclei, render, field, warped, moved, uni
    where they agree. Never colour a line, a box or a word to make it stand out.
 3. Nothing is filled. Shading is hatching, 10° off vertical, from `hatch()`.
 4. Two line weights: 3 for boxes, arrows and frames; 1.5 for ticks, hatching and grid lines.
-5. One arrowhead: `link()` between boxes, `vector()` over image data.
+5. Two arrows: `link()` (solid narrow head) between boxes, `vector()` (thin, open head, dark edge)
+   for displacements over image data. Arrows grow from the tail, go faint, stay put while the
+   data moves, then fade out, all in one press.
 6. Two fonts: `name()` (Michroma) for names and titles, `number()` (Courier Prime) for numbers,
    units and captions.
 7. Curves are runs of straight strokes. Dashes are runs of the shape's own points.
@@ -110,7 +112,9 @@ Use these and nothing else for the same ideas.
 
 The template has one of each: lines that appear one per press (`class="frag"`), two big numbers,
 a table, labelled rows, a movie, buttons, a slider, a canvas. Copy the section and change the
-text. A slide with `class="progress"` keeps the seek bar on screen.
+text. The progress bar along the bottom is optional per slide: a slide with `class="progress"` keeps it
+on screen, and dragging it scrolls through the clip. Add it where the speaker may want to go back
+over part of a clip; leave it off elsewhere.
 
 ## Checks before you say it is done
 

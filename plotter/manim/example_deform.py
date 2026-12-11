@@ -189,7 +189,7 @@ class ExampleDeform(Scene):
         self.play(im.animate.set_opacity(1), FadeIn(key), FadeIn(label), FadeIn(value), run_time=1.0)
         self.wait(0.5)
 
-        self.next_section("the arrows")
+        self.next_section("arrows, then applied")  # one press, as the 3-D one
         times = 4  # arrows are drawn this many times their length, and the frame says so
         unit_ = W / fixed.shape[1]
         at = [(r_, c_) for r_ in range(30, 300, 60) for c_ in range(30, 480, 60)]
@@ -202,11 +202,9 @@ class ExampleDeform(Scene):
                 drawn.add(vector(tail, tail + d))
         scale = number(f"arrows x {times}", 22, MUTED).move_to(side + DOWN * 0.6, aligned_edge=LEFT)
         self.play(*[GrowFromPoint(a, a[0].get_start()) for a in drawn], FadeIn(scale), run_time=1.3)
-        self.wait(0.5)
-
-        self.next_section("applied")
+        self.wait(0.9)  # the arrows alone, before anything moves
         # the arrows stay where they are, fainter: the tissue is the thing to watch
-        self.play(drawn.animate.set_opacity(0.4), run_time=0.3)
+        self.play(drawn.animate.set_stroke(opacity=0.4), run_time=0.3)
         n = 30
         for k in range(1, n + 1):
             t = k / n
@@ -284,7 +282,7 @@ class ExampleDeform3D(Scene):
         scale = number(f"arrows x {times}", 22, MUTED).move_to(side + UP * 0.2, aligned_edge=LEFT)
         self.play(*[GrowFromPoint(a, a[0].get_start()) for a in drawn], FadeIn(scale), run_time=1.3)
         self.wait(0.9)  # the arrows alone, before anything moves
-        self.play(drawn.animate.set_opacity(0.4), run_time=0.3)
+        self.play(drawn.animate.set_stroke(opacity=0.4), run_time=0.3)
         n = 36
         for k in range(1, n + 1):
             t = k / n

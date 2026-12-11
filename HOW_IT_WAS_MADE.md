@@ -102,9 +102,9 @@ stay put on the shape as it bends.
 1. Show the two images, not lined up.
 2. Draw the displacement as arrows on a coarse grid. If they are drawn longer than they are,
    say by how much ("arrows x 4").
-3. Each arrow grows from its tail and then stays where it is, fainter, while the deformation is
-   applied a part at a time (a run of saved pictures). The tissue slides along the arrows, and
-   the number follows it.
+3. In the same press, each arrow grows from its tail, goes faint and stays where it is while
+   the deformation is applied a part at a time (a run of saved pictures). The tissue slides
+   along the arrows, the number follows it, and the arrows fade out at the end.
 
 A deformed grid was tried and dropped: arrows say where things go, a bent grid does not.
 

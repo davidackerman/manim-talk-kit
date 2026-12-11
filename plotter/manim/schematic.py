@@ -42,19 +42,19 @@ def link(tail, head, width: float = BOX, length: float = 0.21) -> VGroup:
 
 
 def vector(tail, head, width: float = 1.8, halo: float = 2.0) -> VGroup:
-    """An arrow for a displacement drawn over image data: a thin shaft and a small solid head,
-    three long to one wide, on a dark copy of the shaft so that it shows on bright tissue.
-    Its first part is the dark shaft, so ``v[0].get_start()`` is the tail."""
+    """An arrow for a displacement drawn over image data, as a plotter draws one: a stroke and an
+    open head of two short strokes, each over a dark copy of itself so that it shows on bright
+    tissue. Its first part starts at the tail: ``v[0].get_start()``."""
     tail, head = np.asarray(tail, dtype=float), np.asarray(head, dtype=float)
     n = np.linalg.norm(head - tail)
     u = (head - tail) / n
-    long_ = min(0.07 + 0.035 * width, 0.6 * n)
-    side = np.array([-u[1], u[0], 0]) * long_ / 6
-    return VGroup(
-        Line(tail, head, stroke_width=width + halo, color="#000000"),
-        Line(tail, head - u * long_ * 0.6, stroke_width=width, color=FG),
-        Polygon(head, head - u * long_ + side, head - u * long_ - side, stroke_width=0, fill_color=FG, fill_opacity=1),
-    )
+    barb = min(0.09 + 0.02 * width, 0.5 * n)
+    strokes = [(tail, head)]
+    for a in (150, -150):
+        c, s = np.cos(np.radians(a)), np.sin(np.radians(a))
+        strokes.append((head, head + barb * np.array([c * u[0] - s * u[1], s * u[0] + c * u[1], 0])))
+    return VGroup(*[Line(p, q, stroke_width=width + halo, color="#000000") for p, q in strokes],
+                  *[Line(p, q, stroke_width=width, color=FG) for p, q in strokes])
 
 
 def chain(labels: list[str], widths: list[float], left: float, right: float, y: float, height: float = 0.7):
