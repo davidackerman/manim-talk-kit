@@ -1,5 +1,5 @@
-"""A deformation shown two ways in the plotter look: as a drawing that stands in for data, and
-on image data. Both show the arrows first and then apply them.
+"""A deformation shown three ways in the plotter look: as a drawing that stands in for data, on an
+image, and on a volume.
 
     python render_steps.py example_deform.py ExampleDrawn ../deck/steps/drawn
     python render_steps.py example_deform.py ExampleDeform ../deck/steps/deform
@@ -7,92 +7,150 @@ on image data. Both show the arrows first and then apply them.
 """
 
 import numpy as np
-from manim import DOWN, LEFT, RIGHT, UP, Create, FadeIn, FadeOut, Group, ImageMobject, LaggedStart, Scene, ValueTracker, VGroup, VMobject, always_redraw, linear
+from manim import DOWN, LEFT, RIGHT, UP, FadeIn, FadeOut, ImageMobject, LaggedStart, Line, Rectangle, Scene, Square, VGroup, VMobject
 
 from scipy.ndimage import map_coordinates
 
 from pictures import *
 from plot_look import *
-from schematic import link
+from schematic import vector
 from solids import *
 
 
-def strokes(lines, color, width=3.0) -> VGroup:
-    """Runs of straight strokes, as a plotter draws: each an array of points."""
-    return VGroup(*[VMobject(stroke_color=color, stroke_width=width).set_points_as_corners([np.array([x, y, 0.0]) for x, y in ln]) for ln in lines])
+CENTRE = np.array([0.0, -1.4])  # of the fixed drawing
+LONG, HALF = 10.6, 0.56  # the band's length and half its thickness
+AS_FOUND = np.array([0.55, 2.15])  # where the moving drawing's middle starts, from the fixed one's; it is also turned half round
+CELL = 0.8
+VIEW = (-2.4, 2.4, -1.2, 1.2)  # where the blocks are fitted, about the fixed drawing's middle: left, right, bottom, top
+
+
+def drawing():
+    """An invented band of tissue: its outline (closed), jagged above and smooth below, and small
+    closed contours inside it. Each is an array of points."""
+    rng = np.random.default_rng(7)
+    u = np.linspace(0, 1, 620)
+    x = (u - 0.5) * LONG
+    mid = 0.42 * np.sin(2 * np.pi * (u * 1.15 + 0.08)) + 0.12 * np.sin(2 * np.pi * u * 2.6)
+    taper = (1 - np.abs(2 * u - 1) ** 10) ** 0.5  # round ends
+    knots = np.linspace(0, 1, 70)
+    ragged = np.interp(u, knots, rng.uniform(-0.09, 0.11, len(knots)))
+    upper = mid + (HALF * (1 + 0.18 * np.sin(2 * np.pi * u * 3.3)) + ragged) * taper
+    lower = mid - HALF * (1 + 0.12 * np.sin(2 * np.pi * (u * 2.1 + 0.3))) * taper
+    outline = np.concatenate([np.stack([x, upper], 1), np.stack([x, lower], 1)[::-1]]) + CENTRE
+    blobs = []
+    for i, ub in enumerate(np.linspace(0.07, 0.93, 17)):
+        ub += rng.uniform(-0.012, 0.012)
+        c = np.array([(ub - 0.5) * LONG, np.interp(ub, u, mid) + (0.22 if i % 2 else -0.2) + rng.uniform(-0.05, 0.05)]) + CENTRE
+        t = np.linspace(0, 2 * np.pi, 44, endpoint=False)
+        r = rng.uniform(0.12, 0.17) * (1 + 0.16 * np.sin(2 * t + rng.uniform(0, 6)) + 0.08 * np.sin(3 * t + rng.uniform(0, 6)))
+        blobs.append(c + np.stack([r * np.cos(t) * rng.uniform(1.0, 1.35), r * np.sin(t)], 1))
+    return outline, blobs
+
+
+def bends():
+    """Four displacements, the longest wave first, as functions of a point: what a coarse-to-fine
+    fit takes out, one after another."""
+    rng = np.random.default_rng(3)
+    out = []
+    for wave, size in ((9.0, 0.24), (5.0, 0.15), (2.8, 0.1), (1.7, 0.065)):
+        ph = rng.uniform(0, 2 * np.pi, 4)
+        out.append(lambda p, wave=wave, size=size, ph=ph: size * np.stack(
+            [0.55 * np.sin(2 * np.pi * p[:, 0] / wave + ph[0]) * np.cos(1.3 * p[:, 1] + ph[1]), np.sin(2 * np.pi * p[:, 0] / wave + ph[2]) * np.cos(0.9 * p[:, 1] + ph[3])], 1))
+    return out
+
+
+def strokes(pts, on=0, off=0, closed=True, width=3.0, color=FG) -> VMobject:
+    """A line through the points, solid, or in dashes of ``on`` points with ``off`` between. The
+    dashes are runs of the shape's own points, so they stay put on the shape as it bends."""
+    if closed:
+        pts = np.concatenate([pts, pts[:1]])
+    runs = [pts] if not on else [pts[i : i + on + 1] for i in range(0, len(pts) - 1, on + off)]
+    m = VMobject(stroke_color=color, stroke_width=width)
+    for run in runs:
+        if len(run) > 1:
+            run = np.concatenate([run, np.zeros((len(run), 1))], 1)
+            m.start_new_path(run[0])
+            m.add_points_as_corners(run[1:])
+    return m
 
 
 class ExampleDrawn(Scene):
-    """No data: a drawing stands in for it. One shape is fixed; a second copy is turned, shifted
-    and bent. It settles onto the first in one press: the turn comes out, then the bend, with arrows for the bend."""
+    """No data: two drawn outlines of the same band, the fixed one solid and the moving one dashed.
+    In one press the moving one turns and shifts as a stiff piece, bends in four stages from coarse
+    to fine, and its small contours settle block by block from the middle of the view outward."""
 
     def construct(self):
-        centre = np.array([0.0, -0.8, 0.0])
-        box = frame(9.0, 4.6).move_to(centre)
+        outline, blobs = drawing()
+        waves = bends()
+        rng = np.random.default_rng(11)
+        off = [rng.uniform(0.1, 0.14) * np.array([np.cos(a), np.sin(a)]) for a in rng.uniform(0, 2 * np.pi, len(blobs))]  # each small contour's own misfit
+        state = {"turn": 1.0, "bend": [1.0] * 4, "off": [1.0] * len(blobs)}
 
-        # the drawing: an outline, three ovals inside it, one of them hatched
-        def edge(t):
-            return 1.75 + 0.22 * np.sin(3 * t + 0.4) + 0.12 * np.sin(5 * t)
+        def moved_(pts, extra=0.0):
+            q = pts + sum(w * f(pts) for w, f in zip(state["bend"], waves)) + extra
+            a = state["turn"] * np.pi
+            R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+            return (q - CENTRE) @ R.T + CENTRE + state["turn"] * AS_FOUND
 
-        turn = np.linspace(0, 2 * np.pi, 49)
-        lines = [np.c_[1.25 * edge(turn) * np.cos(turn), edge(turn) * np.sin(turn)]]
-        for cx, cy, a, b in [(-1.0, 0.45, 0.5, 0.36), (0.75, 0.55, 0.42, 0.3), (0.1, -0.7, 0.62, 0.34)]:
-            t = np.linspace(0, 2 * np.pi, 15)
-            lines.append(np.c_[cx + a * np.cos(t), cy + b * np.sin(t)])
-        for x in np.linspace(-0.4, 0.6, 7):  # hatching in the third oval, 10 degrees off vertical
-            half = 0.34 * np.sqrt(max(0.0, 1 - ((x - 0.1) / 0.62) ** 2)) * 0.85
-            lines.append(np.array([[x - 0.176 * half, -0.7 - half], [x + 0.176 * half, -0.7 + half]]))
-        lines = [np.c_[np.interp(np.linspace(0, 1, 4 * len(ln)), np.linspace(0, 1, len(ln)), ln[:, 0]),
-                       np.interp(np.linspace(0, 1, 4 * len(ln)), np.linspace(0, 1, len(ln)), ln[:, 1])] for ln in lines]  # more points, so a stroke can bend
+        def moving():
+            return VGroup(strokes(moved_(outline), 6, 4, width=2.6), *[strokes(moved_(b, s * d), 3, 2, width=2.6) for b, s, d in zip(blobs, state["off"], off)])
 
-        def bend(p):  # the deformation, in screen units
-            return np.c_[0.38 * np.sin(1.3 * p[:, 1] + 0.5), 0.32 * np.sin(1.1 * p[:, 0])]
-
-        rigid, bent = ValueTracker(1.0), ValueTracker(1.0)  # how much of the turn and of the bend is left
-
-        def placed(p):
-            q = p + bent.get_value() * bend(p)
-            a = np.radians(14) * rigid.get_value()
-            q = q @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
-            return q + rigid.get_value() * np.array([0.9, 0.35]) + centre[:2]
-
-        fixed = strokes([ln + centre[:2] for ln in lines], FIXED)
-        moving = always_redraw(lambda: strokes([placed(ln) for ln in lines], MOVING))
-        key = VGroup(number("fixed", 22, FIXED), number("moving", 22, MOVING)).arrange(RIGHT, buff=0.35)
-        key.next_to(box, DOWN, buff=0.3).align_to(box, LEFT)
-        self.add(box, fixed, key[0])
-
-        self.next_section("a second copy")
-        self.play(LaggedStart(*[Create(m) for m in strokes([placed(ln) for ln in lines], MOVING)], lag_ratio=0.1), FadeIn(key[1]), run_time=1.6)
-        self.clear()
-        self.add(box, fixed, moving, key)
-        self.wait(0.4)
-
-        self.next_section("settled")  # one press: the turn comes out, and the bend follows before the turn has finished
-        grid = np.array([[x, y] for y in np.arange(-1.4, 1.5, 0.7) for x in np.arange(-2.0, 2.1, 0.8)])
-        grid = grid[np.hypot(grid[:, 0] / 1.25, grid[:, 1]) < edge(np.arctan2(grid[:, 1], grid[:, 0] / 1.25)) - 0.15]
-
-        def arrows():  # the bend that is left, once the turn is nearly out
-            g = VGroup()
-            fade = float(np.clip((0.25 - rigid.get_value()) / 0.25, 0, 1))
-            for p, d in zip(grid, bent.get_value() * bend(grid)):
-                if fade > 0 and np.hypot(*d) > 0.06:
-                    g.add(link(np.array([*(p + d + centre[:2]), 0.0]), np.array([*(p + centre[:2]), 0.0]), width=2.0, length=0.13).set_opacity(fade))
-            return g
+        fixed = VGroup(strokes(outline), *[strokes(b, width=2.4) for b in blobs])
+        key = VGroup()
+        for i, (word, dash) in enumerate((("moving", True), ("fixed", False))):
+            w = number(word, 22)
+            w.move_to(RIGHT * (5.6 - w.width / 2 - i * 3.1) + UP * -3.45)
+            a = w.get_left() + LEFT * 0.95
+            key.add(w, strokes(np.linspace(a[:2], a[:2] + [0.75, 0], 16), *((3, 2) if dash else (0, 0)), closed=False, width=2.6 if dash else 3.0))
+        now = moving()
+        self.add(fixed, now, key)
 
         def ease(x):
             x = float(np.clip(x, 0, 1))
-            return x * x * (3 - 2 * x)
+            return x * x * x * (x * (6 * x - 15) + 10)
 
-        t = ValueTracker(0.0)
-        rigid.add_updater(lambda m: m.set_value(1 - ease(t.get_value() / 0.55)))
-        bent.add_updater(lambda m: m.set_value(1 - ease((t.get_value() - 0.4) / 0.6)))
-        live = always_redraw(arrows)
-        self.add(rigid, bent, live)
-        self.play(t.animate.set_value(1.0), run_time=4.5, rate_func=linear)
-        self.remove(live, moving)
-        self.add(strokes([ln + centre[:2] for ln in lines], FG))  # where the two agree, the line is white
-        self.wait(0.6)
+        x0, x1, y0, y1 = VIEW[0] + CENTRE[0], VIEW[1] + CENTRE[0], VIEW[2] + CENTRE[1], VIEW[3] + CENTRE[1]
+        grid = VGroup(*[Line([x, y0, 0], [x, y1, 0], stroke_width=1.5, color=MUTED) for x in np.arange(x0 + CELL, x1 - 1e-6, CELL)],
+                      *[Line([x0, y, 0], [x1, y, 0], stroke_width=1.5, color=MUTED) for y in np.arange(y0 + CELL, y1 - 1e-6, CELL)],
+                      Rectangle(width=x1 - x0, height=y1 - y0, stroke_width=2.5, stroke_color=FG).move_to([(x0 + x1) / 2, (y0 + y1) / 2, 0]))
+        cols, rows = int(round((x1 - x0) / CELL)), int(round((y1 - y0) / CELL))
+        cells = sorted(((r, c) for r in range(rows) for c in range(cols)), key=lambda rc: (abs(rc[1] - (cols - 1) / 2) + abs(rc[0] - (rows - 1) / 2), rc))  # from the middle outward
+        centres = [b.mean(0) for b in blobs]
+        inside = [[i for i, p in enumerate(centres) if (p >= [x0 + c * CELL, y0 + r * CELL]).all() and (p < [x0 + (c + 1) * CELL, y0 + (r + 1) * CELL]).all()] for r, c in cells]
+        words = {k: name(k, 24).move_to(LEFT * 5.6 + UP * -3.4, aligned_edge=LEFT) for k in ("rigid fit", "coarse solve", "block fits")}
+
+        self.next_section("registered")  # one press: each stage starts before the one before it has finished
+        seconds, word, mark = 10.0, None, None
+        n = int(seconds * 15)
+        for f in range(1, n + 1):
+            t = f / n
+            state["turn"] = 1 - ease(t / 0.36)
+            for k in range(4):
+                state["bend"][k] = 1 - ease((t - 0.30 - 0.09 * k) / 0.17)
+            at = (t - 0.74) / 0.24 * len(cells)  # which block is being fitted, as a number that runs through them
+            for j, members in enumerate(inside):
+                for i in members:
+                    state["off"][i] = 1 - ease(at - j)
+            want = "rigid fit" if t < 0.33 else "coarse solve" if t < 0.72 else "block fits"
+            if want != word:
+                if word:
+                    self.remove(words[word])
+                word = want
+                self.add(words[word])
+            if t >= 0.70 and grid not in self.mobjects:
+                self.add(grid)
+            if mark is not None:
+                self.remove(mark)
+                mark = None
+            if 0 <= at < len(cells):
+                r, c = cells[int(at)]
+                mark = Square(CELL, stroke_width=3.5, stroke_color=FG).move_to([x0 + (c + 0.5) * CELL, y0 + (r + 0.5) * CELL, 0])
+                self.add(mark)
+            self.remove(now)
+            now = moving()
+            self.add(now)
+            self.wait(1 / 15)
+        self.wait(0.8)
 
 
 class ExampleDeform(Scene):
@@ -142,7 +200,7 @@ class ExampleDeform(Scene):
                 tail = centre + RIGHT * (c_ * unit_ - W / 2) + UP * (H / 2 - r_ * unit_)
                 d = (RIGHT * by[1][r_, c_] + DOWN * by[0][r_, c_]) * unit_ * times * part
                 if np.linalg.norm(d) > 0.06:
-                    g.add(link(tail, tail + d, width=2.5, length=0.17))
+                    g.add(vector(tail, tail + d))
             return g
 
         drawn = arrows(1.0)
@@ -204,7 +262,7 @@ class ExampleDeform3D(Scene):
                 tail = spot(zz, rr, cc)
                 head = spot(zz + f[0], rr + f[1], cc + f[2])
                 if np.linalg.norm(head - tail) > 0.07:
-                    g.add(link(tail, head, width=2.5, length=0.17))
+                    g.add(vector(tail, head))
             return g
 
         edges = box(w, h, d, at)

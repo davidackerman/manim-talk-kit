@@ -81,11 +81,21 @@ line up), so the folder holds no one's data.
 
 ## Drawings in place of data, and deformations
 
-Some steps are clearer without data. `ExampleDrawn` has none: a shape is a list of points joined
-by straight strokes, and a transform is a function applied to the points. Two numbers say how
-much of the turn and how much of the bend are left; animating a number redraws the strokes. The
-shape that moves is green and the one that stays is magenta, as for images, and where they end
-up on top of each other the line is white.
+Some steps are clearer without data. `ExampleDrawn` has none, and no colour either. It is the
+talk's registration drawing: an invented band of tissue, jagged above and smooth below, with
+small closed contours inside. The fixed one is a solid line and the moving one is dashed. A
+shape is a list of points joined by straight strokes, and a transform is a function applied to
+the points, so the drawing is made again for every frame.
+
+- **Rigid fit:** the moving drawing starts turned half round and off to one side, and comes
+  over as one stiff piece.
+- **Coarse solve:** four bends are taken out, the longest wave first.
+- **Block fits:** a grid appears over the view, and the small contours settle one block at a
+  time, from the middle outward. Outside the view they stay slightly off.
+
+It runs in one press, each stage starting before the last has finished, with the stage's name
+at the lower left. The dashes are runs of the shape's own points and not a dash pattern, so they
+stay put on the shape as it bends.
 
 `ExampleDeform` is the same on images. The order is always arrows first, then the result:
 
@@ -97,8 +107,7 @@ up on top of each other the line is white.
 
 A deformed grid was tried and dropped: arrows say where things go, a bent grid does not.
 
-One press or several: `ExampleDrawn` settles in one press, the turn coming out first and the bend
-following before the turn has finished, as the talk's did. `ExampleDeform` gives each stage its own
+One press or several: `ExampleDrawn` runs in one press. `ExampleDeform` gives each stage its own
 press. Use one press when the stages are not each worth a sentence.
 
 `ExampleDeform3D` is the same on a volume. The three faces are slices of a real 3-D array, read

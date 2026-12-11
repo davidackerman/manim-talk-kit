@@ -1,4 +1,4 @@
-# presentation-styles
+# manim-plotter-slides
 
 Looks and methods for talks: animations made with [Manim](https://www.manim.community/) (the
 library behind 3Blue1Brown's videos), played in a slide deck that is one HTML file, one step per
@@ -8,7 +8,20 @@ key press. No slides from any talk are in here, only the styles and the tools.
 |---|---|
 | [`plotter/`](plotter/) | The look with code and a template deck: white line drawings on black, as a 1960s computer plot. Colour only in image data. |
 | [LOOKS.md](LOOKS.md) | The plotter look beside the earlier ones, with pictures and palettes, and how to make a new one. |
+| [AGENTS.md](AGENTS.md) | Instructions a coding agent can follow to make a clip or a deck in this look: where to start, the rules, the steps, the checks, and requests that work. |
 | [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) | Tools, how each kind of figure is done, timing a clip to what is said, the deck's controls, and the requests given to Claude Code. |
+
+## How it works
+
+1. An animation is a [Manim](https://www.manim.community/) scene: Python that says what is drawn and
+   what moves. The helpers in `plotter/manim` give every scene the same colours, fonts, arrows and
+   hatching, so a scene only says what happens.
+2. A scene is cut into steps (`self.next_section`). `render_steps.py` renders each step to a short
+   video and saves the frame it ends on.
+3. The deck, one HTML file, plays one step per key press and holds on that frame, so the speaker
+   sets the pace.
+4. The scenes were written by Claude Code from plain requests. [AGENTS.md](AGENTS.md) is what to
+   hand an agent so it does the same; [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) has the requests.
 
 ## The plotter look
 
@@ -22,8 +35,8 @@ What the examples show, each a slide in the template deck and a scene you can co
 | ![Image data on three faces of a box](plotter/deck/steps/volume/step_01.png) | ![A slab of image data cut into blocks](plotter/deck/steps/solid/step_04.png) |
 | **Outlines**: the same data drawn as a plotter would | **A timing graph**: spans of time as hatched bars |
 | ![Image data as level lines](plotter/deck/steps/solid/step_05.png) | ![Hatched bars over a seconds axis](plotter/deck/steps/timeline/step_03.png) |
-| **A drawing in place of data**: strokes that are turned, shifted and bent | **A deformation on data**: arrows first, then applied, with a number that follows it |
-| ![Two drawn shapes and arrows between them](plotter/deck/steps/drawn/step_03.png) | ![Image data with displacement arrows](plotter/deck/steps/deform/step_02.png) |
+| **A drawing in place of data**: a dashed outline settling onto a solid one | **A deformation on data**: arrows first, then applied, with a number that follows it |
+| ![A dashed outline over a solid one, with a grid of blocks](plotter/deck/steps/drawn/step_01.png) | ![Image data with displacement arrows](plotter/deck/steps/deform/step_02.png) |
 | **A search**: every offset scored, a map filling in, a ring on the best so far | **Slices and a measure**: a chart cursor that follows the slice shown, a threshold, a hatched band |
 | ![A block, a window and a map of scores](plotter/deck/steps/search/step_01.png) | ![A slice beside a chart with a cursor](plotter/deck/steps/scroll/step_02.png) |
 | **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight, in a wire box |
@@ -115,14 +128,14 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | File | What it gives |
 |---|---|
 | `plot_look.py` | the palette; the two fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
-| `schematic.py` | `stage_box()`, `link()` (the arrow), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
+| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (the same arrow with a dark edge, for over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
 | `pictures.py` | image data: `two_colour()` (two images as magenta and green), `outlines()` (data as level lines), `unit()` (contrast for real data), `coarse()` (a lower resolution), and `tissue()`, `field()`, `warped()` and `moved()` (made-up nuclei and a made-up deformation to try a figure with), `nuclei()` and `render()` (the same nuclei drawn at any scale) |
 | `example_scene.py` | a curve in a plot frame, two steps |
 | `example_schematic.py` | three stages whose results are kept, two steps |
 | `example_more.py` | `ExampleTimeline` (bars over a seconds axis), `ExampleSolid` (a slab cut into blocks that are pulled apart and hatched, then drawn as outlines), `ExampleVolume` (data on three faces, stepped through), `ExampleViewer` (a chunked dataset and a viewer that pans and zooms) |
-| `example_deform.py` | `ExampleDrawn` (a drawing that stands in for data, settling in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
+| `example_deform.py` | `ExampleDrawn` (drawn outlines, fixed solid and moving dashed: a rigid fit, a coarse solve and block fits in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
 | `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn`, `ExampleMorph` (the five kinds above) |
 | `render_steps.py` | renders a scene and writes what the deck plays: `step_00.png` (held before the first press), then `step_NN.mp4` and `step_NN.png` (the frame it ends on) for each step |
 

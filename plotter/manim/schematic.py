@@ -41,6 +41,13 @@ def link(tail, head, width: float = BOX, length: float = 0.21) -> VGroup:
     )
 
 
+def vector(tail, head, width: float = 2.5, length: float = 0.17, halo: float = 5.0) -> VGroup:
+    """An arrow for a displacement drawn over image data: the same head as ``link``, on a dark
+    copy of its own shaft, so that it shows on bright tissue."""
+    tail, head = np.asarray(tail, dtype=float), np.asarray(head, dtype=float)
+    return VGroup(Line(tail, head, stroke_width=width + halo, color="#000000"), *link(tail, head, width, length))
+
+
 def chain(labels: list[str], widths: list[float], left: float, right: float, y: float, height: float = 0.7):
     """Stage boxes spread from ``left`` to ``right`` at height ``y`` with arrows between them.
     Returns (boxes, arrows, the x of each box)."""
