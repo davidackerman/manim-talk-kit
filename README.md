@@ -4,6 +4,8 @@ Looks and methods for talks: animations made with [Manim](https://www.manim.comm
 library behind 3Blue1Brown's videos), played in a slide deck that is one HTML file, one step per
 key press. No slides from any talk are in here, only the styles and the tools.
 
+**[Open the example deck](https://davidackerman.github.io/manim-plotter-slides/plotter/deck/)** (arrow keys or space; every clip in it is in `plotter/deck/steps`).
+
 | | |
 |---|---|
 | [`plotter/`](plotter/) | The look with code and a template deck: white line drawings on black, as a 1960s computer plot. Colour only in image data. |
