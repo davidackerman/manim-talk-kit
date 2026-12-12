@@ -6,7 +6,7 @@ person can follow it too.
 
 ## What you are making
 
-- **Clips** are Manim Community scenes (`pip install manim`, 0.19 or later; no LaTeX). One
+- **Clips** are Manim Community scenes (`pip install manim`, 0.19 or later; LaTeX only for `classic.py`). One
   scene is one slide's animation. Each `self.next_section("...")` starts a step, and a step is
   what one key press plays.
 - **The deck** is `deck/index.html`: one HTML file, no build. It plays each step's video

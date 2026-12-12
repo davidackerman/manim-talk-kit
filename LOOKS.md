@@ -19,8 +19,8 @@ LaTeX install.
 
 ## An explainer-video style
 
-[`scenes/explainer.py`](scenes/explainer.py). Inspired by the YouTube video "Claude made this radio… but does it work?" by Adom Industries
-("Claude made this radio… but does it work?").
+[`scenes/explainer.py`](scenes/explainer.py). Inspired by Adom Industries' YouTube video
+["Claude made this radio… but does it work?"](https://www.youtube.com/results?search_query=Adom+Industries+Claude+made+this+radio+but+does+it+work).
 
 | | |
 |---|---|
