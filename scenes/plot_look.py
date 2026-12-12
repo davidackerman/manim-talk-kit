@@ -1,5 +1,4 @@
-"""The look for Manim scenes: line art on a plain ground. The default, plotter, is white on black,
-as a computer plot filmed from a screen; LOOKS below has the others.
+"""The plotter look for Manim: white line art on black, as a computer plot filmed from a screen.
 
 Colour is kept for image data. Everything drawn (lines, axes, lettering) is white or grey.
 Text is Pango ``Text``, so no LaTeX install is needed.
@@ -19,99 +18,25 @@ import os
 
 import manimpango
 import numpy as np
-from manim import RESAMPLING_ALGORITHMS, DOWN, LEFT, ImageMobject, Line, Rectangle, Scene, Text, VGroup, config
-
-# --- looks -------------------------------------------------------------------
-# A look is a palette (colours and ground) and a style (how things are drawn and lettered).
-# A scene never names a colour, a font or a way of drawing, so it renders in every pairing.
-#   TALK_LOOK=explainer                      one of the named pairings below (default: plotter)
-#   TALK_PALETTE=chalkboard TALK_STYLE=solid  any palette with any style
-PALETTES = {
-    # white on black, no other colour
-    "plotter": dict(bg="#000000", fg="#ffffff", muted="#b8b8b8", hair="#808080", accent="#ffffff", panel="#1c1c1c", backdrop=None),
-    # white on blue drafting paper with its grid
-    "blueprint": dict(bg="#1a4a8f", fg="#f2f7ff", muted="#bcd3f2", hair="#86a9dc", accent="#f2f7ff", panel="#2659a6", backdrop="grid"),
-    # navy that deepens downward, one teal for what is active
-    "explainer": dict(bg="#0b1a33", fg="#eaf1f8", muted="#9db0c6", hair="#4f6682", accent="#3ddbd0", panel="#16305a", backdrop="gradient"),
-    # chalk white on a green board, yellow chalk for what is active
-    "chalkboard": dict(bg="#22382d", fg="#f3f0e4", muted="#c4cbbd", hair="#7f9486", accent="#f2d16b", panel="#2f4b3c", backdrop=None),
-}
-STYLES = {
-    # as a pen plotter draws: square outlines, ovals of straight strokes, shading by hatching
-    "plot": dict(names="Michroma", numbers="Courier Prime"),
-    # solid shapes: filled round-cornered panels, smooth ovals, shading by a fill
-    "solid": dict(names="Poppins", numbers="IBM Plex Mono"),
-    # drawn by hand: outlines that wobble, scribbled shading, hand lettering
-    "hand": dict(names="Architects Daughter", numbers="Patrick Hand"),
-}
-LOOKS = {"plotter": ("plotter", "plot"), "blueprint": ("blueprint", "hand"), "explainer": ("explainer", "solid"), "chalkboard": ("chalkboard", "hand")}
-LOOK = os.environ.get("TALK_LOOK", "plotter")
-if LOOK not in LOOKS:
-    raise SystemExit(f"TALK_LOOK={LOOK!r}: choose one of {', '.join(LOOKS)}")
-PALETTE = os.environ.get("TALK_PALETTE") or LOOKS[LOOK][0]
-STYLE = os.environ.get("TALK_STYLE") or LOOKS[LOOK][1]
-if PALETTE not in PALETTES or STYLE not in STYLES:
-    raise SystemExit(f"TALK_PALETTE is one of {', '.join(PALETTES)}; TALK_STYLE is one of {', '.join(STYLES)}")
-_L = dict(PALETTES[PALETTE], **STYLES[STYLE])
+from manim import DOWN, LEFT, Line, Rectangle, Text, VGroup, config
 
 # --- palette -----------------------------------------------------------------
-BG, FG, MUTED, HAIR = _L["bg"], _L["fg"], _L["muted"], _L["hair"]
-ACCENT = _L["accent"]  # what is active now (shading); the line colour itself in a palette with no accent
-PANEL = _L["panel"]  # the fill of a panel in the solid style
-GROUND_BELOW = "#0e2a55"  # explainer: the ground's colour at the bottom of the frame
+BG = "#000000"
+FG = "#ffffff"  # lines and lettering
+MUTED = "#b8b8b8"  # secondary lettering
+HAIR = "#808080"  # thin rules, things that are there but not the subject
 FIXED = "#ff40ff"  # image data only: the reference image
 MOVING = "#00e060"  # image data only: the image compared with it (white where they agree)
 
 # --- type --------------------------------------------------------------------
-NAMES = _L["names"]  # titles and names of things
-NUMBERS = _L["numbers"]  # numbers, units, captions
+NAMES = "Michroma"  # titles and names of things
+NUMBERS = "Courier Prime"  # numbers, units, captions
 
 FONT_DIR = os.environ.get("PLOT_FONT_DIR") or os.path.join(os.path.dirname(__file__), "..", "deck", "fonts")
 for _f in sorted(glob.glob(os.path.join(FONT_DIR, "*.ttf"))):
     manimpango.register_font(_f)
 
 config.background_color = BG
-
-
-# --- backdrop ----------------------------------------------------------------
-def backdrop():
-    """What lies behind everything in this look: nothing, drafting-paper grid, or a gradient."""
-    kind = _L["backdrop"]
-    w, h = config.frame_width, config.frame_height
-    if kind == "grid":  # a fine grid every quarter unit, a stronger line every whole unit, through the centre
-        g = VGroup()
-        for step, opacity in ((0.25, 0.10), (1.0, 0.26)):
-            n = int(w / 2 / step) + 1
-            for k in range(-n, n + 1):
-                if step == 0.25 and k % 4 == 0:
-                    continue
-                x = k * step
-                g.add(Line([x, -h / 2, 0], [x, h / 2, 0], stroke_width=1.0, color=FG, stroke_opacity=opacity))
-                if abs(x) <= h / 2:
-                    g.add(Line([-w / 2, x, 0], [w / 2, x, 0], stroke_width=1.0, color=FG, stroke_opacity=opacity))
-        return g.set_z_index(-1000)
-    if kind == "gradient":
-        top, low = (np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], dtype=float) for c in (BG, GROUND_BELOW))
-        t = np.linspace(0, 1, 270)[:, None, None]
-        rows = np.repeat(((1 - t) * top + t * low).astype(np.uint8), 4, axis=1)
-        im = ImageMobject(rows)
-        im.set_resampling_algorithm(RESAMPLING_ALGORITHMS["linear"])
-        im.stretch_to_fit_width(w + 0.02).stretch_to_fit_height(h + 0.02)
-        return im.set_z_index(-1000)
-    return None
-
-
-_plain_setup = Scene.setup
-
-
-def _setup(self):  # every scene starts on the look's backdrop, without the scene saying so
-    _plain_setup(self)
-    b = backdrop()
-    if b is not None:
-        self.add(b)
-
-
-Scene.setup = _setup
 
 # Pango rounds glyph advances at small sizes, which spaces letters unevenly. Typeset larger and
 # scale down: the same size on screen, with the font's own spacing. Pango also wraps a line wider
@@ -131,12 +56,12 @@ def _text(s: str, size: float, font: str, color: str, **kw) -> Text:
 
 
 def name(s: str, size: float = 26, color: str = FG, **kw) -> Text:
-    """A name or a title, in the look's face for names."""
+    """A name or a title, in Michroma."""
     return _text(s, size, NAMES, color, **kw)
 
 
 def number(s: str, size: float = 24, color: str = FG, **kw) -> Text:
-    """A number with its unit, or a caption, in the look's face for numbers."""
+    """A number with its unit, or a caption, in Courier Prime."""
     return _text(s, size, NUMBERS, color, **kw)
 
 

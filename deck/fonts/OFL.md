@@ -94,11 +94,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-## Fonts for the other looks
+## Fonts for the explainer style
 
 The same SIL Open Font License 1.1 covers these, with these copyright lines:
 
-- **Architects Daughter** (hand style): Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com).
-- **Poppins** (solid style): Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
-- **IBM Plex Mono** (solid style): Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
-- **Patrick Hand** (hand style): Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at).
+- **Poppins**: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
+- **IBM Plex Mono**: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".

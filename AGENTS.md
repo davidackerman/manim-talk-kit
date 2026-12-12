@@ -19,16 +19,13 @@ python render_steps.py my_scene.py MyScene ../deck/steps/my_scene --draft   # 72
 python render_steps.py my_scene.py MyScene ../deck/steps/my_scene           # 1080p, 30 fps
 ```
 
-A look is a colour scheme and a drawing style (see [LOOKS.md](LOOKS.md)), chosen with `TALK_LOOK`
-(plotter, blueprint, explainer, chalkboard) or `TALK_PALETTE` and `TALK_STYLE`. A named look's
-clips go in `deck/steps-<look>/`. Never name a colour or a font in a scene, and draw boxes,
-ovals and shading with `outline()`, `stage_box()`, `oval()` and `hatch()` from `schematic`, so the
-scene renders in every look. For a scene in Manim's own style (filled shapes, LaTeX, the 3-D
-camera) start from `style_classic.py` and give its slide `data-look="classic"`.
+Pick the style first (see [LOOKS.md](LOOKS.md)) and start from its examples:
 
-```bash
-TALK_LOOK=blueprint python render_steps.py my_scene.py MyScene ../deck/steps-blueprint/my_scene
-```
+- the usual Manim style (coloured shapes, LaTeX, 3-D): `classic.py`; slide `data-look="classic"`
+- an explainer-video style (navy, teal, panels, a lit stage row): `explainer.py`; slide
+  `data-look="explainer"`
+- a plotter style (white line on black, image data): `example_*.py` and the helpers; no
+  `data-look`
 
 Then add a `<section id="my_scene" class="clipslide">` (copy one from the template) and list the
 steps under that id in `STEPS` in the deck's script.
@@ -61,24 +58,25 @@ from solids import *         # box, block_lines, front_face, near_faces, volume_
 from pictures import *       # tissue, nuclei, render, field, warped, moved, unit, two_colour, outlines, coarse
 ```
 
-## Rules of the drawings
+## Rules of the plotter style
 
-These hold in every look. The look supplies the colours, fonts, ground and corners.
+These are for the plotter style only. The other two styles follow their example scenes.
 
-1. Use the look's colours by name: `FG` for lines and lettering, `MUTED` for what is secondary,
-   `ACCENT` for what is active now. Never pick a colour to make one thing stand out.
-2. Image data keeps its own colours: one image magenta (`FIXED`), the other green (`MOVING`),
-   white where they agree.
-3. Shading comes from `hatch()` and `oval_hatch()`: hatching or a fill, as the style decides.
+1. Black ground. White lines and lettering. Grey (`MUTED`) for what is secondary.
+2. No colour, except image data: one image magenta (`FIXED`), the other green (`MOVING`), white
+   where they agree. Never colour a line, a box or a word to make it stand out.
+3. Nothing is filled. Shading is hatching, 10° off vertical, from `hatch()`.
 4. Two line weights: 3 for boxes, arrows and frames; 1.5 for ticks, hatching and grid lines.
 5. Two arrows: `link()` (solid narrow head) between boxes, `vector()` (thin, open head, dark edge)
    for displacements over image data. Arrows grow from the tail, go faint, stay put while the
    data moves, then fade out, all in one press.
-6. Lettering: `name()` for names and titles, `number()` for numbers, units and captions.
+6. Two fonts: `name()` (Michroma) for names and titles, `number()` (Courier Prime) for numbers,
+   units and captions.
 7. Curves are runs of straight strokes. Dashes are runs of the shape's own points.
-8. 3-D with image data is the oblique view in `solids.py`. Manim's 3-D camera is for scenes in
-   its own style (`style_classic.py`).
-9. Leave the top fifth of the frame empty. The slide's title and caption go there.
+8. 3-D is the oblique view in `solids.py`.
+
+In every style: leave the top fifth of the frame empty, since the slide's title and caption go
+there.
 
 ## What the marks mean
 

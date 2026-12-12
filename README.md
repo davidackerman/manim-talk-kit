@@ -3,17 +3,16 @@
 A way to put animations into slides. The animations are made with
 [Manim](https://www.manim.community/), the Python library behind 3Blue1Brown's videos, and cut
 into steps. The deck is one HTML file: it plays one step per key press, so the speaker sets the
-pace, and the same file holds ordinary slides and slides with buttons and sliders. How it looks
-is a choice: a colour scheme and a drawing style, picked separately, or Manim's own style.
+pace, and the same file holds ordinary slides and slides with buttons and sliders. The
+animations can be in any style; three are shown here with examples to copy.
 
-**[Open the example deck](https://davidackerman.github.io/manim-talk-kit/deck/)** (arrow keys or
-space; press `l` to change the look).
+**[Open the example deck](https://davidackerman.github.io/manim-talk-kit/deck/)** (arrow keys or space).
 
 | | |
 |---|---|
 | [`scenes/`](scenes/) | The Manim helpers and the example animations. |
 | [`deck/`](deck/) | The template deck and the rendered clips it plays. |
-| [LOOKS.md](LOOKS.md) | The looks, with pictures and colours, and how to add one. |
+| [LOOKS.md](LOOKS.md) | The three styles in more detail, and how to start a new one. |
 | [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) | How each kind of figure is done, how a clip is timed to what is said, and the deck's controls. |
 | [AGENTS.md](AGENTS.md) | Notes to give an AI coding assistant (Claude Code, for one) if you want it to write the animations. |
 
@@ -38,8 +37,8 @@ pip install -r requirements.txt     # Manim Community and SciPy
 ```
 
 Manim needs Python 3.9 or later; its own [install page](https://docs.manim.community/en/stable/installation.html)
-covers conda and the system libraries some platforms need. No LaTeX is needed: all lettering is
-Pango text. The deck needs nothing installed: open `deck/index.html` in a browser.
+covers conda and the system libraries some platforms need. LaTeX is needed only for the scenes
+in `classic.py`. The deck needs nothing installed: open `deck/index.html` in a browser.
 
 ```bash
 cd scenes
@@ -52,82 +51,55 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft   
 Manim animations, and it can export to HTML, PowerPoint and PDF. This kit does not use it. Here
 the steps are plain Manim sections, rendered by a small script, and played by a deck that is one
 hand-editable HTML file, which also holds ordinary slides (text, tables, numbers), slides with
-buttons and sliders, and the looks. If you want PowerPoint output or an existing Manim Slides
+buttons and sliders. If you want PowerPoint output or an existing Manim Slides
 workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
 
-## Looks
+## Styles
 
-A look has two parts, chosen separately: a **colour scheme** (colours and ground) and a
-**drawing style** (how boxes, ovals, shading and lettering are drawn). No scene names a colour,
-a font or a way of drawing, so one scene renders in every pairing:
+The deck does not care how a clip was drawn. These are three styles, each a set of example
+scenes you can copy from. Every picture below is one of them, and a slide in the example deck.
 
-![One scene in four colour schemes and three drawing styles](deck/grid.png)
+### The usual Manim style
 
-| Colour scheme | |
-|---|---|
-| `plotter` | white on black, no other colour |
-| `blueprint` | white on blue drafting paper with its grid |
-| `explainer` | navy that deepens downward, one teal for what is active; inspired by Adom Industries' explainer videos |
-| `chalkboard` | chalk white on a green board, yellow chalk for what is active |
+Coloured shapes, smooth curves, LaTeX lettering, moving cameras and 3-D, as in 3Blue1Brown's
+videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX install.
 
-| Drawing style | |
-|---|---|
-| `plot` | as a pen plotter draws: square outlines, ovals of straight strokes, shading by hatching |
-| `solid` | filled round-cornered panels, smooth ovals, shading by a fill |
-| `hand` | drawn by hand: outlines that wobble, scribbled shading, hand lettering |
-
-Four pairings have names, and the example deck has every clip in each (`l` goes through them):
-
-| Plotter (plotter, plot) | Blueprint (blueprint, hand) |
-|---|---|
-| ![White lines on black](looks/plotter.gif) | ![Hand drawing on blue grid paper](looks/blueprint.gif) |
-| **Explainer** (explainer, solid) | **Chalkboard** (chalkboard, hand) |
-| ![Solid shapes on navy with teal](looks/explainer.gif) | ![Chalk on a green board](looks/chalkboard.gif) |
-
-```bash
-cd scenes
-sh render_examples.sh explainer      # every example in a named look, into deck/steps-explainer
-TALK_PALETTE=chalkboard TALK_STYLE=solid python render_steps.py my_scene.py MyScene ../deck/steps/my_scene
-```
-
-Open the deck with `?look=blueprint`, `?look=explainer` or `?look=chalkboard` at the end of the
-address. [LOOKS.md](LOOKS.md) has the colours and fonts and how to add a scheme or a style.
-
-### Manim's own style
-
-Nothing ties a clip to these looks. `scenes/style_classic.py` has three scenes written the way
-Manim is usually used: filled shapes, smooth curves, its own colours, LaTeX lettering and the
-3-D camera. A slide can carry its own look (`<section data-look="classic">`), so one deck can
-mix them.
-
-| | | |
+|  |  |  |
 |---|---|---|
-| ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moving the plane](looks/gallery/classic_transform.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) |
-| The area under a curve | A matrix moving the plane | A surface, the camera going round it |
+| ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moves the plane](looks/gallery/classic_transform.gif) | ![A neural network](looks/gallery/classic_network.gif) |
+| **The area under a curve**: rectangles that get thinner, then the integral | **A matrix moves the plane**: the grid and the basis vectors follow it | **A neural network**: weights as coloured lines, a signal passing through |
+| ![Waves that add up](looks/gallery/classic_fourier.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) | ![Four points on a sphere](looks/gallery/classic_sphere.gif) |
+| **Waves that add up**: sines to a square wave, then circles on circles drawing a curve | **A surface in 3-D**: the camera goes round it, a point rolls downhill | **Four points on a sphere**: the solid they span, the camera going round |
 
-These need a LaTeX install; the other scenes do not.
+### An explainer-video style
 
-## What the examples show
+A navy ground that deepens downward, solid round-cornered panels, one teal for whatever is being
+talked about, a row of stages with the current one lit, pill tags. Inspired by Adom Industries'
+explainer videos. Scenes in [`scenes/explainer.py`](scenes/explainer.py).
 
-Each is a slide in the template deck and a scene you can copy. They are shown here in a mix of
-the four named looks; every one renders in any colour scheme and drawing style.
-
-| | |
+|  |  |
 |---|---|
-| **A schematic**: stages, arrows, what each produces, how often each ran | **A viewer**: a chunked dataset, a view that pans and zooms, chunks computed where it looks |
-| ![A schematic](looks/gallery/schematic.gif) | ![A viewer](looks/gallery/viewer.gif) |
-| **A volume**: image data on the front, top and side, stepped through plane by plane | **Blocks**: a slab cut into blocks and pulled apart, the ones being worked on hatched, then drawn as outlines |
-| ![A volume](looks/gallery/volume.gif) | ![Blocks](looks/gallery/solid.gif) |
-| **A timing graph**: spans of time as hatched bars | **A drawing in place of data**: a dashed outline settling onto a solid one |
-| ![A timing graph](looks/gallery/timeline.gif) | ![A drawing in place of data](looks/gallery/drawn.gif) |
-| **A deformation on data**: arrows first, then the tissue moves along them, with a number that follows | **A deformation in 3-D**: arrows through the box's projection, then applied |
-| ![A deformation on data](looks/gallery/deform.gif) | ![A deformation in 3-D](looks/gallery/deform3d.gif) |
-| **A search**: every offset scored, a map filling in, a ring on the best so far | **Slices and a measure**: a chart cursor that follows the slice shown, a threshold, a hatched band |
-| ![A search](looks/gallery/search.gif) | ![Slices and a measure](looks/gallery/scroll.gif) |
-| **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight, in a wire box |
-| ![A zoom that stays sharp](looks/gallery/zoom.gif) | ![A volume, turning](looks/gallery/turn.gif) |
-| **A plot**: a curve in a tick-marked frame | |
-| ![A plot](looks/gallery/example.gif) | |
+| ![A pipeline](looks/gallery/explainer_chain.gif) | ![A comparison](looks/gallery/explainer_compare.gif) |
+| **A pipeline**: the stage being talked about lit, a plot with its peak named, the data beside it | **A comparison**: two cards with a bar and a number each |
+
+### A plotter style
+
+White line drawings on black, after computer plots of the 1960s, with colour only in image
+data. Made for a talk about microscopy software, so the examples are about image data: volumes,
+chunks, viewers, registration. Scenes in `scenes/example_*.py`, with helpers for the drawing.
+
+|  |  |  |
+|---|---|---|
+| ![A schematic](looks/gallery/schematic.gif) | ![A viewer](looks/gallery/viewer.gif) | ![A volume](looks/gallery/volume.gif) |
+| **A schematic**: stages, arrows, what each produces, how often each ran | **A viewer**: a chunked dataset, a view that pans and zooms, chunks computed where it looks | **A volume**: image data on the front, top and side, stepped through plane by plane |
+| ![Blocks](looks/gallery/solid.gif) | ![A timing graph](looks/gallery/timeline.gif) | ![A drawing in place of data](looks/gallery/drawn.gif) |
+| **Blocks**: a slab cut into blocks and pulled apart, then drawn as outlines | **A timing graph**: spans of time as hatched bars | **A drawing in place of data**: a dashed outline settling onto a solid one |
+| ![A deformation on data](looks/gallery/deform.gif) | ![A deformation in 3-D](looks/gallery/deform3d.gif) | ![A search](looks/gallery/search.gif) |
+| **A deformation on data**: arrows first, then the tissue moves along them | **A deformation in 3-D**: arrows through the box's projection, then applied | **A search**: every offset scored, a map filling in |
+| ![Slices and a measure](looks/gallery/scroll.gif) | ![A zoom that stays sharp](looks/gallery/zoom.gif) | ![A volume, turning](looks/gallery/turn.gif) |
+| **Slices and a measure**: a chart cursor that follows the slice shown | **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight |
+| ![A plot](looks/gallery/example.gif) |  |  |
+| **A plot**: a curve in a tick-marked frame |  |  |
 
 The deck also has slides you can touch: buttons that switch a picture, a slider that sets a
 threshold, and tiles whose motion you pick. Those are in the
@@ -137,24 +109,17 @@ threshold, and tiles whose motion you pick. Those are in the
 
 ### Rules
 
-For every look:
+For every style:
 
 - One idea per press: a clip is cut into steps, and the slide holds on the last frame of each
   until the next press, so the pace follows the speaker.
 - Few words. If the picture carries the meaning, leave the caption out. Label every number and
   show it once.
-- A mark means one thing everywhere. Dashed means asked for, hatched means being computed, a
-  picture means done.
-- "Kept, not recomputed" is shown by leaving a thing exactly as it was while its neighbours
-  change, then pointing at it once.
-- Schematics: a row of named boxes joined by arrows, and under each box a small framed drawing
-  of what that stage produces.
-- 3-D figures are drawn flat in an oblique view: the front face true to scale, the top and one
-  side leaning back, edges drawn over the data.
-- Image data keeps its own colours: magenta (`#ff40ff`) for one image, green (`#00e060`) for the
-  image compared with it, so they show white where they agree.
+- A mark means one thing everywhere in a talk.
+- Leave the top fifth of the frame empty: the slide's title and caption go there.
+- A slide's ground colour and fonts should match its clip (`data-look` on the slide).
 
-For the plotter look only (plotter colours, plot style; the others relax these):
+For the plotter style only:
 
 - Black ground, white lines and lettering. Grey (`#b8b8b8`) for what is secondary, darker grey
   (`#9a9a9a`) for numbers that are there for reference.
@@ -178,7 +143,6 @@ Open `deck/index.html` in a browser. From a file it works as it is; to share it,
 | ← ↑ Backspace | back |
 | `[` `]` | previous or next slide, skipping steps |
 | Home, End | first, last slide |
-| `l` | the next look |
 | `f` | full screen |
 | `n` | speaker notes |
 | `p` | black the screen, and bring it back |
@@ -220,7 +184,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 
 | File | What it gives |
 |---|---|
-| `plot_look.py` | the colour schemes and drawing styles, and the one chosen (`TALK_LOOK`, or `TALK_PALETTE` and `TALK_STYLE`); the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
+| `plot_look.py` | plotter style: the palette; the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
 | `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thin open-headed arrow with a dark edge, for displacements over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
@@ -229,9 +193,9 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | `example_schematic.py` | three stages whose results are kept, two steps |
 | `example_more.py` | `ExampleTimeline` (bars over a seconds axis), `ExampleSolid` (a slab cut into blocks that are pulled apart and hatched, then drawn as outlines), `ExampleVolume` (data on three faces, stepped through), `ExampleViewer` (a chunked dataset and a viewer that pans and zooms) |
 | `example_deform.py` | `ExampleDrawn` (drawn outlines, fixed solid and moving dashed: a rigid fit, a coarse solve and block fits in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
-| `style_classic.py` | `ClassicGraph`, `ClassicTransform`, `ClassicSurface`: scenes in Manim's own style |
+| `classic.py` | the usual Manim style: `ClassicGraph`, `ClassicTransform`, `ClassicNetwork`, `ClassicFourier`, `ClassicSurface`, `ClassicSphere` |
+| `explainer.py` | the explainer style: `ExplainerChain`, `ExplainerCompare`, and its small helpers (`words`, `mono`, `pill`, `panel`, `icon`) |
 | `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn` |
-| `render_examples.sh` | renders every example in one look |
 | `render_steps.py` | renders a scene and writes what the deck plays: `step_00.png` (held before the first press), then `step_NN.mp4` and `step_NN.png` (the frame it ends on) for each step |
 
 Each `self.next_section("...")` in a scene starts a step.
@@ -281,8 +245,7 @@ The code is under the BSD 3-Clause licence ([LICENSE](LICENSE)). The fonts keep 
 
 ## Fonts
 
-`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins, IBM Plex Mono and
-Patrick Hand under the SIL Open Font License 1.1
+`deck/fonts` holds Michroma, Courier Prime, Poppins and IBM Plex Mono under the SIL Open Font License 1.1
 (`OFL.md` there has the copyright lines and the licence).
 
 ## How these were made

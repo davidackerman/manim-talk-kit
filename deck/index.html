@@ -5,21 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Talk title</title>
 <style>
-/* looks: colours, fonts, ground and corners. ?look=blueprint in the address (or key l) picks another; its clips are in steps-<look>/ */
-@font-face{font-family:'Architects Daughter';src:url('fonts/ArchitectsDaughter-Regular.ttf')}
+/* colours and fonts. A slide can carry its own: <section data-look="classic"> or data-look="explainer", to match its clip. */
 @font-face{font-family:'Poppins';src:url('fonts/Poppins-Medium.ttf')}
 @font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-Regular.ttf')}
 :root{--bg:#000000;--fg:#ffffff;--muted:#b8b8b8;--dim:#9a9a9a;--rule:#5a5a5a;--track:#2e2e2e;--accent:#ffffff;--mark:#8a8a8a;--radius:0px;
   --names:'Michroma','Trebuchet MS',sans-serif;--numbers:'Courier Prime','Courier New',monospace;--ground:#000000}
-[data-look=blueprint]{--bg:#1a4a8f;--fg:#f2f7ff;--muted:#bcd3f2;--dim:#a3c0ea;--rule:#6f97d0;--track:#2a5fae;--accent:#f2f7ff;--mark:#a3c0ea;
-  --names:'Architects Daughter','Comic Sans MS',cursive;--numbers:'Patrick Hand','Comic Sans MS',cursive;
-  --ground:linear-gradient(to right,transparent calc(50% - .5px),rgba(242,247,255,.26) calc(50% - .5px),rgba(242,247,255,.26) calc(50% + .5px),transparent calc(50% + .5px)) center/135px 135px,linear-gradient(to bottom,transparent calc(50% - .5px),rgba(242,247,255,.26) calc(50% - .5px),rgba(242,247,255,.26) calc(50% + .5px),transparent calc(50% + .5px)) center/135px 135px,linear-gradient(to right,transparent calc(50% - .5px),rgba(242,247,255,.10) calc(50% - .5px),rgba(242,247,255,.10) calc(50% + .5px),transparent calc(50% + .5px)) center/33.75px 33.75px,linear-gradient(to bottom,transparent calc(50% - .5px),rgba(242,247,255,.10) calc(50% - .5px),rgba(242,247,255,.10) calc(50% + .5px),transparent calc(50% + .5px)) center/33.75px 33.75px,#1a4a8f}
-@font-face{font-family:'Patrick Hand';src:url('fonts/PatrickHand-Regular.ttf')}
-[data-look=chalkboard]{--bg:#22382d;--fg:#f3f0e4;--muted:#c4cbbd;--dim:#a9b3a4;--rule:#5f7567;--track:#33503f;--accent:#f2d16b;--mark:#f2d16b;
-  --names:'Architects Daughter','Comic Sans MS',cursive;--numbers:'Patrick Hand','Comic Sans MS',cursive;--ground:#22382d}
-/* a slide can carry its own look: <section data-look="classic"> for clips in Manim's own style */
-[data-look=classic]{--bg:#000000;--fg:#ffffff;--muted:#bbbbbb;--dim:#999999;--rule:#555555;--track:#2e2e2e;--accent:#58c4dd;--mark:#58c4dd;--radius:0px;
-  --names:'Latin Modern Roman','CMU Serif','Computer Modern',Georgia,serif;--numbers:'Latin Modern Roman','CMU Serif','Computer Modern',Georgia,serif;--ground:#000000}
+[data-look=classic]{--muted:#bbbbbb;--accent:#58c4dd;--mark:#58c4dd;
+  --names:'Latin Modern Roman','CMU Serif','Computer Modern',Georgia,serif;--numbers:'Latin Modern Roman','CMU Serif','Computer Modern',Georgia,serif}
 [data-look=explainer]{--bg:#0b1a33;--fg:#eaf1f8;--muted:#9db0c6;--dim:#8497ab;--rule:#3a4f6b;--track:#1b2f4d;--accent:#3ddbd0;--mark:#3ddbd0;--radius:14px;
   --names:'Poppins','Trebuchet MS',sans-serif;--numbers:'IBM Plex Mono','Courier New',monospace;--ground:linear-gradient(to bottom,#0b1a33,#0e2a55)}
 section svg [stroke="#ffffff"]{stroke:var(--fg)} section svg [fill="#ffffff"]{fill:var(--fg)} section svg [fill="#000000"]{fill:var(--bg)}
@@ -136,6 +128,12 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 <aside hidden>Two steps. The clip and its captions are listed under "clip" in STEPS, in the script below.</aside>
 </section>
 
+<section id="style_plotter" class="cov">
+<h1>A plotter style</h1>
+<p class="lead">White line drawings on black, after computer plots of the 1960s. Colour only in image data.</p>
+<aside hidden>The next thirteen slides are the example_*.py scenes, drawn with the helpers in scenes/plot_look.py, schematic.py and solids.py.</aside>
+</section>
+
 <section id="schematic" class="clipslide">
 <video class="clipimg" muted playsinline preload="auto"></video>
 <h2 class="steptitle">A schematic</h2>
@@ -220,31 +218,72 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 <aside hidden>manim/example_extra.py, ExampleTurn. The brightest value along each line of sight, recomputed for each frame.</aside>
 </section>
 
+<section id="style_classic" class="cov" data-look="classic">
+<h1>The usual Manim style</h1>
+<p class="lead">Coloured shapes, smooth curves, LaTeX lettering, moving cameras and 3-D, as in 3Blue1Brown's videos.</p>
+<aside hidden>The next six slides are scenes from scenes/classic.py. Each slide carries data-look="classic" so its title matches the clip.</aside>
+</section>
+
 <section id="classic_graph" class="clipslide" data-look="classic">
 <video class="clipimg" muted playsinline preload="auto"></video>
-<h2 class="steptitle">Manim's own style: a graph</h2>
+<h2 class="steptitle">The area under a curve</h2>
 <p class="says"></p>
-<aside hidden>scenes/style_classic.py, ClassicGraph. Filled shapes, smooth curves, LaTeX lettering. This slide carries its own look (data-look="classic"), so the look key does not change it.</aside>
+<aside hidden>scenes/classic.py, ClassicGraph. Riemann rectangles that get thinner, then the area and its integral.</aside>
 </section>
 
 <section id="classic_transform" class="clipslide" data-look="classic">
 <video class="clipimg" muted playsinline preload="auto"></video>
-<h2 class="steptitle">Manim's own style: the plane, moved</h2>
+<h2 class="steptitle">A matrix moves the plane</h2>
 <p class="says"></p>
-<aside hidden>scenes/style_classic.py, ClassicTransform. The grid and the two basis vectors follow the matrix.</aside>
+<aside hidden>scenes/classic.py, ClassicTransform. The grid and the two basis vectors follow the matrix.</aside>
+</section>
+
+<section id="classic_network" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">A neural network</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicNetwork. Weights are blue or red lines; a signal passes through layer by layer.</aside>
+</section>
+
+<section id="classic_fourier" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">Waves that add up</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicFourier. Sines adding to a square wave, then turning circles that draw a curve.</aside>
 </section>
 
 <section id="classic_surface" class="clipslide" data-look="classic">
 <video class="clipimg" muted playsinline preload="auto"></video>
-<h2 class="steptitle">Manim's own style: 3-D</h2>
+<h2 class="steptitle">A surface in 3-D</h2>
 <p class="says"></p>
-<aside hidden>scenes/style_classic.py, ClassicSurface. Manim's 3-D camera: the surface is shaded, and the camera moves round it.</aside>
+<aside hidden>scenes/classic.py, ClassicSurface. Manim's 3-D camera goes round a shaded surface; a point rolls downhill.</aside>
 </section>
 
-<section id="grid">
-<h2>Colour schemes across, drawing styles down</h2>
-<img src="grid.png" alt="One scene in four colour schemes and three drawing styles" style="width:1664px;border:0">
-<aside hidden>One scene, twelve ways. TALK_PALETTE picks the column and TALK_STYLE the row; looks/make_grid.py draws this picture.</aside>
+<section id="classic_sphere" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">Four points on a sphere</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicSphere. A translucent sphere, the solid four points span, and the camera going round.</aside>
+</section>
+
+<section id="style_explainer" class="cov" data-look="explainer">
+<h1>An explainer-video style</h1>
+<p class="lead">A navy ground, solid panels, one teal for what is being talked about, stages across the top with the current one lit.</p>
+<aside hidden>The next two slides are scenes from scenes/explainer.py, inspired by Adom Industries' explainer videos. Each slide carries data-look="explainer".</aside>
+</section>
+
+<section id="explainer_chain" class="clipslide" data-look="explainer">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle"></h2>
+<p class="says"></p>
+<aside hidden>scenes/explainer.py, ExplainerChain. The stage being talked about is lit; the plot's peak is named; the data sits beside the plot.</aside>
+</section>
+
+<section id="explainer_compare" class="clipslide" data-look="explainer">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle"></h2>
+<p class="says"></p>
+<aside hidden>scenes/explainer.py, ExplainerCompare. Two cards, a bar and a number each.</aside>
 </section>
 
 <section id="pick">
@@ -363,74 +402,99 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 //   at    seconds into the step at which the caption appears (default: at once)
 const STEPS = {
   clip: [
-    {clip: 'steps/example/step_01.mp4?v=16', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
-    {clip: 'steps/example/step_02.mp4?v=16', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
+    {clip: 'steps/example/step_01.mp4?v=17', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
+    {clip: 'steps/example/step_02.mp4?v=17', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
   ],
   schematic: [
-    {clip: 'steps/schematic/step_01.mp4?v=16', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
-    {clip: 'steps/schematic/step_02.mp4?v=16', says: 'A new threshold. The slow stage does not run again.'},
+    {clip: 'steps/schematic/step_01.mp4?v=17', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
+    {clip: 'steps/schematic/step_02.mp4?v=17', says: 'A new threshold. The slow stage does not run again.'},
   ],
   timeline: [
-    {clip: 'steps/timeline/step_01.mp4?v=16', says: ''},
-    {clip: 'steps/timeline/step_02.mp4?v=16', says: ''},
-    {clip: 'steps/timeline/step_03.mp4?v=16', says: 'A step needs no caption when the picture says it.'},
+    {clip: 'steps/timeline/step_01.mp4?v=17', says: ''},
+    {clip: 'steps/timeline/step_02.mp4?v=17', says: ''},
+    {clip: 'steps/timeline/step_03.mp4?v=17', says: 'A step needs no caption when the picture says it.'},
   ],
   solid: [
-    {clip: 'steps/solid/step_01.mp4?v=16', says: 'Image data on the front, the top and the side.'},
-    {clip: 'steps/solid/step_02.mp4?v=16', says: 'Cut into blocks.'},
-    {clip: 'steps/solid/step_03.mp4?v=16', says: 'Pulled apart, each block shows its own three faces.'},
-    {clip: 'steps/solid/step_04.mp4?v=16', says: 'The blocks being worked on are hatched all over.'},
-    {clip: 'steps/solid/step_05.mp4?v=16', says: 'The same data, drawn as outlines.'},
+    {clip: 'steps/solid/step_01.mp4?v=17', says: 'Image data on the front, the top and the side.'},
+    {clip: 'steps/solid/step_02.mp4?v=17', says: 'Cut into blocks.'},
+    {clip: 'steps/solid/step_03.mp4?v=17', says: 'Pulled apart, each block shows its own three faces.'},
+    {clip: 'steps/solid/step_04.mp4?v=17', says: 'The blocks being worked on are hatched all over.'},
+    {clip: 'steps/solid/step_05.mp4?v=17', says: 'The same data, drawn as outlines.'},
   ],
   volume: [
-    {clip: 'steps/volume/step_01.mp4?v=16', says: ''},
-    {clip: 'steps/volume/step_02.mp4?v=16', says: 'Planes come off the front, one at a time.'},
+    {clip: 'steps/volume/step_01.mp4?v=17', says: ''},
+    {clip: 'steps/volume/step_02.mp4?v=17', says: 'Planes come off the front, one at a time.'},
   ],
   drawn: [
-    {clip: 'steps/drawn/step_01.mp4?v=16', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
+    {clip: 'steps/drawn/step_01.mp4?v=17', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
   ],
   deform: [
-    {clip: 'steps/deform/step_01.mp4?v=16', says: 'Two images that do not line up.'},
-    {clip: 'steps/deform/step_02.mp4?v=16', says: 'The arrows of the deformation, then the tissue moves along them.'},
+    {clip: 'steps/deform/step_01.mp4?v=17', says: 'Two images that do not line up.'},
+    {clip: 'steps/deform/step_02.mp4?v=17', says: 'The arrows of the deformation, then the tissue moves along them.'},
   ],
   search: [
-    {clip: 'steps/search/step_01.mp4?v=16', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
+    {clip: 'steps/search/step_01.mp4?v=17', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
   ],
   scroll: [
-    {clip: 'steps/scroll/step_01.mp4?v=16', says: 'One number per slice, a threshold, and the slices past it.'},
-    {clip: 'steps/scroll/step_02.mp4?v=16', says: 'The cursor follows the slice shown.'},
+    {clip: 'steps/scroll/step_01.mp4?v=17', says: 'One number per slice, a threshold, and the slices past it.'},
+    {clip: 'steps/scroll/step_02.mp4?v=17', says: 'The cursor follows the slice shown.'},
   ],
   zoom: [
-    {clip: 'steps/zoom/step_01.mp4?v=16', says: 'A box 100 pixels wide in an image of 1600.'},
-    {clip: 'steps/zoom/step_02.mp4?v=16', says: ''},
+    {clip: 'steps/zoom/step_01.mp4?v=17', says: 'A box 100 pixels wide in an image of 1600.'},
+    {clip: 'steps/zoom/step_02.mp4?v=17', says: ''},
   ],
   turn: [
-    {clip: 'steps/turn/step_01.mp4?v=16', says: ''},
+    {clip: 'steps/turn/step_01.mp4?v=17', says: ''},
   ],
   classic_graph: [
-    {clip: 'styles/classic_graph/step_01.mp4?v=16', says: 'A curve.'},
-    {clip: 'styles/classic_graph/step_02.mp4?v=16', says: 'Rectangles under it, thinner each time.'},
-    {clip: 'styles/classic_graph/step_03.mp4?v=16', says: 'The area.'},
+    {clip: 'steps/classic_graph/step_01.mp4?v=17', says: 'A curve.'},
+    {clip: 'steps/classic_graph/step_02.mp4?v=17', says: 'Rectangles under it, thinner each time.'},
+    {clip: 'steps/classic_graph/step_03.mp4?v=17', says: 'The area.'},
   ],
   classic_transform: [
-    {clip: 'styles/classic_transform/step_01.mp4?v=16', says: 'The plane and its two basis vectors.'},
-    {clip: 'styles/classic_transform/step_02.mp4?v=16', says: 'A shear.'},
-    {clip: 'styles/classic_transform/step_03.mp4?v=16', says: 'Then a quarter turn.'},
+    {clip: 'steps/classic_transform/step_01.mp4?v=17', says: 'The plane and its two basis vectors.'},
+    {clip: 'steps/classic_transform/step_02.mp4?v=17', says: 'A shear.'},
+    {clip: 'steps/classic_transform/step_03.mp4?v=17', says: 'Then a quarter turn.'},
+  ],
+  classic_network: [
+    {clip: 'steps/classic_network/step_01.mp4?v=17', says: 'Layers of neurons, joined by weights.'},
+    {clip: 'steps/classic_network/step_02.mp4?v=17', says: 'A signal passes through.'},
+    {clip: 'steps/classic_network/step_03.mp4?v=17', says: 'The strongest output.'},
+  ],
+  classic_fourier: [
+    {clip: 'steps/classic_fourier/step_01.mp4?v=17', says: 'One sine wave.'},
+    {clip: 'steps/classic_fourier/step_02.mp4?v=17', says: 'More of them, added up.'},
+    {clip: 'steps/classic_fourier/step_03.mp4?v=17', says: 'Circles turning on circles draw a curve.'},
   ],
   classic_surface: [
-    {clip: 'styles/classic_surface/step_01.mp4?v=16', says: 'A surface.'},
-    {clip: 'styles/classic_surface/step_02.mp4?v=16', says: 'The camera goes round it.'},
-    {clip: 'styles/classic_surface/step_03.mp4?v=16', says: 'A point rolls downhill.'},
+    {clip: 'steps/classic_surface/step_01.mp4?v=17', says: 'A surface.'},
+    {clip: 'steps/classic_surface/step_02.mp4?v=17', says: 'The camera goes round it.'},
+    {clip: 'steps/classic_surface/step_03.mp4?v=17', says: 'A point rolls downhill.'},
+  ],
+  classic_sphere: [
+    {clip: 'steps/classic_sphere/step_01.mp4?v=17', says: 'A sphere.'},
+    {clip: 'steps/classic_sphere/step_02.mp4?v=17', says: 'Four points on it, and the solid they span.'},
+    {clip: 'steps/classic_sphere/step_03.mp4?v=17', says: 'The camera goes round it.'},
+  ],
+  explainer_chain: [
+    {clip: 'steps/explainer_chain/step_01.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_chain/step_02.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_chain/step_03.mp4?v=17', says: ''},
+  ],
+  explainer_compare: [
+    {clip: 'steps/explainer_compare/step_01.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_compare/step_02.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_compare/step_03.mp4?v=17', says: ''},
   ],
   deform3d: [
-    {clip: 'steps/deform3d/step_01.mp4?v=16', says: 'Two volumes that do not line up.'},
-    {clip: 'steps/deform3d/step_02.mp4?v=16', says: 'Arrows in 3-D, then applied, in one press.'},
+    {clip: 'steps/deform3d/step_01.mp4?v=17', says: 'Two volumes that do not line up.'},
+    {clip: 'steps/deform3d/step_02.mp4?v=17', says: 'Arrows in 3-D, then applied, in one press.'},
   ],
   viewer: [
-    {clip: 'steps/viewer/step_01.mp4?v=16', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
-    {clip: 'steps/viewer/step_02.mp4?v=16', says: 'Each is asked for, computed, and kept.'},
-    {clip: 'steps/viewer/step_03.mp4?v=16', says: 'The view pans. Two chunks are new.', at: 1.2},
-    {clip: 'steps/viewer/step_04.mp4?v=16', says: 'The view zooms in. A finer level is computed.', at: 1.2},
+    {clip: 'steps/viewer/step_01.mp4?v=17', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
+    {clip: 'steps/viewer/step_02.mp4?v=17', says: 'Each is asked for, computed, and kept.'},
+    {clip: 'steps/viewer/step_03.mp4?v=17', says: 'The view pans. Two chunks are new.', at: 1.2},
+    {clip: 'steps/viewer/step_04.mp4?v=17', says: 'The view zooms in. A finer level is computed.', at: 1.2},
   ],
 };
 const LAST = 'end';  // id of the talk's last slide: the counter shows "n / its number"
@@ -440,10 +504,6 @@ const el = id => document.getElementById(id);
 let i = 0, j = 0, started = true;  // slide, step within it, whether the slide's clip has started
 
 function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }
-const LOOKS = ['plotter', 'blueprint', 'explainer', 'chalkboard'];
-const LOOK = (() => { const q = new URLSearchParams(location.search).get('look'); return LOOKS.includes(q) ? q : 'plotter'; })();
-document.documentElement.dataset.look = LOOK;
-if (LOOK !== 'plotter') for (const id in STEPS) for (const st of STEPS[id]) st.clip = st.clip.replace(/^steps\//, 'steps-' + LOOK + '/');
 const INK = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
 function still(clip, n) { return clip.replace(/step_\d+\.mp4/, 'step_' + String(n).padStart(2, '0') + '.png'); }
 function steps(k) { return STEPS[S[k].id] || null; }
@@ -510,7 +570,6 @@ addEventListener('keydown', e => {
   const k = e.key, v = movie();
   if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); back(); }
-  else if (k === 'l') { const u = new URL(location.href); u.searchParams.set('look', LOOKS[(LOOKS.indexOf(LOOK) + 1) % LOOKS.length]); location.href = u.href; }  // next look
   else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   else if (k === 'n') { const n = el('notes'); n.style.display = n.style.display === 'block' ? 'none' : 'block'; }
   else if (k === 'p') { if (stage.classList.contains('off')) power(); else stage.classList.add('off'); }  // black the screen
