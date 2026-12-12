@@ -11,9 +11,9 @@ Nothing is filled with colour or grey. Shading is hatching; emphasis is line wei
 from __future__ import annotations
 
 import numpy as np
-from manim import DOWN, RIGHT, UP, Line, Polygon, Rectangle, Square, VGroup, VMobject
+from manim import DOWN, RIGHT, UP, Line, Polygon, Rectangle, RoundedRectangle, Square, VGroup, VMobject
 
-from plot_look import BG, FG, MUTED, name, number
+from plot_look import ACCENT, BG, CORNER, FG, MUTED, name, number
 
 BOX = 3.0  # line weight of boxes and the arrows between them
 THIN = 1.5  # ticks, hatching
@@ -22,7 +22,8 @@ SLANT = 10  # degrees off vertical of every hatch line, so all hatching reads as
 
 def stage_box(label: str, width: float, height: float = 0.7, size: float = 24) -> VGroup:
     """A stage of a pipeline: a rectangle with its name inside, shrunk to fit if it must be."""
-    box = Rectangle(width=width, height=height, stroke_color=FG, stroke_width=BOX)
+    box = (RoundedRectangle(corner_radius=CORNER, width=width, height=height, stroke_color=FG, stroke_width=BOX) if CORNER
+           else Rectangle(width=width, height=height, stroke_color=FG, stroke_width=BOX))
     text = name(label, size)
     if text.width > width - 0.25:
         text.scale_to_fit_width(width - 0.25)
@@ -90,7 +91,7 @@ def picture_frame(centre, side: float) -> VGroup:
     return framed(Square(side).move_to(centre), every=side / 8)
 
 
-def hatch(centre, w: float, h: float | None = None, gap: float = 0.1, width: float = THIN, color: str = FG) -> VGroup:
+def hatch(centre, w: float, h: float | None = None, gap: float = 0.1, width: float = THIN, color: str = ACCENT) -> VGroup:
     """Slanted parallel lines across a rectangle: shading without a fill. Drawn in with
     ``LaggedStart(*[Create(l) for l in hatch(...)])`` it says "this is running now"."""
     h = w if h is None else h
@@ -113,7 +114,7 @@ def oval(centre, a: float, b: float, width: float = 2.5, sides: int = 14, color:
     return VMobject(stroke_color=color, stroke_width=width).set_points_as_corners(pts)
 
 
-def oval_hatch(centre, a: float, b: float, gap: float = 0.08, width: float = THIN, color: str = FG) -> VGroup:
+def oval_hatch(centre, a: float, b: float, gap: float = 0.08, width: float = THIN, color: str = ACCENT) -> VGroup:
     """Hatching clipped to an oval: a filled object, a mask, a probability (denser is higher)."""
     centre = np.asarray(centre, dtype=float)
     t = np.tan(np.radians(SLANT))

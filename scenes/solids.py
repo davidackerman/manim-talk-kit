@@ -11,7 +11,7 @@ import numpy as np
 from manim import RIGHT, UP, ImageMobject, Line, Polygon, VGroup
 
 from pictures import two_colour
-from plot_look import FG
+from plot_look import ACCENT, FG
 
 BACK = np.array([0.5, 0.5, 0.0])  # where one unit of depth goes on screen: up and to the right, at half scale
 
@@ -111,7 +111,7 @@ def box_hatch(width: float, height: float, depth: float, at=(0.0, 0.0, 0.0), gap
         (hatch((0, 0, 0), reach, height, gap=gap), lambda p: c + w - h + BACK * depth * (p[0] / reach + 0.5) + UP * (p[1] + height / 2)),
     ):
         for ln in flat:
-            g.add(Line(place(ln.get_start()), place(ln.get_end()), stroke_width=ln.get_stroke_width(), color=FG))
+            g.add(Line(place(ln.get_start()), place(ln.get_end()), stroke_width=ln.get_stroke_width(), color=ACCENT))
     return g
 
 

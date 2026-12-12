@@ -1,18 +1,18 @@
 # Looks
 
-A look is a ground colour, a line colour and two greys. They are set in one place for the
-scenes (`LOOKS` in `scenes/plot_look.py`) and one place for the deck (the `:root` lines at the
-top of the CSS in `deck/index.html`). No scene names a colour itself, so every scene renders in
-every look.
+A look is its colours, fonts, ground and corner style. They are set in one place for the scenes
+(`LOOKS` in `scenes/plot_look.py`) and one place for the deck (the `:root` lines at the top of
+the CSS in `deck/index.html`). No scene names a colour or a font itself, so every scene renders
+in every look.
 
-| Look | Ground | Lines | Secondary | Thin rules |
-|---|---|---|---|---|
-| plotter | `#000000` | `#ffffff` | `#b8b8b8` | `#808080` |
-| blueprint | `#103e75` | `#f4f8ff` | `#b9d0ee` | `#7fa3d1` |
-| slate | `#0f1b2d` | `#e9eff5` | `#a3b4c6` | `#62768d` |
+| Look | Ground | Lines | Active | Names | Numbers | Corners |
+|---|---|---|---|---|---|---|
+| plotter | black `#000000` | `#ffffff` | the line colour | Michroma | Courier Prime | square |
+| blueprint | `#1a4a8f` with a grid | `#f2f7ff` | the line colour | Architects Daughter | Architects Daughter | square |
+| explainer | `#0b1a33` deepening to `#0e2a55` | `#eaf1f8` | teal `#3ddbd0` | Poppins | IBM Plex Mono | round |
 
-Image data keeps its own colours in every look: magenta for one image, green for the other, on
-black.
+"Active" is the colour of hatching, which marks what is running now. Image data keeps its own
+colours in every look: magenta for one image, green for the other, on black.
 
 Pick a look for a render with `TALK_LOOK=blueprint`, and for the deck with `?look=blueprint` in
 the address or the `l` key. A look's clips are in `deck/steps-<look>/`; the plotter look's are in
@@ -38,19 +38,23 @@ after computer plots of the 1960s. For a talk given live, one step per press.
 
 ## Blueprint
 
-White line on drafting blue. The same drawings and the same rules as the plotter look.
+White line on blue drafting paper: a fine grid with a stronger line every fourth, and hand
+lettering. The grid is behind every scene and every slide, and lines up between them.
 
 | | |
 |---|---|
-| ![A viewer and a chunked dataset on blue](deck/steps-blueprint/viewer/step_04.png) | ![Image data on a box on blue](deck/steps-blueprint/volume/step_01.png) |
+| ![Three stages on blue grid paper](deck/steps-blueprint/schematic/step_02.png) | ![A viewer and a chunked dataset on blue grid paper](deck/steps-blueprint/viewer/step_04.png) |
 
-## Slate
+## Explainer
 
-Dark navy and a softer white, for a room where pure black and white is harsh.
+After the look of explainer videos such as Adom Industries' "Claude made this radio… but does it
+work?": a navy ground that deepens downward, one teal for whatever is active, round-cornered
+boxes, a clean sans for names and a monospace for numbers. It borrows that video's palette and
+feel; the signal-chain row of icons and the pill tags it uses are not built.
 
 | | |
 |---|---|
-| ![A viewer and a chunked dataset on navy](deck/steps-slate/viewer/step_04.png) | ![Image data on a box on navy](deck/steps-slate/volume/step_01.png) |
+| ![Three stages on navy with teal hatching](deck/steps-explainer/schematic/step_02.png) | ![A viewer and a chunked dataset on navy](deck/steps-explainer/viewer/step_04.png) |
 
 ## Film
 
@@ -98,12 +102,13 @@ like.
 
 ## Making a new look
 
-1. Add a line to `LOOKS` in `scenes/plot_look.py`: ground, lines, secondary, thin rules.
-2. Add a `:root[data-look=...]` line with the same colours to the CSS in `deck/index.html`, and
+1. Add an entry to `LOOKS` in `scenes/plot_look.py`: colours, the two fonts, the corner radius
+   and the backdrop (none, `grid` or `gradient`). Put new font files in `deck/fonts`.
+2. Add a `:root[data-look=...]` line with the same values to the CSS in `deck/index.html`, and
    the name to `LOOKS` in its script.
 3. `sh scenes/render_examples.sh <name>` renders every example into `deck/steps-<name>/`.
 4. Open the deck with `?look=<name>` and look at clip and slide together.
 
-For more than colours (other fonts, filled shapes, a highlight colour), change the helpers in
+For more than that (filled shapes, other arrowheads, a new backdrop), change the helpers in
 `scenes/`. Decide what a highlight is and use only that, and decide what colour means and use it
 for nothing else.

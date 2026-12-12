@@ -19,9 +19,10 @@ python render_steps.py my_scene.py MyScene ../deck/steps/my_scene --draft   # 72
 python render_steps.py my_scene.py MyScene ../deck/steps/my_scene           # 1080p, 30 fps
 ```
 
-The look (plotter, blueprint or slate; see [LOOKS.md](LOOKS.md)) is chosen with `TALK_LOOK`, and
-its clips go in `deck/steps-<look>/`. Never name a colour in a scene: use `FG`, `MUTED`, `HAIR`
-and `BG` from `plot_look`, so the scene renders in every look.
+The look (plotter, blueprint or explainer; see [LOOKS.md](LOOKS.md)) is chosen with `TALK_LOOK`,
+and its clips go in `deck/steps-<look>/`. Never name a colour or a font in a scene: use `FG`,
+`MUTED`, `HAIR`, `BG` and `ACCENT` (what is active now) from `plot_look`, and `name()` and
+`number()` for lettering, so the scene renders in every look.
 
 ```bash
 TALK_LOOK=blueprint python render_steps.py my_scene.py MyScene ../deck/steps-blueprint/my_scene
@@ -58,18 +59,20 @@ from solids import *         # box, block_lines, front_face, near_faces, volume_
 from pictures import *       # tissue, nuclei, render, field, warped, moved, unit, two_colour, outlines, coarse
 ```
 
-## Rules of the look
+## Rules of the drawings
 
-1. Black ground. White lines and lettering. Grey (`MUTED`) for what is secondary.
-2. No colour, except image data: one image magenta (`FIXED`), the other green (`MOVING`), white
-   where they agree. Never colour a line, a box or a word to make it stand out.
+These hold in every look. The look supplies the colours, fonts, ground and corners.
+
+1. Use the look's colours by name: `FG` for lines and lettering, `MUTED` for what is secondary,
+   `ACCENT` for what is active now. Never pick a colour to make one thing stand out.
+2. Image data keeps its own colours: one image magenta (`FIXED`), the other green (`MOVING`),
+   white where they agree.
 3. Nothing is filled. Shading is hatching, 10° off vertical, from `hatch()`.
 4. Two line weights: 3 for boxes, arrows and frames; 1.5 for ticks, hatching and grid lines.
 5. Two arrows: `link()` (solid narrow head) between boxes, `vector()` (thin, open head, dark edge)
    for displacements over image data. Arrows grow from the tail, go faint, stay put while the
    data moves, then fade out, all in one press.
-6. Two fonts: `name()` (Michroma) for names and titles, `number()` (Courier Prime) for numbers,
-   units and captions.
+6. Lettering: `name()` for names and titles, `number()` for numbers, units and captions.
 7. Curves are runs of straight strokes. Dashes are runs of the shape's own points.
 8. 3-D is the oblique view in `solids.py`. Do not use Manim's 3-D camera.
 9. Leave the top fifth of the frame empty. The slide's title and caption go there.
@@ -138,7 +141,7 @@ over part of a clip; leave it off elsewhere.
 People get good results by asking like this. If a request is vaguer, ask for the missing piece
 or pick the nearest example and say which.
 
-- "Make a clip in the plotter look that shows [what happens], one step per press. Start from
+- "Make a clip that shows [what happens], one step per press. Start from
   [example]. Draft at low resolution first."
 - "The audience does not know [the system]. Each step should say what is happening in a few
   words."

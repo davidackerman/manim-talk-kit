@@ -56,23 +56,23 @@ workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
 
 ## Looks
 
-A look is a ground colour, a line colour and two greys, set in one place. No scene names a
-colour, so every scene renders in every look, and the deck's slides follow.
+A look is its colours, fonts, ground and corner style, set in one place. No scene names a colour
+or a font, so every scene renders in every look, and the deck's slides follow.
 
-| Plotter | Blueprint | Slate |
+| Plotter | Blueprint | Explainer |
 |---|---|---|
-| ![White lines on black](deck/steps/viewer/step_04.png) | ![White lines on blue](deck/steps-blueprint/viewer/step_04.png) | ![Soft white lines on navy](deck/steps-slate/viewer/step_04.png) |
-| White on black, after computer plots of the 1960s. The default. | White line on drafting blue. | Dark navy and a softer white. |
+| ![White lines on black](looks/plotter.gif) | ![White lines on blue grid paper](looks/blueprint.gif) | ![Navy ground with teal hatching](looks/explainer.gif) |
+| White line on black, after computer plots of the 1960s. The default. | White line on blue drafting paper with its grid, hand lettering. | Navy that deepens downward, one teal for what is active, round corners. |
 
 ```bash
 cd scenes
 sh render_examples.sh blueprint      # every example, into deck/steps-blueprint
-TALK_LOOK=slate python render_steps.py my_scene.py MyScene ../deck/steps-slate/my_scene
+TALK_LOOK=explainer python render_steps.py my_scene.py MyScene ../deck/steps-explainer/my_scene
 ```
 
-Open the deck with `?look=blueprint` or `?look=slate` at the end of the address, or press `l`
-to go through them. [LOOKS.md](LOOKS.md) has the colours, a fourth look used for narrated
-films, and how to add your own.
+Open the deck with `?look=blueprint` or `?look=explainer` at the end of the address, or press
+`l` to go through them. [LOOKS.md](LOOKS.md) has the colours and fonts, a fourth look used for
+narrated films, and how to add your own.
 
 ## What the examples show
 
@@ -99,33 +99,35 @@ Each is a slide in the template deck and a scene you can copy. The pictures are 
 
 ### Rules
 
-These hold in every look; the colours named are the plotter look's.
+For every look:
 
-- A plain ground, with lines and lettering in one colour (black and white in the plotter look). Grey (`#b8b8b8`) for what is secondary, darker grey
+- One idea per press: a clip is cut into steps, and the slide holds on the last frame of each
+  until the next press, so the pace follows the speaker.
+- Few words. If the picture carries the meaning, leave the caption out. Label every number and
+  show it once.
+- A mark means one thing everywhere. Dashed means asked for, hatched means being computed, a
+  picture means done.
+- "Kept, not recomputed" is shown by leaving a thing exactly as it was while its neighbours
+  change, then pointing at it once.
+- Schematics: a row of named boxes joined by arrows, and under each box a small framed drawing
+  of what that stage produces.
+- 3-D figures are drawn flat in an oblique view: the front face true to scale, the top and one
+  side leaning back, edges drawn over the data.
+- Image data keeps its own colours: magenta (`#ff40ff`) for one image, green (`#00e060`) for the
+  image compared with it, so they show white where they agree.
+
+For the plotter look only (the others relax these; see [LOOKS.md](LOOKS.md)):
+
+- Black ground, white lines and lettering. Grey (`#b8b8b8`) for what is secondary, darker grey
   (`#9a9a9a`) for numbers that are there for reference.
-- No glow, no gradients, no accent colour. Colour appears only in real image data: magenta
-  (`#ff40ff`) for one image, green (`#00e060`) for the image compared with it, so they show white
-  where they agree.
+- No glow, no gradients, no accent colour. Colour appears only in image data.
 - Two fonts, both free (SIL Open Font License): **Michroma** for titles and the names of things,
   **Courier Prime** for numbers, units, captions and body text.
 - Plots have a frame with tick marks. Boxes and the arrows between them are one weight (3), ticks
   and hatching a thinner one (1.5).
-- Nothing is filled. Shading is hatching, all at one slant (10° off vertical): drawn into a box it
-  means "running now", inside an outline it means a filled object.
+- Nothing is filled. Shading is hatching, all at one slant (10° off vertical).
 - One arrowhead between boxes: solid, narrow, three long to one wide. Displacements over image
   data are thin strokes with an open head.
-- Schematics: a row of named boxes joined by arrows, and under each box a small framed drawing of
-  what that stage produces. Drawings are stand-ins made of plotter strokes (ovals as polygons,
-  hatching), and the notes say so.
-- "Kept, not recomputed" is shown by leaving a thing exactly as it was while its neighbours change,
-  then pointing at it once.
-- 3-D figures are drawn flat in an oblique view: the front face true to scale, the top and one side
-  leaning back. Image data goes on the front face; edges are drawn over it.
-- Dashed means asked for, hatched means being computed, a picture means done.
-- Few words. If the picture carries the meaning, leave the caption out. Label every number and
-  show it once.
-- One idea per press: a clip is cut into steps, and the slide holds on the last frame of each
-  until the next press, so the pace follows the speaker.
 
 ### Try it
 
@@ -180,7 +182,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 
 | File | What it gives |
 |---|---|
-| `plot_look.py` | the looks and the palette of the one chosen (`TALK_LOOK`); the two fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
+| `plot_look.py` | the looks, and the colours, fonts and backdrop of the one chosen (`TALK_LOOK`); the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
 | `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thin open-headed arrow with a dark edge, for displacements over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
@@ -240,7 +242,7 @@ The code is under the BSD 3-Clause licence ([LICENSE](LICENSE)). The fonts keep 
 
 ## Fonts
 
-`deck/fonts` holds Michroma and Courier Prime under the SIL Open Font License 1.1
+`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins and IBM Plex Mono under the SIL Open Font License 1.1
 (`OFL.md` there has the copyright lines and the licence).
 
 ## How these were made

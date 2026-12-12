@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Talk title</title>
 <style>
-/* looks: the deck's colours. ?look=blueprint in the address (or key l) picks another; its clips are in steps-<look>/ */
-:root{--bg:#000000;--fg:#ffffff;--muted:#b8b8b8;--dim:#9a9a9a;--rule:#5a5a5a;--track:#2e2e2e}
-:root[data-look=blueprint]{--bg:#103e75;--fg:#f4f8ff;--muted:#b9d0ee;--dim:#9dbbe2;--rule:#5d86ba;--track:#1d5296}
-:root[data-look=slate]{--bg:#0f1b2d;--fg:#e9eff5;--muted:#a3b4c6;--dim:#8497ab;--rule:#40536a;--track:#1c2b40}
+/* looks: colours, fonts, ground and corners. ?look=blueprint in the address (or key l) picks another; its clips are in steps-<look>/ */
+@font-face{font-family:'Architects Daughter';src:url('fonts/ArchitectsDaughter-Regular.ttf')}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-Medium.ttf')}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-Regular.ttf')}
+:root{--bg:#000000;--fg:#ffffff;--muted:#b8b8b8;--dim:#9a9a9a;--rule:#5a5a5a;--track:#2e2e2e;--accent:#ffffff;--mark:#8a8a8a;--radius:0px;
+  --names:'Michroma','Trebuchet MS',sans-serif;--numbers:'Courier Prime','Courier New',monospace;--ground:#000000}
+:root[data-look=blueprint]{--bg:#1a4a8f;--fg:#f2f7ff;--muted:#bcd3f2;--dim:#a3c0ea;--rule:#6f97d0;--track:#2a5fae;--accent:#f2f7ff;--mark:#a3c0ea;
+  --names:'Architects Daughter','Comic Sans MS',cursive;--numbers:'Architects Daughter','Comic Sans MS',cursive;
+  --ground:linear-gradient(to right,transparent calc(50% - .5px),rgba(242,247,255,.26) calc(50% - .5px),rgba(242,247,255,.26) calc(50% + .5px),transparent calc(50% + .5px)) center/135px 135px,linear-gradient(to bottom,transparent calc(50% - .5px),rgba(242,247,255,.26) calc(50% - .5px),rgba(242,247,255,.26) calc(50% + .5px),transparent calc(50% + .5px)) center/135px 135px,linear-gradient(to right,transparent calc(50% - .5px),rgba(242,247,255,.10) calc(50% - .5px),rgba(242,247,255,.10) calc(50% + .5px),transparent calc(50% + .5px)) center/33.75px 33.75px,linear-gradient(to bottom,transparent calc(50% - .5px),rgba(242,247,255,.10) calc(50% - .5px),rgba(242,247,255,.10) calc(50% + .5px),transparent calc(50% + .5px)) center/33.75px 33.75px,#1a4a8f}
+:root[data-look=explainer]{--bg:#0b1a33;--fg:#eaf1f8;--muted:#9db0c6;--dim:#8497ab;--rule:#3a4f6b;--track:#1b2f4d;--accent:#3ddbd0;--mark:#3ddbd0;--radius:14px;
+  --names:'Poppins','Trebuchet MS',sans-serif;--numbers:'IBM Plex Mono','Courier New',monospace;--ground:linear-gradient(to bottom,#0b1a33,#0e2a55)}
 section svg [stroke="#ffffff"]{stroke:var(--fg)} section svg [fill="#ffffff"]{fill:var(--fg)} section svg [fill="#000000"]{fill:var(--bg)}
 section svg [stroke="#9a9a9a"]{stroke:var(--dim)} section svg [stroke="#5a5a5a"]{stroke:var(--rule)}
 
@@ -25,8 +32,8 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 #stage.off section{visibility:hidden!important}
 
 /* look: black ground, white lettering, grey for what is secondary; no other colour outside image data */
-section{padding:128px;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:'Courier Prime','Courier New',monospace}
-h1,h2,.num{font-family:'Michroma','Trebuchet MS',sans-serif;font-weight:400;margin:0}
+section{padding:128px;display:flex;flex-direction:column;background:var(--ground);color:var(--fg);font-family:var(--numbers)}
+h1,h2,.num{font-family:var(--names);font-weight:400;margin:0}
 h1{font-size:96px;line-height:1.1;margin-bottom:40px}
 h2{font-size:60px;line-height:1.15;margin-bottom:48px}
 a{color:var(--fg)}
@@ -71,8 +78,8 @@ video.demo{width:100%;flex:1;min-height:0;object-fit:contain}
 
 /* things on a slide you can touch: buttons, sliders, a canvas. Selected is hatched, as everything "on" is. */
 .live{display:flex;align-items:center;gap:28px;margin-top:26px}
-.live button{font:400 24px 'Michroma','Trebuchet MS',sans-serif;color:var(--fg);background:var(--bg);border:3px solid var(--fg);padding:12px 26px;cursor:pointer}
-.live button.sel{background:repeating-linear-gradient(100deg,var(--bg) 0 9px,var(--dim) 9px 11px)}
+.live button{border-radius:var(--radius);font:400 24px var(--names);color:var(--fg);background:var(--bg);border:3px solid var(--fg);padding:12px 26px;cursor:pointer}
+.live button.sel{background:repeating-linear-gradient(100deg,var(--bg) 0 9px,var(--mark) 9px 11px)}
 .live input[type=range]{-webkit-appearance:none;appearance:none;width:520px;height:34px;background:linear-gradient(var(--fg),var(--fg)) center/100% 3px no-repeat;cursor:pointer}
 .live input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:34px;background:var(--fg);border:0;border-radius:0}
 .live input[type=range]::-moz-range-thumb{width:14px;height:34px;background:var(--fg);border:0;border-radius:0}
@@ -88,7 +95,7 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 #scrub{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:10;display:none;cursor:pointer;opacity:0;transition:opacity .15s}
 #scrub:hover,#scrub.drag,#scrub.always{opacity:1}
 #scrub::before{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--track)}
-#scrubfill{position:absolute;left:0;bottom:0;height:8px;width:0;background:var(--fg)}
+#scrubfill{position:absolute;left:0;bottom:0;height:8px;width:0;background:var(--accent)}
 #notes{position:fixed;left:0;right:0;bottom:0;background:#111;color:#ddd;font:18px/1.4 sans-serif;padding:12px 20px;z-index:8;display:none}
 </style>
 </head>
@@ -263,7 +270,7 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 <rect x="30" y="-11" width="13" height="22"/>
 <path d="M32 -11 L48 -21 M43 -8 L48 -21 M32 11 L48 21 M43 8 L48 21 M45 -24 L51 -18 M45 24 L51 18" fill="none"/>
 </g></g><animateMotion dur="20s" repeatCount="indefinite" rotate="auto"><mpath href="#traj"/></animateMotion></g>
-<text x="960" y="985" text-anchor="middle" font-family="'Courier Prime','Courier New',monospace" font-size="44" fill="#ffffff" stroke="none">LOADING<tspan><animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan><tspan><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan><tspan><animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan></text>
+<text x="960" y="985" text-anchor="middle" style="font-family:var(--numbers)" font-size="44" fill="#ffffff" stroke="none">LOADING<tspan><animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan><tspan><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan><tspan><animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;0.25;0.5;0.75;1" dur="2s" repeatCount="indefinite" calcMode="discrete"/>.</tspan></text>
 </svg>
 <aside hidden>One SVG, animated by itself (svg/earth_moon.svg). Change the word in its last line.</aside>
 </section>
@@ -323,59 +330,59 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 //   at    seconds into the step at which the caption appears (default: at once)
 const STEPS = {
   clip: [
-    {clip: 'steps/example/step_01.mp4?v=13', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
-    {clip: 'steps/example/step_02.mp4?v=13', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
+    {clip: 'steps/example/step_01.mp4?v=14', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
+    {clip: 'steps/example/step_02.mp4?v=14', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
   ],
   schematic: [
-    {clip: 'steps/schematic/step_01.mp4?v=13', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
-    {clip: 'steps/schematic/step_02.mp4?v=13', says: 'A new threshold. The slow stage does not run again.'},
+    {clip: 'steps/schematic/step_01.mp4?v=14', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
+    {clip: 'steps/schematic/step_02.mp4?v=14', says: 'A new threshold. The slow stage does not run again.'},
   ],
   timeline: [
-    {clip: 'steps/timeline/step_01.mp4?v=13', says: ''},
-    {clip: 'steps/timeline/step_02.mp4?v=13', says: ''},
-    {clip: 'steps/timeline/step_03.mp4?v=13', says: 'A step needs no caption when the picture says it.'},
+    {clip: 'steps/timeline/step_01.mp4?v=14', says: ''},
+    {clip: 'steps/timeline/step_02.mp4?v=14', says: ''},
+    {clip: 'steps/timeline/step_03.mp4?v=14', says: 'A step needs no caption when the picture says it.'},
   ],
   solid: [
-    {clip: 'steps/solid/step_01.mp4?v=13', says: 'Image data on the front, the top and the side.'},
-    {clip: 'steps/solid/step_02.mp4?v=13', says: 'Cut into blocks.'},
-    {clip: 'steps/solid/step_03.mp4?v=13', says: 'Pulled apart, each block shows its own three faces.'},
-    {clip: 'steps/solid/step_04.mp4?v=13', says: 'The blocks being worked on are hatched all over.'},
-    {clip: 'steps/solid/step_05.mp4?v=13', says: 'The same data, drawn as outlines.'},
+    {clip: 'steps/solid/step_01.mp4?v=14', says: 'Image data on the front, the top and the side.'},
+    {clip: 'steps/solid/step_02.mp4?v=14', says: 'Cut into blocks.'},
+    {clip: 'steps/solid/step_03.mp4?v=14', says: 'Pulled apart, each block shows its own three faces.'},
+    {clip: 'steps/solid/step_04.mp4?v=14', says: 'The blocks being worked on are hatched all over.'},
+    {clip: 'steps/solid/step_05.mp4?v=14', says: 'The same data, drawn as outlines.'},
   ],
   volume: [
-    {clip: 'steps/volume/step_01.mp4?v=13', says: ''},
-    {clip: 'steps/volume/step_02.mp4?v=13', says: 'Planes come off the front, one at a time.'},
+    {clip: 'steps/volume/step_01.mp4?v=14', says: ''},
+    {clip: 'steps/volume/step_02.mp4?v=14', says: 'Planes come off the front, one at a time.'},
   ],
   drawn: [
-    {clip: 'steps/drawn/step_01.mp4?v=13', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
+    {clip: 'steps/drawn/step_01.mp4?v=14', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
   ],
   deform: [
-    {clip: 'steps/deform/step_01.mp4?v=13', says: 'Two images that do not line up.'},
-    {clip: 'steps/deform/step_02.mp4?v=13', says: 'The arrows of the deformation, then the tissue moves along them.'},
+    {clip: 'steps/deform/step_01.mp4?v=14', says: 'Two images that do not line up.'},
+    {clip: 'steps/deform/step_02.mp4?v=14', says: 'The arrows of the deformation, then the tissue moves along them.'},
   ],
   search: [
-    {clip: 'steps/search/step_01.mp4?v=13', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
+    {clip: 'steps/search/step_01.mp4?v=14', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
   ],
   scroll: [
-    {clip: 'steps/scroll/step_01.mp4?v=13', says: 'One number per slice, a threshold, and the slices past it.'},
-    {clip: 'steps/scroll/step_02.mp4?v=13', says: 'The cursor follows the slice shown.'},
+    {clip: 'steps/scroll/step_01.mp4?v=14', says: 'One number per slice, a threshold, and the slices past it.'},
+    {clip: 'steps/scroll/step_02.mp4?v=14', says: 'The cursor follows the slice shown.'},
   ],
   zoom: [
-    {clip: 'steps/zoom/step_01.mp4?v=13', says: 'A box 100 pixels wide in an image of 1600.'},
-    {clip: 'steps/zoom/step_02.mp4?v=13', says: ''},
+    {clip: 'steps/zoom/step_01.mp4?v=14', says: 'A box 100 pixels wide in an image of 1600.'},
+    {clip: 'steps/zoom/step_02.mp4?v=14', says: ''},
   ],
   turn: [
-    {clip: 'steps/turn/step_01.mp4?v=13', says: ''},
+    {clip: 'steps/turn/step_01.mp4?v=14', says: ''},
   ],
   deform3d: [
-    {clip: 'steps/deform3d/step_01.mp4?v=13', says: 'Two volumes that do not line up.'},
-    {clip: 'steps/deform3d/step_02.mp4?v=13', says: 'Arrows in 3-D, then applied, in one press.'},
+    {clip: 'steps/deform3d/step_01.mp4?v=14', says: 'Two volumes that do not line up.'},
+    {clip: 'steps/deform3d/step_02.mp4?v=14', says: 'Arrows in 3-D, then applied, in one press.'},
   ],
   viewer: [
-    {clip: 'steps/viewer/step_01.mp4?v=13', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
-    {clip: 'steps/viewer/step_02.mp4?v=13', says: 'Each is asked for, computed, and kept.'},
-    {clip: 'steps/viewer/step_03.mp4?v=13', says: 'The view pans. Two chunks are new.', at: 1.2},
-    {clip: 'steps/viewer/step_04.mp4?v=13', says: 'The view zooms in. A finer level is computed.', at: 1.2},
+    {clip: 'steps/viewer/step_01.mp4?v=14', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
+    {clip: 'steps/viewer/step_02.mp4?v=14', says: 'Each is asked for, computed, and kept.'},
+    {clip: 'steps/viewer/step_03.mp4?v=14', says: 'The view pans. Two chunks are new.', at: 1.2},
+    {clip: 'steps/viewer/step_04.mp4?v=14', says: 'The view zooms in. A finer level is computed.', at: 1.2},
   ],
 };
 const LAST = 'end';  // id of the talk's last slide: the counter shows "n / its number"
@@ -385,7 +392,7 @@ const el = id => document.getElementById(id);
 let i = 0, j = 0, started = true;  // slide, step within it, whether the slide's clip has started
 
 function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }
-const LOOKS = ['plotter', 'blueprint', 'slate'];
+const LOOKS = ['plotter', 'blueprint', 'explainer'];
 const LOOK = (() => { const q = new URLSearchParams(location.search).get('look'); return LOOKS.includes(q) ? q : 'plotter'; })();
 document.documentElement.dataset.look = LOOK;
 if (LOOK !== 'plotter') for (const id in STEPS) for (const st of STEPS[id]) st.clip = st.clip.replace(/^steps\//, 'steps-' + LOOK + '/');

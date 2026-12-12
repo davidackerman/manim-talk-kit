@@ -93,3 +93,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+## Fonts for the other looks
+
+The same SIL Open Font License 1.1 covers these, with these copyright lines:
+
+- **Architects Daughter** (blueprint look): Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com).
+- **Poppins** (explainer look): Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
+- **IBM Plex Mono** (explainer look): Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
