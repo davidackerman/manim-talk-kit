@@ -24,12 +24,18 @@ anything Manim can draw. Every picture below is a slide in the example deck.
 Coloured shapes, smooth curves, LaTeX lettering, moving cameras and 3-D, as in 3Blue1Brown's
 videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX install.
 
-|  |  |  |
-|---|---|---|
-| ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moves the plane](looks/gallery/classic_transform.gif) | ![A neural network](looks/gallery/classic_network.gif) |
-| **The area under a curve**: rectangles that get thinner, then the integral | **A matrix moves the plane**: the grid and the basis vectors follow it | **A neural network**: weights as coloured lines, a signal passing through |
-| ![Waves that add up](looks/gallery/classic_fourier.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) | ![Four points on a sphere](looks/gallery/classic_sphere.gif) |
-| **Waves that add up**: sines to a square wave, then circles on circles drawing a curve | **A surface in 3-D**: the camera goes round it, a point rolls downhill | **Four points on a sphere**: the solid they span, the camera going round |
+<table>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/classic_graph.gif" alt="The area under a curve" width="100%"><br><b>The area under a curve</b>: rectangles that get thinner, then the integral</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_transform.gif" alt="A matrix moves the plane" width="100%"><br><b>A matrix moves the plane</b>: the grid and the basis vectors follow it</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_network.gif" alt="A neural network" width="100%"><br><b>A neural network</b>: weights as coloured lines, a signal passing through</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/classic_fourier.gif" alt="Waves that add up" width="100%"><br><b>Waves that add up</b>: sines to a square wave, then circles on circles drawing a curve</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_surface.gif" alt="A surface in 3-D" width="100%"><br><b>A surface in 3-D</b>: the camera goes round it, a point rolls downhill</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_sphere.gif" alt="Four points on a sphere" width="100%"><br><b>Four points on a sphere</b>: the solid they span, the camera going round</td>
+</tr>
+</table>
 
 ### An explainer-video style
 
@@ -37,10 +43,12 @@ A navy ground that deepens downward, solid round-cornered panels, one teal for w
 talked about, a row of stages with the current one lit, pill tags. Inspired by Adom
 Industries' YouTube video ["Claude made this radio… but does it work?"](https://www.youtube.com/results?search_query=Adom+Industries+Claude+made+this+radio+but+does+it+work). Scenes in [`scenes/explainer.py`](scenes/explainer.py).
 
-|  |  |
-|---|---|
-| ![A pipeline](looks/gallery/explainer_chain.gif) | ![A comparison](looks/gallery/explainer_compare.gif) |
-| **A pipeline**: the stage being talked about lit, a plot with its peak named, the data beside it | **A comparison**: two cards with a bar and a number each |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="looks/gallery/explainer_chain.gif" alt="A pipeline" width="100%"><br><b>A pipeline</b>: the stage being talked about lit, a plot with its peak named, the data beside it</td>
+<td width="50%" valign="top"><img src="looks/gallery/explainer_compare.gif" alt="A comparison" width="100%"><br><b>A comparison</b>: two cards with a bar and a number each</td>
+</tr>
+</table>
 
 ### A 1960s plotter style
 
@@ -48,23 +56,38 @@ White line drawings on black, like the computer plots of the 1960s (NASA's missi
 one), with colour only in image data. Made for a talk about microscopy software, so the
 examples are about image data. Scenes in `scenes/example_*.py`, with helpers for the drawing.
 
-|  |  |  |
-|---|---|---|
-| ![A schematic](looks/gallery/schematic.gif) | ![A viewer](looks/gallery/viewer.gif) | ![A volume](looks/gallery/volume.gif) |
-| **A schematic**: stages, arrows, what each produces, how often each ran | **A viewer**: a chunked dataset, a view that pans and zooms, chunks computed where it looks | **A volume**: image data on the front, top and side, stepped through plane by plane |
-| ![Blocks](looks/gallery/solid.gif) | ![A timing graph](looks/gallery/timeline.gif) | ![A drawing in place of data](looks/gallery/drawn.gif) |
-| **Blocks**: a slab cut into blocks and pulled apart, then drawn as outlines | **A timing graph**: spans of time as hatched bars | **A drawing in place of data**: a dashed outline settling onto a solid one |
+<table>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/schematic.gif" alt="A schematic" width="100%"><br><b>A schematic</b>: stages, arrows, what each produces, how often each ran</td>
+<td width="33%" valign="top"><img src="looks/gallery/viewer.gif" alt="A viewer" width="100%"><br><b>A viewer</b>: a chunked dataset, a view that pans and zooms, chunks computed where it looks</td>
+<td width="33%" valign="top"><img src="looks/gallery/volume.gif" alt="A volume" width="100%"><br><b>A volume</b>: image data on the front, top and side, stepped through plane by plane</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/solid.gif" alt="Blocks" width="100%"><br><b>Blocks</b>: a slab cut into blocks and pulled apart, then drawn as outlines</td>
+<td width="33%" valign="top"><img src="looks/gallery/timeline.gif" alt="A timing graph" width="100%"><br><b>A timing graph</b>: spans of time as hatched bars</td>
+<td width="33%" valign="top"><img src="looks/gallery/drawn.gif" alt="A drawing in place of data" width="100%"><br><b>A drawing in place of data</b>: a dashed outline settling onto a solid one</td>
+</tr>
+</table>
 
 <details><summary>Seven more</summary>
 
-|  |  |  |
-|---|---|---|
-| ![A deformation on data](looks/gallery/deform.gif) | ![A deformation in 3-D](looks/gallery/deform3d.gif) | ![A search](looks/gallery/search.gif) |
-| **A deformation on data**: arrows first, then the tissue moves along them | **A deformation in 3-D**: arrows through the box's projection, then applied | **A search**: every offset scored, a map filling in |
-| ![Slices and a measure](looks/gallery/scroll.gif) | ![A zoom that stays sharp](looks/gallery/zoom.gif) | ![A volume, turning](looks/gallery/turn.gif) |
-| **Slices and a measure**: a chart cursor that follows the slice shown | **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight |
-| ![A plot](looks/gallery/example.gif) |  |  |
-| **A plot**: a curve in a tick-marked frame |  |  |
+<table>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/deform.gif" alt="A deformation on data" width="100%"><br><b>A deformation on data</b>: arrows first, then the tissue moves along them</td>
+<td width="33%" valign="top"><img src="looks/gallery/deform3d.gif" alt="A deformation in 3-D" width="100%"><br><b>A deformation in 3-D</b>: arrows through the box's projection, then applied</td>
+<td width="33%" valign="top"><img src="looks/gallery/search.gif" alt="A search" width="100%"><br><b>A search</b>: every offset scored, a map filling in</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/scroll.gif" alt="Slices and a measure" width="100%"><br><b>Slices and a measure</b>: a chart cursor that follows the slice shown</td>
+<td width="33%" valign="top"><img src="looks/gallery/zoom.gif" alt="A zoom that stays sharp" width="100%"><br><b>A zoom that stays sharp</b>: from 1600 pixels wide to 100</td>
+<td width="33%" valign="top"><img src="looks/gallery/turn.gif" alt="A volume, turning" width="100%"><br><b>A volume, turning</b>: brightest value along each line of sight</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/example.gif" alt="A plot" width="100%"><br><b>A plot</b>: a curve in a tick-marked frame</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
 
 </details>
 
@@ -77,10 +100,13 @@ colour and fonts. [LOOKS.md](LOOKS.md) says how.
 
 A slide can also be a small program in the same look: a `<canvas>` and a few lines of script.
 
-|  |  |  |
-|---|---|---|
-| [![Buttons](looks/interactive/pick.gif)](https://davidackerman.github.io/manim-talk-kit/deck/#pick) | [![A slider](looks/interactive/slide.gif)](https://davidackerman.github.io/manim-talk-kit/deck/#slide) | [![Tiles](looks/interactive/prisms.gif)](https://davidackerman.github.io/manim-talk-kit/deck/#prisms) |
-| **Buttons** that switch the picture | **A slider** that sets a threshold, with a live count | **Tiles** whose motion and amount you pick |
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#pick"><img src="looks/interactive/pick.gif" alt="Buttons" width="100%"></a><br><b>Buttons</b> that switch the picture</td>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#slide"><img src="looks/interactive/slide.gif" alt="A slider" width="100%"></a><br><b>A slider</b> that sets a threshold, with a live count</td>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#prisms"><img src="looks/interactive/prisms.gif" alt="Tiles" width="100%"></a><br><b>Tiles</b> whose motion and amount you pick</td>
+</tr>
+</table>
 
 Click one to try it.
 
