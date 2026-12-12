@@ -1,9 +1,10 @@
 # manim-talk-kit
 
-Animated slides for scientific talks, made with [Manim](https://www.manim.community/), the
-Python library behind 3Blue1Brown's videos. An animation is cut into steps, and a slide deck
-that is one HTML file plays one step per key press, so the speaker sets the pace. The kit comes
-in several looks, with helpers, example animations on made-up data and a template deck.
+A way to put animations into slides. The animations are made with
+[Manim](https://www.manim.community/), the Python library behind 3Blue1Brown's videos, and cut
+into steps. The deck is one HTML file: it plays one step per key press, so the speaker sets the
+pace, and the same file holds ordinary slides and slides with buttons and sliders. The style is
+a choice: four looks are included, and adding one is a few lines.
 
 **[Open the example deck](https://davidackerman.github.io/manim-talk-kit/deck/)** (arrow keys or
 space; press `l` to change the look).
@@ -59,10 +60,13 @@ workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
 A look is its colours, fonts, ground and corner style, set in one place. No scene names a colour
 or a font, so every scene renders in every look, and the deck's slides follow.
 
-| Plotter | Blueprint | Explainer |
-|---|---|---|
-| ![White lines on black](looks/plotter.gif) | ![White lines on blue grid paper](looks/blueprint.gif) | ![Navy ground with teal hatching](looks/explainer.gif) |
-| White line on black, after computer plots of the 1960s. The default. | White line on blue drafting paper with its grid, hand lettering. | Navy that deepens downward, one teal for what is active, round corners. |
+| Plotter | Blueprint |
+|---|---|
+| ![White lines on black](looks/plotter.gif) | ![White lines on blue grid paper](looks/blueprint.gif) |
+| White line on black, after computer plots of the 1960s. | White line on blue drafting paper with its grid, hand lettering. |
+| **Explainer** | **Chalkboard** |
+| ![Navy ground with teal hatching](looks/explainer.gif) | ![Chalk on a green board](looks/chalkboard.gif) |
+| Navy that deepens downward, teal for what is active, round corners. Inspired by Adom Industries' explainer videos. | Chalk white on a green board, yellow chalk for what is active. |
 
 ```bash
 cd scenes
@@ -70,30 +74,35 @@ sh render_examples.sh blueprint      # every example, into deck/steps-blueprint
 TALK_LOOK=explainer python render_steps.py my_scene.py MyScene ../deck/steps-explainer/my_scene
 ```
 
-Open the deck with `?look=blueprint` or `?look=explainer` at the end of the address, or press
-`l` to go through them. [LOOKS.md](LOOKS.md) has the colours and fonts, a fourth look used for
-narrated films, and how to add your own.
+Open the deck with `?look=blueprint`, `?look=explainer` or `?look=chalkboard` at the end of the
+address, or press `l` to go through them. [LOOKS.md](LOOKS.md) has the colours and fonts, one
+more look used for narrated films, and how to add your own.
 
 ## What the examples show
 
-Each is a slide in the template deck and a scene you can copy. The pictures are in the plotter look.
+Each is a slide in the template deck and a scene you can copy. They are shown here in a mix of
+the looks; every one renders in all four.
 
 | | |
 |---|---|
 | **A schematic**: stages, arrows, what each produces, how often each ran | **A viewer**: a chunked dataset, a view that pans and zooms, chunks computed where it looks |
-| ![Three stages with a drawing under each](deck/steps/schematic/step_02.png) | ![A dataset grid and a viewer panel](deck/steps/viewer/step_04.png) |
-| **A volume**: image data on the front, top and side, stepped through plane by plane | **Blocks**: a slab cut into blocks and pulled apart, the ones being worked on hatched on every face |
-| ![Image data on three faces of a box](deck/steps/volume/step_01.png) | ![A slab of image data cut into blocks](deck/steps/solid/step_04.png) |
-| **Outlines**: the same data drawn as a plotter would | **A timing graph**: spans of time as hatched bars |
-| ![Image data as level lines](deck/steps/solid/step_05.png) | ![Hatched bars over a seconds axis](deck/steps/timeline/step_03.png) |
-| **A drawing in place of data**: a dashed outline settling onto a solid one | **A deformation on data**: arrows first, then applied, with a number that follows it |
-| ![A dashed outline over a solid one, with a grid of blocks](deck/steps/drawn/step_01.png) | ![Image data with displacement arrows](deck/steps/deform/step_02.png) |
+| ![A schematic](looks/gallery/schematic.gif) | ![A viewer](looks/gallery/viewer.gif) |
+| **A volume**: image data on the front, top and side, stepped through plane by plane | **Blocks**: a slab cut into blocks and pulled apart, the ones being worked on hatched, then drawn as outlines |
+| ![A volume](looks/gallery/volume.gif) | ![Blocks](looks/gallery/solid.gif) |
+| **A timing graph**: spans of time as hatched bars | **A drawing in place of data**: a dashed outline settling onto a solid one |
+| ![A timing graph](looks/gallery/timeline.gif) | ![A drawing in place of data](looks/gallery/drawn.gif) |
+| **A deformation on data**: arrows first, then the tissue moves along them, with a number that follows | **A deformation in 3-D**: arrows through the box's projection, then applied |
+| ![A deformation on data](looks/gallery/deform.gif) | ![A deformation in 3-D](looks/gallery/deform3d.gif) |
 | **A search**: every offset scored, a map filling in, a ring on the best so far | **Slices and a measure**: a chart cursor that follows the slice shown, a threshold, a hatched band |
-| ![A block, a window and a map of scores](deck/steps/search/step_01.png) | ![A slice beside a chart with a cursor](deck/steps/scroll/step_02.png) |
+| ![A search](looks/gallery/search.gif) | ![Slices and a measure](looks/gallery/scroll.gif) |
 | **A zoom that stays sharp**: from 1600 pixels wide to 100 | **A volume, turning**: brightest value along each line of sight, in a wire box |
-| ![A zoomed view of image data](deck/steps/zoom/step_02.png) | ![A volume in a wire box](deck/steps/turn/step_01.png) |
-| **A deformation in 3-D**: arrows through the box's projection, then applied | **A plot**: a curve in a tick-marked frame |
-| ![A box of image data with arrows](deck/steps/deform3d/step_01.png) | ![A curve in a plot frame](deck/steps/example/step_02.png) |
+| ![A zoom that stays sharp](looks/gallery/zoom.gif) | ![A volume, turning](looks/gallery/turn.gif) |
+| **A plot**: a curve in a tick-marked frame | |
+| ![A plot](looks/gallery/example.gif) | |
+
+The deck also has slides you can touch: buttons that switch a picture, a slider that sets a
+threshold, and tiles whose motion you pick. Those are in the
+[example deck](https://davidackerman.github.io/manim-talk-kit/deck/#pick).
 
 [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) says how each kind is done.
 
@@ -242,7 +251,8 @@ The code is under the BSD 3-Clause licence ([LICENSE](LICENSE)). The fonts keep 
 
 ## Fonts
 
-`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins and IBM Plex Mono under the SIL Open Font License 1.1
+`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins, IBM Plex Mono, Caveat
+Brush and Patrick Hand under the SIL Open Font License 1.1
 (`OFL.md` there has the copyright lines and the licence).
 
 ## How these were made

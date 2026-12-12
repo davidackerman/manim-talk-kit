@@ -34,6 +34,9 @@ LOOKS = {
     # an explainer video: navy that deepens downward, one teal for what is active, round corners
     "explainer": dict(bg="#0b1a33", fg="#eaf1f8", muted="#9db0c6", hair="#4f6682", accent="#3ddbd0",
                       names="Poppins", numbers="IBM Plex Mono", corner=0.14, backdrop="gradient"),
+    # a chalkboard: chalk white on dark green, yellow chalk for what is active, chalk lettering
+    "chalkboard": dict(bg="#22382d", fg="#f3f0e4", muted="#c4cbbd", hair="#7f9486", accent="#f2d16b",
+                       names="Caveat Brush", numbers="Patrick Hand", corner=0.0, backdrop=None),
 }
 LOOK = os.environ.get("TALK_LOOK", "plotter")
 if LOOK not in LOOKS:

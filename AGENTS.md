@@ -19,7 +19,7 @@ python render_steps.py my_scene.py MyScene ../deck/steps/my_scene --draft   # 72
 python render_steps.py my_scene.py MyScene ../deck/steps/my_scene           # 1080p, 30 fps
 ```
 
-The look (plotter, blueprint or explainer; see [LOOKS.md](LOOKS.md)) is chosen with `TALK_LOOK`,
+The look (plotter, blueprint, explainer or chalkboard; see [LOOKS.md](LOOKS.md)) is chosen with `TALK_LOOK`,
 and its clips go in `deck/steps-<look>/`. Never name a colour or a font in a scene: use `FG`,
 `MUTED`, `HAIR`, `BG` and `ACCENT` (what is active now) from `plot_look`, and `name()` and
 `number()` for lettering, so the scene renders in every look.

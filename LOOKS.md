@@ -10,6 +10,7 @@ in every look.
 | plotter | black `#000000` | `#ffffff` | the line colour | Michroma | Courier Prime | square |
 | blueprint | `#1a4a8f` with a grid | `#f2f7ff` | the line colour | Architects Daughter | Architects Daughter | square |
 | explainer | `#0b1a33` deepening to `#0e2a55` | `#eaf1f8` | teal `#3ddbd0` | Poppins | IBM Plex Mono | round |
+| chalkboard | green `#22382d` | `#f3f0e4` | yellow `#f2d16b` | Caveat Brush | Patrick Hand | square |
 
 "Active" is the colour of hatching, which marks what is running now. Image data keeps its own
 colours in every look: magenta for one image, green for the other, on black.
@@ -56,9 +57,17 @@ feel; the signal-chain row of icons and the pill tags it uses are not built.
 |---|---|
 | ![Three stages on navy with teal hatching](deck/steps-explainer/schematic/step_02.png) | ![A viewer and a chunked dataset on navy](deck/steps-explainer/viewer/step_04.png) |
 
+## Chalkboard
+
+Chalk white on a dark green board, yellow chalk for whatever is active, chalk lettering.
+
+| | |
+|---|---|
+| ![Three stages in chalk](deck/steps-chalkboard/schematic/step_02.png) | ![A viewer and a chunked dataset on a green board](deck/steps-chalkboard/viewer/step_04.png) |
+
 ## Film
 
-Not one of the three above: it has its own code and is shown here as pictures only. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
+Not one of the four above: it has its own code and is shown here as pictures only. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
 ground, rounded filled panels, one amber colour for whatever the film is talking about now. For
 a film that plays by itself with a narrator.
 

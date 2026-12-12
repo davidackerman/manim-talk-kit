@@ -101,3 +101,5 @@ The same SIL Open Font License 1.1 covers these, with these copyright lines:
 - **Architects Daughter** (blueprint look): Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com).
 - **Poppins** (explainer look): Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins).
 - **IBM Plex Mono** (explainer look): Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+- **Caveat Brush** (chalkboard look): Copyright 2015 Google Inc. All Rights Reserved.
+- **Patrick Hand** (chalkboard look): Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at).
