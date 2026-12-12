@@ -100,7 +100,7 @@ def volume_box(faces, width: float, height: float, depth: float, at=(0.0, 0.0, 0
 def box_hatch(width: float, height: float, depth: float, at=(0.0, 0.0, 0.0), gap: float = 0.12) -> VGroup:
     """Hatching over all three faces of a box that show, so the whole block reads as being worked
     on and not only its front."""
-    from schematic import hatch
+    from schematic import line_hatch as hatch  # lines in every style: a fill would hide the data
 
     c = np.asarray(at, dtype=float)
     w, h = RIGHT * width / 2, UP * height / 2

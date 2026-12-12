@@ -23,3 +23,8 @@ gif plotter zoom looks/gallery/zoom.gif 480
 gif blueprint turn looks/gallery/turn.gif 480
 gif plotter deform3d looks/gallery/deform3d.gif 480
 gif chalkboard example looks/gallery/example.gif 480
+classic() {  # example, output
+  n=$(ls deck/styles/$1/step_*.mp4 | wc -l); in=""; for f in deck/styles/$1/step_*.mp4; do in="$in -i $f"; done
+  ffmpeg -y -loglevel error $in -filter_complex "concat=n=$n:v=1,setpts=PTS/1.3,fps=10,scale=420:-1:flags=lanczos,tpad=stop_mode=clone:stop_duration=1.5,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" $2
+}
+for s in classic_graph classic_transform classic_surface; do classic $s looks/gallery/$s.gif; done

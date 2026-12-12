@@ -3,8 +3,8 @@
 A way to put animations into slides. The animations are made with
 [Manim](https://www.manim.community/), the Python library behind 3Blue1Brown's videos, and cut
 into steps. The deck is one HTML file: it plays one step per key press, so the speaker sets the
-pace, and the same file holds ordinary slides and slides with buttons and sliders. The style is
-a choice: four looks are included, and adding one is a few lines.
+pace, and the same file holds ordinary slides and slides with buttons and sliders. How it looks
+is a choice: a colour scheme and a drawing style, picked separately, or Manim's own style.
 
 **[Open the example deck](https://davidackerman.github.io/manim-talk-kit/deck/)** (arrow keys or
 space; press `l` to change the look).
@@ -57,31 +57,60 @@ workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
 
 ## Looks
 
-A look is its colours, fonts, ground and corner style, set in one place. No scene names a colour
-or a font, so every scene renders in every look, and the deck's slides follow.
+A look has two parts, chosen separately: a **colour scheme** (colours and ground) and a
+**drawing style** (how boxes, ovals, shading and lettering are drawn). No scene names a colour,
+a font or a way of drawing, so one scene renders in every pairing:
 
-| Plotter | Blueprint |
+![One scene in four colour schemes and three drawing styles](deck/grid.png)
+
+| Colour scheme | |
 |---|---|
-| ![White lines on black](looks/plotter.gif) | ![White lines on blue grid paper](looks/blueprint.gif) |
-| White line on black, after computer plots of the 1960s. | White line on blue drafting paper with its grid, hand lettering. |
-| **Explainer** | **Chalkboard** |
-| ![Navy ground with teal hatching](looks/explainer.gif) | ![Chalk on a green board](looks/chalkboard.gif) |
-| Navy that deepens downward, teal for what is active, round corners. Inspired by Adom Industries' explainer videos. | Chalk white on a green board, yellow chalk for what is active. |
+| `plotter` | white on black, no other colour |
+| `blueprint` | white on blue drafting paper with its grid |
+| `explainer` | navy that deepens downward, one teal for what is active; inspired by Adom Industries' explainer videos |
+| `chalkboard` | chalk white on a green board, yellow chalk for what is active |
+
+| Drawing style | |
+|---|---|
+| `plot` | as a pen plotter draws: square outlines, ovals of straight strokes, shading by hatching |
+| `solid` | filled round-cornered panels, smooth ovals, shading by a fill |
+| `hand` | drawn by hand: outlines that wobble, scribbled shading, hand lettering |
+
+Four pairings have names, and the example deck has every clip in each (`l` goes through them):
+
+| Plotter (plotter, plot) | Blueprint (blueprint, hand) |
+|---|---|
+| ![White lines on black](looks/plotter.gif) | ![Hand drawing on blue grid paper](looks/blueprint.gif) |
+| **Explainer** (explainer, solid) | **Chalkboard** (chalkboard, hand) |
+| ![Solid shapes on navy with teal](looks/explainer.gif) | ![Chalk on a green board](looks/chalkboard.gif) |
 
 ```bash
 cd scenes
-sh render_examples.sh blueprint      # every example, into deck/steps-blueprint
-TALK_LOOK=explainer python render_steps.py my_scene.py MyScene ../deck/steps-explainer/my_scene
+sh render_examples.sh explainer      # every example in a named look, into deck/steps-explainer
+TALK_PALETTE=chalkboard TALK_STYLE=solid python render_steps.py my_scene.py MyScene ../deck/steps/my_scene
 ```
 
 Open the deck with `?look=blueprint`, `?look=explainer` or `?look=chalkboard` at the end of the
-address, or press `l` to go through them. [LOOKS.md](LOOKS.md) has the colours and fonts, one
-more look used for narrated films, and how to add your own.
+address. [LOOKS.md](LOOKS.md) has the colours and fonts and how to add a scheme or a style.
+
+### Manim's own style
+
+Nothing ties a clip to these looks. `scenes/style_classic.py` has three scenes written the way
+Manim is usually used: filled shapes, smooth curves, its own colours, LaTeX lettering and the
+3-D camera. A slide can carry its own look (`<section data-look="classic">`), so one deck can
+mix them.
+
+| | | |
+|---|---|---|
+| ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moving the plane](looks/gallery/classic_transform.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) |
+| The area under a curve | A matrix moving the plane | A surface, the camera going round it |
+
+These need a LaTeX install; the other scenes do not.
 
 ## What the examples show
 
 Each is a slide in the template deck and a scene you can copy. They are shown here in a mix of
-the looks; every one renders in all four.
+the four named looks; every one renders in any colour scheme and drawing style.
 
 | | |
 |---|---|
@@ -125,7 +154,7 @@ For every look:
 - Image data keeps its own colours: magenta (`#ff40ff`) for one image, green (`#00e060`) for the
   image compared with it, so they show white where they agree.
 
-For the plotter look only (the others relax these; see [LOOKS.md](LOOKS.md)):
+For the plotter look only (plotter colours, plot style; the others relax these):
 
 - Black ground, white lines and lettering. Grey (`#b8b8b8`) for what is secondary, darker grey
   (`#9a9a9a`) for numbers that are there for reference.
@@ -191,7 +220,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 
 | File | What it gives |
 |---|---|
-| `plot_look.py` | the looks, and the colours, fonts and backdrop of the one chosen (`TALK_LOOK`); the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
+| `plot_look.py` | the colour schemes and drawing styles, and the one chosen (`TALK_LOOK`, or `TALK_PALETTE` and `TALK_STYLE`); the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
 | `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thin open-headed arrow with a dark edge, for displacements over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
 | `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
 | `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
@@ -200,6 +229,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | `example_schematic.py` | three stages whose results are kept, two steps |
 | `example_more.py` | `ExampleTimeline` (bars over a seconds axis), `ExampleSolid` (a slab cut into blocks that are pulled apart and hatched, then drawn as outlines), `ExampleVolume` (data on three faces, stepped through), `ExampleViewer` (a chunked dataset and a viewer that pans and zooms) |
 | `example_deform.py` | `ExampleDrawn` (drawn outlines, fixed solid and moving dashed: a rigid fit, a coarse solve and block fits in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
+| `style_classic.py` | `ClassicGraph`, `ClassicTransform`, `ClassicSurface`: scenes in Manim's own style |
 | `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn` |
 | `render_examples.sh` | renders every example in one look |
 | `render_steps.py` | renders a scene and writes what the deck plays: `step_00.png` (held before the first press), then `step_NN.mp4` and `step_NN.png` (the frame it ends on) for each step |
@@ -251,8 +281,8 @@ The code is under the BSD 3-Clause licence ([LICENSE](LICENSE)). The fonts keep 
 
 ## Fonts
 
-`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins, IBM Plex Mono, Caveat
-Brush and Patrick Hand under the SIL Open Font License 1.1
+`deck/fonts` holds Michroma, Courier Prime, Architects Daughter, Poppins, IBM Plex Mono and
+Patrick Hand under the SIL Open Font License 1.1
 (`OFL.md` there has the copyright lines and the licence).
 
 ## How these were made

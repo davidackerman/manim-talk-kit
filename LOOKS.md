@@ -1,73 +1,68 @@
 # Looks
 
-A look is its colours, fonts, ground and corner style. They are set in one place for the scenes
-(`LOOKS` in `scenes/plot_look.py`) and one place for the deck (the `:root` lines at the top of
-the CSS in `deck/index.html`). No scene names a colour or a font itself, so every scene renders
-in every look.
+A look has two parts, chosen separately. Both are set in `scenes/plot_look.py`, and no scene
+names a colour, a font or a way of drawing, so one scene renders in every pairing.
 
-| Look | Ground | Lines | Active | Names | Numbers | Corners |
-|---|---|---|---|---|---|---|
-| plotter | black `#000000` | `#ffffff` | the line colour | Michroma | Courier Prime | square |
-| blueprint | `#1a4a8f` with a grid | `#f2f7ff` | the line colour | Architects Daughter | Architects Daughter | square |
-| explainer | `#0b1a33` deepening to `#0e2a55` | `#eaf1f8` | teal `#3ddbd0` | Poppins | IBM Plex Mono | round |
-| chalkboard | green `#22382d` | `#f3f0e4` | yellow `#f2d16b` | Caveat Brush | Patrick Hand | square |
+![One scene in four colour schemes and three drawing styles](deck/grid.png)
 
-"Active" is the colour of hatching, which marks what is running now. Image data keeps its own
-colours in every look: magenta for one image, green for the other, on black.
+## Colour schemes (`TALK_PALETTE`)
 
-Pick a look for a render with `TALK_LOOK=blueprint`, and for the deck with `?look=blueprint` in
-the address or the `l` key. A look's clips are in `deck/steps-<look>/`; the plotter look's are in
-`deck/steps/`.
+| | Ground | Lines | Active | Panel fill |
+|---|---|---|---|---|
+| `plotter` | black `#000000` | `#ffffff` | the line colour | `#1c1c1c` |
+| `blueprint` | `#1a4a8f` with a grid | `#f2f7ff` | the line colour | `#2659a6` |
+| `explainer` | `#0b1a33` deepening to `#0e2a55` | `#eaf1f8` | teal `#3ddbd0` | `#16305a` |
+| `chalkboard` | green `#22382d` | `#f3f0e4` | yellow `#f2d16b` | `#2f4b3c` |
 
-## Plotter
+"Active" is the colour of shading, which marks what is running now. Image data keeps its own
+colours in every scheme: magenta for one image, green for the other, on black.
 
-The default. White line drawings on black,
-after computer plots of the 1960s. For a talk given live, one step per press.
+The explainer scheme is inspired by Adom Industries' explainer videos ("Claude made this radio…
+but does it work?"). It takes the palette and the feel; that video's row of stage icons and its
+pill tags are not built.
 
-| | |
-|---|---|
-| ![A viewer and a chunked dataset](deck/steps/viewer/step_04.png) | ![Image data on a box](deck/steps/volume/step_01.png) |
+## Drawing styles (`TALK_STYLE`)
 
-| | |
-|---|---|
-| Ground | black `#000000` |
-| Lines and lettering | white `#ffffff`, grey `#b8b8b8` for secondary |
-| Colour | image data only: magenta `#ff40ff`, green `#00e060` |
-| Fonts | Michroma (names), Courier Prime (numbers) |
-| Shapes | square corners, nothing filled, hatching for shading |
-| Highlight | none: a thicker line, or hatching |
+| | Boxes | Ovals | Shading | Names | Numbers |
+|---|---|---|---|---|---|
+| `plot` | square outlines, plot frames with ticks | straight strokes | slanted hatching | Michroma | Courier Prime |
+| `solid` | filled round-cornered panels | smooth | a fill | Poppins | IBM Plex Mono |
+| `hand` | outlines that wobble | wobbly | scribbled hatching | Architects Daughter | Patrick Hand |
 
-## Blueprint
+The style changes what `outline()`, `stage_box()`, `framed()`, `hatch()`, `oval()` and
+`oval_hatch()` in `scenes/schematic.py` draw. Hatching over image data on a 3-D box stays as
+lines in every style, since a fill would hide the data.
 
-White line on blue drafting paper: a fine grid with a stronger line every fourth, and hand
-lettering. The grid is behind every scene and every slide, and lines up between them.
+## Named looks (`TALK_LOOK`)
 
-| | |
-|---|---|
-| ![Three stages on blue grid paper](deck/steps-blueprint/schematic/step_02.png) | ![A viewer and a chunked dataset on blue grid paper](deck/steps-blueprint/viewer/step_04.png) |
+| Look | Colour scheme | Drawing style |
+|---|---|---|
+| `plotter` | plotter | plot |
+| `blueprint` | blueprint | hand |
+| `explainer` | explainer | solid |
+| `chalkboard` | chalkboard | hand |
 
-## Explainer
-
-After the look of explainer videos such as Adom Industries' "Claude made this radio… but does it
-work?": a navy ground that deepens downward, one teal for whatever is active, round-cornered
-boxes, a clean sans for names and a monospace for numbers. It borrows that video's palette and
-feel; the signal-chain row of icons and the pill tags it uses are not built.
+The deck has every example clip in these four (`deck/steps/` for plotter, `deck/steps-<look>/`
+for the others), and its slides follow: `?look=explainer` in the address, or the `l` key.
 
 | | |
 |---|---|
-| ![Three stages on navy with teal hatching](deck/steps-explainer/schematic/step_02.png) | ![A viewer and a chunked dataset on navy](deck/steps-explainer/viewer/step_04.png) |
+| ![Plotter](looks/plotter.gif) | ![Blueprint](looks/blueprint.gif) |
+| ![Explainer](looks/explainer.gif) | ![Chalkboard](looks/chalkboard.gif) |
 
-## Chalkboard
+## Manim's own style
 
-Chalk white on a dark green board, yellow chalk for whatever is active, chalk lettering.
+`scenes/style_classic.py` uses none of the above: filled shapes, smooth curves, Manim's colours,
+LaTeX lettering and the 3-D camera. Its slides carry `data-look="classic"`, which gives them a
+black ground and a serif face whatever look the rest of the deck is in.
 
-| | |
-|---|---|
-| ![Three stages in chalk](deck/steps-chalkboard/schematic/step_02.png) | ![A viewer and a chunked dataset on a green board](deck/steps-chalkboard/viewer/step_04.png) |
+| | | |
+|---|---|---|
+| ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moving the plane](looks/gallery/classic_transform.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) |
 
 ## Film
 
-Not one of the four above: it has its own code and is shown here as pictures only. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
+Not one of the looks above: it has its own code and is shown here as pictures only. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
 ground, rounded filled panels, one amber colour for whatever the film is talking about now. For
 a film that plays by itself with a narrator.
 
@@ -109,15 +104,16 @@ Both were drafts of the talk before the plotter look, with the same scenes.
 They were dropped because a yellow highlight on a dark ground is what most generated slides look
 like.
 
-## Making a new look
+## Adding a colour scheme, a style or a look
 
-1. Add an entry to `LOOKS` in `scenes/plot_look.py`: colours, the two fonts, the corner radius
-   and the backdrop (none, `grid` or `gradient`). Put new font files in `deck/fonts`.
-2. Add a `:root[data-look=...]` line with the same values to the CSS in `deck/index.html`, and
-   the name to `LOOKS` in its script.
-3. `sh scenes/render_examples.sh <name>` renders every example into `deck/steps-<name>/`.
-4. Open the deck with `?look=<name>` and look at clip and slide together.
+- **A colour scheme:** add an entry to `PALETTES` in `scenes/plot_look.py` (ground, lines,
+  secondary, thin rules, active, panel fill, and a backdrop: none, `grid` or `gradient`).
+- **A drawing style:** add an entry to `STYLES` (its two fonts; put the files in `deck/fonts`),
+  and a branch for it in the helpers in `scenes/schematic.py`.
+- **A named look:** add the pairing to `LOOKS`, then a `[data-look=...]` line with the same
+  colours and fonts to the CSS in `deck/index.html`, and the name to `LOOKS` in its script.
+  `sh scenes/render_examples.sh <name>` renders every example into `deck/steps-<name>/`.
+- `python looks/make_grid.py` redraws the grid above.
 
-For more than that (filled shapes, other arrowheads, a new backdrop), change the helpers in
-`scenes/`. Decide what a highlight is and use only that, and decide what colour means and use it
-for nothing else.
+Decide what a highlight is and use only that, and decide what colour means and use it for
+nothing else.

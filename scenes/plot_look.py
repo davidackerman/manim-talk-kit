@@ -22,31 +22,42 @@ import numpy as np
 from manim import RESAMPLING_ALGORITHMS, DOWN, LEFT, ImageMobject, Line, Rectangle, Scene, Text, VGroup, config
 
 # --- looks -------------------------------------------------------------------
-# One look is chosen for a render with the environment variable TALK_LOOK (default: plotter).
-# A scene never names a colour or a font itself, so the same scene renders in every look.
-LOOKS = {
-    # a 1960s computer plot: white line on black, square corners, nothing but line
-    "plotter": dict(bg="#000000", fg="#ffffff", muted="#b8b8b8", hair="#808080", accent="#ffffff",
-                    names="Michroma", numbers="Courier Prime", corner=0.0, backdrop=None),
-    # a blueprint: white line on blue drafting paper with its grid, hand lettering
-    "blueprint": dict(bg="#1a4a8f", fg="#f2f7ff", muted="#bcd3f2", hair="#86a9dc", accent="#f2f7ff",
-                      names="Architects Daughter", numbers="Architects Daughter", corner=0.0, backdrop="grid"),
-    # an explainer video: navy that deepens downward, one teal for what is active, round corners
-    "explainer": dict(bg="#0b1a33", fg="#eaf1f8", muted="#9db0c6", hair="#4f6682", accent="#3ddbd0",
-                      names="Poppins", numbers="IBM Plex Mono", corner=0.14, backdrop="gradient"),
-    # a chalkboard: chalk white on dark green, yellow chalk for what is active, chalk lettering
-    "chalkboard": dict(bg="#22382d", fg="#f3f0e4", muted="#c4cbbd", hair="#7f9486", accent="#f2d16b",
-                       names="Caveat Brush", numbers="Patrick Hand", corner=0.0, backdrop=None),
+# A look is a palette (colours and ground) and a style (how things are drawn and lettered).
+# A scene never names a colour, a font or a way of drawing, so it renders in every pairing.
+#   TALK_LOOK=explainer                      one of the named pairings below (default: plotter)
+#   TALK_PALETTE=chalkboard TALK_STYLE=solid  any palette with any style
+PALETTES = {
+    # white on black, no other colour
+    "plotter": dict(bg="#000000", fg="#ffffff", muted="#b8b8b8", hair="#808080", accent="#ffffff", panel="#1c1c1c", backdrop=None),
+    # white on blue drafting paper with its grid
+    "blueprint": dict(bg="#1a4a8f", fg="#f2f7ff", muted="#bcd3f2", hair="#86a9dc", accent="#f2f7ff", panel="#2659a6", backdrop="grid"),
+    # navy that deepens downward, one teal for what is active
+    "explainer": dict(bg="#0b1a33", fg="#eaf1f8", muted="#9db0c6", hair="#4f6682", accent="#3ddbd0", panel="#16305a", backdrop="gradient"),
+    # chalk white on a green board, yellow chalk for what is active
+    "chalkboard": dict(bg="#22382d", fg="#f3f0e4", muted="#c4cbbd", hair="#7f9486", accent="#f2d16b", panel="#2f4b3c", backdrop=None),
 }
+STYLES = {
+    # as a pen plotter draws: square outlines, ovals of straight strokes, shading by hatching
+    "plot": dict(names="Michroma", numbers="Courier Prime"),
+    # solid shapes: filled round-cornered panels, smooth ovals, shading by a fill
+    "solid": dict(names="Poppins", numbers="IBM Plex Mono"),
+    # drawn by hand: outlines that wobble, scribbled shading, hand lettering
+    "hand": dict(names="Architects Daughter", numbers="Patrick Hand"),
+}
+LOOKS = {"plotter": ("plotter", "plot"), "blueprint": ("blueprint", "hand"), "explainer": ("explainer", "solid"), "chalkboard": ("chalkboard", "hand")}
 LOOK = os.environ.get("TALK_LOOK", "plotter")
 if LOOK not in LOOKS:
     raise SystemExit(f"TALK_LOOK={LOOK!r}: choose one of {', '.join(LOOKS)}")
-_L = LOOKS[LOOK]
+PALETTE = os.environ.get("TALK_PALETTE") or LOOKS[LOOK][0]
+STYLE = os.environ.get("TALK_STYLE") or LOOKS[LOOK][1]
+if PALETTE not in PALETTES or STYLE not in STYLES:
+    raise SystemExit(f"TALK_PALETTE is one of {', '.join(PALETTES)}; TALK_STYLE is one of {', '.join(STYLES)}")
+_L = dict(PALETTES[PALETTE], **STYLES[STYLE])
 
 # --- palette -----------------------------------------------------------------
 BG, FG, MUTED, HAIR = _L["bg"], _L["fg"], _L["muted"], _L["hair"]
-ACCENT = _L["accent"]  # what is active now (hatching); the line colour itself in a look with no accent
-CORNER = _L["corner"]  # the radius of a stage box's corners; 0 is square
+ACCENT = _L["accent"]  # what is active now (shading); the line colour itself in a palette with no accent
+PANEL = _L["panel"]  # the fill of a panel in the solid style
 GROUND_BELOW = "#0e2a55"  # explainer: the ground's colour at the bottom of the frame
 FIXED = "#ff40ff"  # image data only: the reference image
 MOVING = "#00e060"  # image data only: the image compared with it (white where they agree)
