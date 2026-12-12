@@ -1,17 +1,31 @@
 # Looks
 
-The method is the same for every look: scenes in [Manim](https://www.manim.community/), one
-shared file of colours, fonts and helpers, and nothing in a scene that names a colour itself.
-Changing the look is changing that one file.
+A look is a ground colour, a line colour and two greys. They are set in one place for the
+scenes (`LOOKS` in `scenes/plot_look.py`) and one place for the deck (the `:root` lines at the
+top of the CSS in `deck/index.html`). No scene names a colour itself, so every scene renders in
+every look.
+
+| Look | Ground | Lines | Secondary | Thin rules |
+|---|---|---|---|---|
+| plotter | `#000000` | `#ffffff` | `#b8b8b8` | `#808080` |
+| blueprint | `#103e75` | `#f4f8ff` | `#b9d0ee` | `#7fa3d1` |
+| slate | `#0f1b2d` | `#e9eff5` | `#a3b4c6` | `#62768d` |
+
+Image data keeps its own colours in every look: magenta for one image, green for the other, on
+black.
+
+Pick a look for a render with `TALK_LOOK=blueprint`, and for the deck with `?look=blueprint` in
+the address or the `l` key. A look's clips are in `deck/steps-<look>/`; the plotter look's are in
+`deck/steps/`.
 
 ## Plotter
 
-The look in [`plotter/`](plotter/), with code and a template deck. White line drawings on black,
+The default. White line drawings on black,
 after computer plots of the 1960s. For a talk given live, one step per press.
 
 | | |
 |---|---|
-| ![A viewer and a chunked dataset](plotter/deck/steps/viewer/step_04.png) | ![Image data on a box](plotter/deck/steps/volume/step_01.png) |
+| ![A viewer and a chunked dataset](deck/steps/viewer/step_04.png) | ![Image data on a box](deck/steps/volume/step_01.png) |
 
 | | |
 |---|---|
@@ -22,9 +36,25 @@ after computer plots of the 1960s. For a talk given live, one step per press.
 | Shapes | square corners, nothing filled, hatching for shading |
 | Highlight | none: a thicker line, or hatching |
 
+## Blueprint
+
+White line on drafting blue. The same drawings and the same rules as the plotter look.
+
+| | |
+|---|---|
+| ![A viewer and a chunked dataset on blue](deck/steps-blueprint/viewer/step_04.png) | ![Image data on a box on blue](deck/steps-blueprint/volume/step_01.png) |
+
+## Slate
+
+Dark navy and a softer white, for a room where pure black and white is harsh.
+
+| | |
+|---|---|
+| ![A viewer and a chunked dataset on navy](deck/steps-slate/viewer/step_04.png) | ![Image data on a box on navy](deck/steps-slate/volume/step_01.png) |
+
 ## Film
 
-The first look, made for a pair of narrated films about a registration pipeline. Dark blue-grey
+Not one of the three above: it has its own code and is shown here as pictures only. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
 ground, rounded filled panels, one amber colour for whatever the film is talking about now. For
 a film that plays by itself with a narrator.
 
@@ -50,11 +80,11 @@ frame, a list of stages down the side with the current one lit, colour used to c
 The images in these frames are synthetic, and the numbers on them are measured on that synthetic
 pair by the real matching code.
 
-## Two more palettes, tried and not used
+## Two earlier palettes, tried and not used
 
 Both were drafts of the talk before the plotter look, with the same scenes.
 
-| | Slate | Black |
+| | Early slate | Early black |
 |---|---|---|
 | Ground | `#16212E` | `#000000` |
 | Lettering | `#EEF2F5`, grey `#A9B7C4` | white, grey `#a0a0a0` |
@@ -68,8 +98,12 @@ like.
 
 ## Making a new look
 
-1. Copy `plotter/manim/plot_look.py` and change the colours and the two fonts.
-2. Decide what a highlight is (a colour, a weight, hatching) and use only that.
-3. Decide what colour means, and use it for nothing else.
-4. Render the examples and look at them side by side with a slide's CSS, so that clip and slide
-   match in ground colour and fonts.
+1. Add a line to `LOOKS` in `scenes/plot_look.py`: ground, lines, secondary, thin rules.
+2. Add a `:root[data-look=...]` line with the same colours to the CSS in `deck/index.html`, and
+   the name to `LOOKS` in its script.
+3. `sh scenes/render_examples.sh <name>` renders every example into `deck/steps-<name>/`.
+4. Open the deck with `?look=<name>` and look at clip and slide together.
+
+For more than colours (other fonts, filled shapes, a highlight colour), change the helpers in
+`scenes/`. Decide what a highlight is and use only that, and decide what colour means and use it
+for nothing else.

@@ -1,22 +1,30 @@
-# For an agent making a talk in this style
+# Notes for an AI coding assistant
 
-Read this before writing a scene or a slide. It is written for a coding agent (Claude Code or
-similar) that has been asked for a deck, a clip or a figure "in the plotter look". A person can
-follow it too.
+If you use an AI coding assistant (Claude Code or similar) to write the animations, point it at
+this file first. It says where to start, the rules of the drawings, the steps and the checks. A
+person can follow it too.
 
 ## What you are making
 
 - **Clips** are Manim Community scenes (`pip install manim`, 0.19 or later; no LaTeX). One
   scene is one slide's animation. Each `self.next_section("...")` starts a step, and a step is
   what one key press plays.
-- **The deck** is `plotter/deck/index.html`: one HTML file, no build. It plays each step's video
+- **The deck** is `deck/index.html`: one HTML file, no build. It plays each step's video
   and holds on its last frame until the next press.
 - **`render_steps.py`** turns a scene into the files the deck wants.
 
 ```bash
-cd plotter/manim
+cd scenes
 python render_steps.py my_scene.py MyScene ../deck/steps/my_scene --draft   # 720p, 15 fps
 python render_steps.py my_scene.py MyScene ../deck/steps/my_scene           # 1080p, 30 fps
+```
+
+The look (plotter, blueprint or slate; see [LOOKS.md](LOOKS.md)) is chosen with `TALK_LOOK`, and
+its clips go in `deck/steps-<look>/`. Never name a colour in a scene: use `FG`, `MUTED`, `HAIR`
+and `BG` from `plot_look`, so the scene renders in every look.
+
+```bash
+TALK_LOOK=blueprint python render_steps.py my_scene.py MyScene ../deck/steps-blueprint/my_scene
 ```
 
 Then add a `<section id="my_scene" class="clipslide">` (copy one from the template) and list the
