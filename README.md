@@ -1,10 +1,11 @@
-# manim-plotter-slides
+# manim-talk-kit
 
-Looks and methods for talks: animations made with [Manim](https://www.manim.community/) (the
-library behind 3Blue1Brown's videos), played in a slide deck that is one HTML file, one step per
-key press. No slides from any talk are in here, only the styles and the tools.
+A kit for scientific talks made with [Manim](https://www.manim.community/) (the library behind
+3Blue1Brown's videos): looks, helpers, example scenes on made-up data, and a slide deck that is
+one HTML file and plays one step per key press. It is written so that a coding agent can build
+a talk from it: see [AGENTS.md](AGENTS.md). No slides from any real talk are in here.
 
-**[Open the example deck](https://davidackerman.github.io/manim-plotter-slides/plotter/deck/)** (arrow keys or space; every clip in it is in `plotter/deck/steps`).
+**[Open the example deck](https://davidackerman.github.io/manim-talk-kit/plotter/deck/)** (arrow keys or space; every clip in it is in `plotter/deck/steps`).
 
 | | |
 |---|---|
