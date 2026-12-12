@@ -67,11 +67,6 @@ examples are about image data. Scenes in `scenes/example_*.py`, with helpers for
 <td width="33%" valign="top"><img src="looks/gallery/timeline.gif" alt="A timing graph" width="100%"><br><b>A timing graph</b>: spans of time as hatched bars</td>
 <td width="33%" valign="top"><img src="looks/gallery/drawn.gif" alt="A drawing in place of data" width="100%"><br><b>A drawing in place of data</b>: a dashed outline settling onto a solid one</td>
 </tr>
-</table>
-
-<details><summary>Seven more</summary>
-
-<table>
 <tr>
 <td width="33%" valign="top"><img src="looks/gallery/deform.gif" alt="A deformation on data" width="100%"><br><b>A deformation on data</b>: arrows first, then the tissue moves along them</td>
 <td width="33%" valign="top"><img src="looks/gallery/deform3d.gif" alt="A deformation in 3-D" width="100%"><br><b>A deformation in 3-D</b>: arrows through the box's projection, then applied</td>
@@ -88,8 +83,6 @@ examples are about image data. Scenes in `scenes/example_*.py`, with helpers for
 <td width="33%"></td>
 </tr>
 </table>
-
-</details>
 
 ### Your own style
 

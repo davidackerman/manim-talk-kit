@@ -288,7 +288,7 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 
 <section id="pick">
 <h2 style="font-size:44px;margin-bottom:22px">Buttons that switch the picture</h2>
-<div style="width:1664px;height:740px;overflow:hidden;position:relative;border:3px solid var(--fg);box-sizing:border-box"><img id="pickimg" style="position:absolute;width:1843px;left:-92px;top:-265px" src="steps/solid/step_01.png" alt=""></div>
+<div style="width:1664px;height:700px;overflow:hidden;position:relative;border:3px solid var(--fg);box-sizing:border-box"><img id="pickimg" style="position:absolute;width:1741px;left:-38px;top:-247px" src="steps/solid/step_01.png" alt=""></div>
 <div class="live" id="pickbar">
 <button data-src="steps/solid/step_01.png" class="sel">whole</button>
 <button data-src="steps/solid/step_04.png">blocks</button>
@@ -298,7 +298,7 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 
 <section id="slide">
 <h2 style="font-size:44px;margin-bottom:22px">A slider that sets a threshold</h2>
-<canvas id="gridc" width="1400" height="560"></canvas>
+<canvas id="gridc" width="1664" height="700"></canvas>
 <div class="live">
 <input id="thr" type="range" min="0" max="100" value="62">
 <p class="read">threshold <b id="thrv"></b> &nbsp;&nbsp; <b id="thrn"></b> of 336 patches past it</p>
@@ -307,7 +307,7 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 
 <section id="prisms">
 <h2 style="font-size:44px;margin-bottom:22px">Tiles that move, one way at a time</h2>
-<canvas id="prismc" width="1400" height="520"></canvas>
+<canvas id="prismc" width="1664" height="600"></canvas>
 <div class="live" id="kinds">
 <button data-kind="shift" class="sel">shift</button>
 <button data-kind="lean">lean</button>
@@ -629,7 +629,7 @@ document.querySelectorAll('#pickbar button').forEach(b => b.addEventListener('cl
   el('thr').addEventListener('input', draw); draw(); }
 
 // tiles that move: rows of boxes in the oblique view; each kind of motion moves every corner its own way
-{ const c = el('prismc'), g = c.getContext('2d'), nx = 5, ny = 1, nz = 3, tall = 1.5, u = 150;
+{ const c = el('prismc'), g = c.getContext('2d'), nx = 5, ny = 1, nz = 3, tall = 1.5, u = 175;
   let gap = 0, gapTo = 0, phase = 0, playing = false, kind = 'shift', side = 1;
   const rows = [1, -0.45, -1];  // how much each row takes part, nearest row first
   const moved = (bx, by, bz, cx, cy, cz, a) => {  // where a corner goes: x across, y up (depth of the stack), z away
