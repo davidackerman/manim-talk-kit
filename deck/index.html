@@ -662,5 +662,14 @@ document.querySelectorAll('#pickbar button').forEach(b => b.addEventListener('cl
   el('wave').addEventListener('click', () => { playing = !playing; phase = Math.PI / 2; el('wave').classList.toggle('sel', playing); if (playing) tick(); else draw(); });
   draw(); }
 </script>
+<!-- visit counts for the example deck only (GoatCounter, no cookies). It runs only on
+     davidackerman.github.io, so a copy of this file counts nothing. Delete it in your own deck. -->
+<script>
+if (location.hostname === 'davidackerman.github.io') {
+  window.goatcounter = {path: '/manim-talk-kit/deck/'};
+  const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.dataset.goatcounter = 'https://davidackerman.goatcounter.com/count'; document.body.appendChild(g);
+}
+</script>
 </body>
 </html>
