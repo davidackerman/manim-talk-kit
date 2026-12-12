@@ -1,32 +1,43 @@
 # manim-talk-kit
 
-A way to put animations into slides. The animations are made with
-[Manim](https://www.manim.community/), the Python library behind 3Blue1Brown's videos, and cut
-into steps. The deck is one HTML file: it plays one step per key press, so the speaker sets the
-pace, and the same file holds ordinary slides and slides with buttons and sliders. The
-animations can be in any style; three are shown here with examples to copy.
+Animations in slides. The animations are made with [Manim](https://www.manim.community/), the
+Python library behind 3Blue1Brown's videos, and cut into steps. The deck is one HTML file that
+plays one step per key press, so the speaker sets the pace. The same file holds ordinary slides
+and slides with buttons and sliders.
+
+The animations can look like anything Manim can draw. The three styles below are samples, not
+the limit.
 
 **[Open the example deck](https://davidackerman.github.io/manim-talk-kit/deck/)** (arrow keys or space).
 
 | | |
 |---|---|
-| [`scenes/`](scenes/) | The Manim helpers and the example animations. |
-| [`deck/`](deck/) | The template deck and the rendered clips it plays. |
-| [LOOKS.md](LOOKS.md) | The three styles in more detail, and how to start a new one. |
-| [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) | How each kind of figure is done, how a clip is timed to what is said, and the deck's controls. |
-| [AGENTS.md](AGENTS.md) | Notes to give an AI coding assistant (Claude Code, for one) if you want it to write the animations. |
+| [`scenes/`](scenes/) | The example animations and the helpers they use. |
+| [`deck/`](deck/) | The template deck and the clips it plays. |
+| [LOOKS.md](LOOKS.md) | The styles in more detail, and how to start a new one. |
+| [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) | How each kind of figure is done. |
+| [AGENTS.md](AGENTS.md) | Notes for an AI coding assistant. |
 
 ## How it works
 
-1. An animation is a Manim scene: Python that says what is drawn and what moves. The helpers in
-   `scenes/` give every scene the same colours, fonts, arrows and hatching, so a scene only
-   says what happens.
-2. A scene is cut into steps (`self.next_section`). `render_steps.py` renders each step to a
+1. An animation is a Manim scene: Python that says what is drawn and what moves.
+2. The scene is cut into steps (`self.next_section`). `render_steps.py` renders each step to a
    short video and saves the frame it ends on.
 3. The deck plays one step per key press and holds on that frame until the next press.
-4. A progress bar along the bottom edge is optional per slide. It shows how far the clip has
-   played, and dragging it scrolls through the clip, forward or back. Give a slide the class
-   `progress` to keep it on screen; without it the bar shows only when the pointer is over it.
+4. A bar along the bottom shows how far the clip has played, and dragging it scrolls through
+   the clip. It is optional: the class `progress` on a slide keeps it on screen, otherwise it
+   shows only under the pointer.
+
+## Slides you can use
+
+A slide can also be a small program in the same look: a `<canvas>` and a few lines of script.
+
+|  |  |  |
+|---|---|---|
+| [![Buttons](looks/interactive/pick.png)](https://davidackerman.github.io/manim-talk-kit/deck/#pick) | [![A slider](looks/interactive/slide.png)](https://davidackerman.github.io/manim-talk-kit/deck/#slide) | [![Tiles](looks/interactive/prisms.png)](https://davidackerman.github.io/manim-talk-kit/deck/#prisms) |
+| **Buttons** that switch the picture | **A slider** that sets a threshold, with a live count | **Tiles** whose motion and amount you pick |
+
+Click one to try it.
 
 ## Install
 
@@ -34,30 +45,45 @@ animations can be in any style; three are shown here with examples to copy.
 git clone https://github.com/davidackerman/manim-talk-kit
 cd manim-talk-kit
 pip install -r requirements.txt     # Manim Community and SciPy
-```
-
-Manim needs Python 3.9 or later; its own [install page](https://docs.manim.community/en/stable/installation.html)
-covers conda and the system libraries some platforms need. LaTeX is needed only for the scenes
-in `classic.py`. The deck needs nothing installed: open `deck/index.html` in a browser.
-
-```bash
 cd scenes
-python render_steps.py example_scene.py Example ../deck/steps/example --draft   # a quick test render
+python render_steps.py example_scene.py Example ../deck/steps/example --draft   # a test render
 ```
+
+Manim needs Python 3.9 or later; its [install page](https://docs.manim.community/en/stable/installation.html)
+covers the system libraries. LaTeX is needed only for `classic.py`. The deck needs nothing
+installed: open `deck/index.html` in a browser.
+
+## Using it with an AI coding assistant
+
+The kit was written with one (Claude Code) and is laid out so an assistant can use it:
+[AGENTS.md](AGENTS.md) holds the render commands, which example to start from, and the rules.
+
+- **In this repo.** Clone it and start the assistant in the folder. Claude Code, Codex, Cursor
+  and others read `AGENTS.md` (or `CLAUDE.md`, which points to it) without being told.
+- **From another project.** Give it the link:
+
+  > Clone https://github.com/davidackerman/manim-talk-kit and read its AGENTS.md. Then make a
+  > deck about *my topic*, in the explainer style, with one slide that has a slider.
+
+- **Requests that work** name the picture and the presses: "a schematic of these four stages,
+  one per press", "show the fit improving over three presses", "a new style like *this
+  screenshot*". Ask for drafts first, look at them, then ask for the full render.
+
+The assistant needs to be able to run Python and write files. To check its own work it can open
+the deck in a headless browser and look at screenshots.
 
 ## How this differs from Manim Slides
 
 [Manim Slides](https://github.com/jeertmans/manim-slides) is the established tool for presenting
-Manim animations, and it can export to HTML, PowerPoint and PDF. This kit does not use it. Here
-the steps are plain Manim sections, rendered by a small script, and played by a deck that is one
-hand-editable HTML file, which also holds ordinary slides (text, tables, numbers), slides with
-buttons and sliders. If you want PowerPoint output or an existing Manim Slides
-workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
+Manim animations, and exports to HTML, PowerPoint and PDF. This kit does not use it: the steps
+are plain Manim sections, and the deck is one hand-editable HTML file that also holds ordinary
+slides and slides with buttons and sliders. If you want PowerPoint output, use Manim Slides.
 
 ## Styles
 
-The deck does not care how a clip was drawn. These are three styles, each a set of example
-scenes you can copy from. Every picture below is one of them, and a slide in the example deck.
+The deck does not care how a clip was drawn. These three are samples to copy from, and a new
+style is a new scene file ([LOOKS.md](LOOKS.md)). Every picture below is a slide in the example
+deck.
 
 ### The usual Manim style
 
@@ -74,18 +100,18 @@ videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX instal
 ### An explainer-video style
 
 A navy ground that deepens downward, solid round-cornered panels, one teal for whatever is being
-talked about, a row of stages with the current one lit, pill tags. Inspired by Adom Industries'
-explainer videos. Scenes in [`scenes/explainer.py`](scenes/explainer.py).
+talked about, a row of stages with the current one lit, pill tags. Inspired by the YouTube
+video "Claude made this radio… but does it work?" by Adom Industries. Scenes in [`scenes/explainer.py`](scenes/explainer.py).
 
 |  |  |
 |---|---|
 | ![A pipeline](looks/gallery/explainer_chain.gif) | ![A comparison](looks/gallery/explainer_compare.gif) |
 | **A pipeline**: the stage being talked about lit, a plot with its peak named, the data beside it | **A comparison**: two cards with a bar and a number each |
 
-### A plotter style
+### A 1960s plotter style
 
-White line drawings on black, after computer plots of the 1960s, with colour only in image
-data. Made for a talk about microscopy software, so the examples are about image data: volumes,
+White line drawings on black, like the computer plots of the 1960s (NASA's mission graphics, for
+one), with colour only in image data. Made for a talk about microscopy software, so the examples are about image data: volumes,
 chunks, viewers, registration. Scenes in `scenes/example_*.py`, with helpers for the drawing.
 
 |  |  |  |
@@ -101,10 +127,6 @@ chunks, viewers, registration. Scenes in `scenes/example_*.py`, with helpers for
 | ![A plot](looks/gallery/example.gif) |  |  |
 | **A plot**: a curve in a tick-marked frame |  |  |
 
-The deck also has slides you can touch: buttons that switch a picture, a slider that sets a
-threshold, and tiles whose motion you pick. Those are in the
-[example deck](https://davidackerman.github.io/manim-talk-kit/deck/#pick).
-
 [HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md) says how each kind is done.
 
 ### Rules
@@ -119,18 +141,8 @@ For every style:
 - Leave the top fifth of the frame empty: the slide's title and caption go there.
 - A slide's ground colour and fonts should match its clip (`data-look` on the slide).
 
-For the plotter style only:
-
-- Black ground, white lines and lettering. Grey (`#b8b8b8`) for what is secondary, darker grey
-  (`#9a9a9a`) for numbers that are there for reference.
-- No glow, no gradients, no accent colour. Colour appears only in image data.
-- Two fonts, both free (SIL Open Font License): **Michroma** for titles and the names of things,
-  **Courier Prime** for numbers, units, captions and body text.
-- Plots have a frame with tick marks. Boxes and the arrows between them are one weight (3), ticks
-  and hatching a thinner one (1.5).
-- Nothing is filled. Shading is hatching, all at one slant (10° off vertical).
-- One arrowhead between boxes: solid, narrow, three long to one wide. Displacements over image
-  data are thin strokes with an open head.
+The plotter style has rules of its own (line weights, hatching, fonts): see
+[LOOKS.md](LOOKS.md) and [AGENTS.md](AGENTS.md).
 
 ### Try it
 
@@ -150,9 +162,6 @@ Open `deck/index.html` in a browser. From a file it works as it is; to share it,
 | `k` | pause or resume the clip or movie |
 | `,` `.` | skip back or forward in it |
 
-The bar along the bottom edge shows how far the clip has played, and seeks. It appears when the
-pointer is over it; give a slide the class `progress` to keep it on screen.
-
 ### Make a deck
 
 Copy `deck/` and edit `index.html`. Each `<section>` is a slide; the file has one example
@@ -163,8 +172,7 @@ of each kind:
 - a stepped clip (`class="clipslide"`, with its steps and captions listed in `STEPS` in the script);
 - two big numbers, a table, labelled rows;
 - a long movie such as a screen recording (`<video class="demo">`, commented out in the file);
-- slides you can touch: buttons that switch a picture, a slider that sets a threshold, tiles that
-  move (a `<canvas>` and a few lines of script each, in the same look);
+- slides you can use: buttons, a slider, tiles that move;
 - speaker notes in `<aside hidden>`.
 
 The slide is 1920 × 1080 and scales to the window, so sizes in the CSS are slide pixels. `LAST`
@@ -172,9 +180,6 @@ in the script names the talk's last slide: the counter shows "n / its number", a
 it are backup.
 
 ### Make a clip
-
-Needs [Manim Community](https://www.manim.community/) 0.19 or later (`pip install manim`, or
-conda-forge), and SciPy for `pictures.py`. No LaTeX: all lettering is Pango text.
 
 ```bash
 cd scenes
@@ -184,19 +189,11 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 
 | File | What it gives |
 |---|---|
-| `plot_look.py` | plotter style: the palette; the fonts, registered from `deck/fonts` so they need not be installed; `name()` and `number()` for lettering; `frame()` for a plot frame with ticks; `axis()` for a labelled axis |
-| `schematic.py` | `stage_box()`, `link()` (the arrow), `vector()` (a thin open-headed arrow with a dark edge, for displacements over image data), `chain()` (a row of boxes with arrows), `picture_frame()`, `hatch()`, `oval()`, `oval_hatch()`, `counter()` |
-| `graphs.py` | `TimeAxis`, `bar()` (a hatched span of time), `bar_label()` |
-| `solids.py` | `box()` (an oblique box), `block_lines()` (cuts into blocks), `front_face()`, `face_picture()`, `near_faces()` and `volume_box()` (a volume's data on the front, top and side), `box_hatch()` (hatching on all three faces) |
-| `pictures.py` | image data: `two_colour()` (two images as magenta and green), `outlines()` (data as level lines), `unit()` (contrast for real data), `coarse()` (a lower resolution), and `tissue()`, `field()`, `warped()` and `moved()` (made-up nuclei and a made-up deformation to try a figure with), `nuclei()` and `render()` (the same nuclei drawn at any scale) |
-| `example_scene.py` | a curve in a plot frame, two steps |
-| `example_schematic.py` | three stages whose results are kept, two steps |
-| `example_more.py` | `ExampleTimeline` (bars over a seconds axis), `ExampleSolid` (a slab cut into blocks that are pulled apart and hatched, then drawn as outlines), `ExampleVolume` (data on three faces, stepped through), `ExampleViewer` (a chunked dataset and a viewer that pans and zooms) |
-| `example_deform.py` | `ExampleDrawn` (drawn outlines, fixed solid and moving dashed: a rigid fit, a coarse solve and block fits in one press), `ExampleDeform` (the same on image data, with arrows and a correlation) and `ExampleDeform3D` (on a volume) |
-| `classic.py` | the usual Manim style: `ClassicGraph`, `ClassicTransform`, `ClassicNetwork`, `ClassicFourier`, `ClassicSurface`, `ClassicSphere` |
-| `explainer.py` | the explainer style: `ExplainerChain`, `ExplainerCompare`, and its small helpers (`words`, `mono`, `pill`, `panel`, `icon`) |
-| `example_extra.py` | `ExampleSearch`, `ExampleScroll`, `ExampleZoom`, `ExampleTurn` |
-| `render_steps.py` | renders a scene and writes what the deck plays: `step_00.png` (held before the first press), then `step_NN.mp4` and `step_NN.png` (the frame it ends on) for each step |
+| `render_steps.py` | renders a scene into what the deck plays: `step_00.png`, then `step_NN.mp4` and `step_NN.png` for each step |
+| `classic.py` | the usual Manim style: six scenes |
+| `explainer.py` | the explainer style: two scenes and its helpers (`words`, `mono`, `pill`, `panel`, `icon`) |
+| `example_*.py` | the plotter style: thirteen scenes |
+| `plot_look.py`, `schematic.py`, `graphs.py`, `solids.py`, `pictures.py` | plotter helpers: lettering and plot frames, boxes and arrows, timing bars, oblique boxes, image data ([AGENTS.md](AGENTS.md) lists each function) |
 
 Each `self.next_section("...")` in a scene starts a step.
 
@@ -212,16 +209,11 @@ const STEPS = {
 };
 ```
 
-Leave the top fifth of the frame empty in a clip: the slide's title and caption sit there.
+### Extras
 
-### The waiting animation
-
-`svg/earth_moon.svg` is the Earth, the Moon and a spacecraft on a figure-eight between
-them, with a word that ticks three dots: something to leave on screen while a live demo loads.
-It is one SVG that animates by itself, with no script. `earth_moon.py` draws it (the continents
-are a few dozen hand-placed points, projected); paste the SVG into a slide as the template does.
-
-A screen recording is converted for a movie slide with
+`svg/earth_moon.svg` is a waiting animation (the Earth, the Moon, a spacecraft between them)
+to leave on screen while a live demo loads: one SVG, no script. A screen recording becomes a
+movie slide with
 
 ```bash
 ffmpeg -i recording.mov -vf "fps=30,scale=1920:-2" -c:v libx264 -crf 20 -movflags +faststart -an movie.mp4
@@ -247,9 +239,3 @@ The code is under the BSD 3-Clause licence ([LICENSE](LICENSE)). The fonts keep 
 
 `deck/fonts` holds Michroma, Courier Prime, Poppins and IBM Plex Mono under the SIL Open Font License 1.1
 (`OFL.md` there has the copyright lines and the licence).
-
-## How these were made
-
-[HOW_IT_WAS_MADE.md](HOW_IT_WAS_MADE.md): the tools (Manim, the library behind 3Blue1Brown's
-animations), where the plotter look comes from, how the 3-D figures are drawn, the deck's tricks,
-and the requests that were typed to get them.

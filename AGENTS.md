@@ -24,8 +24,11 @@ Pick the style first (see [LOOKS.md](LOOKS.md)) and start from its examples:
 - the usual Manim style (coloured shapes, LaTeX, 3-D): `classic.py`; slide `data-look="classic"`
 - an explainer-video style (navy, teal, panels, a lit stage row): `explainer.py`; slide
   `data-look="explainer"`
-- a plotter style (white line on black, image data): `example_*.py` and the helpers; no
+- a 1960s plotter style (white line on black, image data): `example_*.py` and the helpers; no
   `data-look`
+
+These three are samples. Any other style is fine: write a new scene file in plain Manim, and
+add a `[data-look="name"]` block to the deck's CSS for its ground colour and fonts.
 
 Then add a `<section id="my_scene" class="clipslide">` (copy one from the template) and list the
 steps under that id in `STEPS` in the deck's script.

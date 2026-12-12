@@ -19,7 +19,7 @@ LaTeX install.
 
 ## An explainer-video style
 
-[`scenes/explainer.py`](scenes/explainer.py). Inspired by Adom Industries' explainer videos
+[`scenes/explainer.py`](scenes/explainer.py). Inspired by the YouTube video "Claude made this radio… but does it work?" by Adom Industries
 ("Claude made this radio… but does it work?").
 
 | | |
@@ -37,7 +37,7 @@ LaTeX install.
 
 Good for a process with stages and a few numbers.
 
-## A plotter style
+## A 1960s plotter style
 
 `scenes/example_*.py`, with helpers in `plot_look.py`, `schematic.py`, `graphs.py`, `solids.py`
 and `pictures.py`. White line drawings on black, after computer plots of the 1960s. Made for a
