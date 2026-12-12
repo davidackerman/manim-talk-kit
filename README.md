@@ -28,6 +28,32 @@ space; press `l` to change the look).
    played, and dragging it scrolls through the clip, forward or back. Give a slide the class
    `progress` to keep it on screen; without it the bar shows only when the pointer is over it.
 
+## Install
+
+```bash
+git clone https://github.com/davidackerman/manim-talk-kit
+cd manim-talk-kit
+pip install -r requirements.txt     # Manim Community and SciPy
+```
+
+Manim needs Python 3.9 or later; its own [install page](https://docs.manim.community/en/stable/installation.html)
+covers conda and the system libraries some platforms need. No LaTeX is needed: all lettering is
+Pango text. The deck needs nothing installed: open `deck/index.html` in a browser.
+
+```bash
+cd scenes
+python render_steps.py example_scene.py Example ../deck/steps/example --draft   # a quick test render
+```
+
+## How this differs from Manim Slides
+
+[Manim Slides](https://github.com/jeertmans/manim-slides) is the established tool for presenting
+Manim animations, and it can export to HTML, PowerPoint and PDF. This kit does not use it. Here
+the steps are plain Manim sections, rendered by a small script, and played by a deck that is one
+hand-editable HTML file, which also holds ordinary slides (text, tables, numbers), slides with
+buttons and sliders, and the looks. If you want PowerPoint output or an existing Manim Slides
+workflow, use Manim Slides; the helpers in `scenes/` work in any Manim scene.
+
 ## Looks
 
 A look is a ground colour, a line colour and two greys, set in one place. No scene names a
