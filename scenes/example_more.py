@@ -23,8 +23,8 @@ class ExampleTimeline(Scene):
     def construct(self):
         t = TimeAxis(10.0, 0, 100)
         ruler = axis(10.0, [0, 20, 40, 60, 80, 100], unit="seconds").shift(DOWN * 2.2)
-        spans = [("setup", 0, 20), ("first pass", 20, 62), ("each view", 62, 80)]
-        self.add(ruler, name("this way", 26).move_to(RIGHT * t.x(0) + UP * 1.3, aligned_edge=-RIGHT))
+        spans = [("warm up", 0, 20), ("main part", 20, 62), ("wrap up", 62, 80)]
+        self.add(ruler, name("one run", 26).move_to(RIGHT * t.x(0) + UP * 1.3, aligned_edge=-RIGHT))
 
         for k, (what, start, stop) in enumerate(spans, 1):
             self.next_section(what)

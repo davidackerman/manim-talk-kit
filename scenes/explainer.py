@@ -94,7 +94,7 @@ class ExplainerChain(Scene):
         def light(now):
             return [Transform(icons[i], stage(i, "done" if i < now else "now" if i == now else "next")) for i in range(len(kinds))]
 
-        headline = words("Only the part you look at is computed", 34, t2c={"computed": TEAL}).move_to([-5.9, 0.35, 0], aligned_edge=LEFT)
+        headline = words("Each stage is lit as you come to it", 34, t2c={"lit": TEAL}).move_to([-5.9, 0.35, 0], aligned_edge=LEFT)
 
         self.next_section("the chain")
         self.play(LaggedStart(*[FadeIn(m, shift=UP * 0.15) for m in icons], lag_ratio=0.12), Create(wires), FadeIn(names), run_time=1.4)
@@ -105,8 +105,8 @@ class ExplainerChain(Scene):
         self.next_section("where the work is")
         x1, x2, by = xs[1] - 0.45, xs[2] + 0.45, y - 0.92
         bracket = VMobject(stroke_color=TEAL, stroke_width=2).set_points_as_corners([[x1, by + 0.1, 0], [x1, by, 0], [x2, by, 0], [x2, by + 0.1, 0]])
-        note = mono("runs when asked for", 15, TEAL).next_to(bracket, DOWN, buff=0.1)
-        left = panel(6.4, 2.75, [-2.75, -2.25, 0], "match score")
+        note = mono("the part being shown", 15, TEAL).next_to(bracket, DOWN, buff=0.1)
+        left = panel(6.4, 2.75, [-2.75, -2.25, 0], "a measurement")
         ox, oy, pw, ph = -5.4, -3.2, 5.3, 1.75
         axes = VGroup(Line([ox, oy, 0], [ox + pw, oy, 0], stroke_color=DIM, stroke_width=1.5), Line([ox, oy, 0], [ox, oy + ph, 0], stroke_color=DIM, stroke_width=1.5))
         u = np.linspace(0, 1, 160)
@@ -128,7 +128,7 @@ class ExplainerChain(Scene):
         data = tissue((150, 300), 40, radius=(12, 22), seed=5)
         picture = ImageMobject(two_colour(data, data))
         picture.stretch_to_fit_width(4.1).stretch_to_fit_height(2.05).move_to([3.35, -2.42, 0])
-        pills = VGroup(pill("cached"), pill("3 chunks"), pill("0.4 s")).arrange(RIGHT, buff=0.2).move_to([-5.9, -0.3, 0], aligned_edge=LEFT)
+        pills = VGroup(pill("made-up data"), pill("5 stages"), pill("1 lit")).arrange(RIGHT, buff=0.2).move_to([-5.9, -0.3, 0], aligned_edge=LEFT)
         self.play(*light(4), FadeOut(bracket), FadeOut(note), run_time=0.6)
         self.play(FadeIn(dot, scale=2.5), Create(leader), FadeIn(label), run_time=0.8)
         self.play(FadeIn(right, shift=UP * 0.2), FadeIn(picture), run_time=0.8)
@@ -137,11 +137,11 @@ class ExplainerChain(Scene):
 
 
 class ExplainerCompare(Scene):
-    """Two cards with a bar and a number each: the old way and the new one."""
+    """Two cards with a bar and a number each: the length of a year on two planets."""
 
     def construct(self):
         self.add(ground())
-        scale = 0.125  # screen units per second
+        scale = 0.0145  # screen units per day
 
         def card(yc, title, color):
             box = RoundedRectangle(corner_radius=0.2, width=11.2, height=1.75, stroke_color=DIM, stroke_width=1.2, fill_color=PANEL, fill_opacity=1).move_to([0, yc, 0])
@@ -153,25 +153,25 @@ class ExplainerCompare(Scene):
 
         def reading(yc, value, color):
             w = max(0.36, value.get_value() * scale)
-            return mono(f"{value.get_value():.0f} s", 26, color).move_to([-5.2 + w + 0.25, yc - 0.38, 0], aligned_edge=LEFT)
+            return mono(f"{value.get_value():.0f} days", 26, color).move_to([-5.2 + w + 0.25, yc - 0.38, 0], aligned_edge=LEFT)
 
         a, b = ValueTracker(0.0), ValueTracker(0.0)
-        cards = [card(0.55, "whole volume first", SOFT), card(-1.65, "only what is in view", TEAL)]
+        cards = [card(0.55, "a year on Mercury", SOFT), card(-1.65, "a year on Earth", TEAL)]
 
-        self.next_section("two ways")
+        self.next_section("two planets")
         self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in cards], lag_ratio=0.3), run_time=1.2)
         self.wait(0.3)
 
-        self.next_section("the old way")
+        self.next_section("Mercury")
         bar_a, num_a = always_redraw(lambda: bar(0.55, a, DIM)), always_redraw(lambda: reading(0.55, a, SOFT))
         self.add(bar_a, num_a)
-        self.play(a.animate.set_value(42), run_time=3.0, rate_func=linear)
+        self.play(a.animate.set_value(88), run_time=0.9, rate_func=linear)
         self.wait(0.3)
 
-        self.next_section("the new way")
+        self.next_section("Earth")
         bar_b, num_b = always_redraw(lambda: bar(-1.65, b, TEAL)), always_redraw(lambda: reading(-1.65, b, TEAL))
         self.add(bar_b, num_b)
-        self.play(b.animate.set_value(6), run_time=0.9, rate_func=linear)
-        tag = pill("7x sooner").scale(1.3).move_to([3.9, -2.03, 0])
+        self.play(b.animate.set_value(365), run_time=3.0, rate_func=linear)
+        tag = pill("about 4x longer").move_to([4.0, -2.03, 0])
         self.play(FadeIn(tag, scale=1.4), run_time=0.6)
         self.wait(0.6)

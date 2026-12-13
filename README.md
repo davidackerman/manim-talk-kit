@@ -14,6 +14,20 @@ and slides with buttons and sliders.
    short video and saves the frame it ends on.
 3. The deck plays one step per key press and holds on that frame until the next press.
 
+## Interactive slides
+
+A slide can be a small program in the same look as the clips: a `<canvas>` and a few lines of script.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#pick"><img src="looks/interactive/pick.gif" alt="Buttons" width="100%"></a><br><b>Buttons</b> that switch the picture</td>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#slide"><img src="looks/interactive/slide.gif" alt="A slider" width="100%"></a><br><b>A slider</b> that sets a threshold, with a live count</td>
+<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#prisms"><img src="looks/interactive/prisms.gif" alt="Tiles" width="100%"></a><br><b>Tiles</b> whose motion and amount you pick</td>
+</tr>
+</table>
+
+Click one to try it.
+
 ## Styles
 
 These three are samples, not the limit: the deck plays any clip, so an animation can look like
@@ -93,20 +107,6 @@ examples are about image data. Scenes in `scenes/example_*.py`, with helpers for
 
 A new style is a new scene file in plain Manim, plus a few lines of CSS for the slide's ground
 colour and fonts. [LOOKS.md](LOOKS.md) says how.
-
-## Interactive slides
-
-A slide can also be a small program in the same look: a `<canvas>` and a few lines of script.
-
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#pick"><img src="looks/interactive/pick.gif" alt="Buttons" width="100%"></a><br><b>Buttons</b> that switch the picture</td>
-<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#slide"><img src="looks/interactive/slide.gif" alt="A slider" width="100%"></a><br><b>A slider</b> that sets a threshold, with a live count</td>
-<td width="33%" valign="top"><a href="https://davidackerman.github.io/manim-talk-kit/deck/#prisms"><img src="looks/interactive/prisms.gif" alt="Tiles" width="100%"></a><br><b>Tiles</b> whose motion and amount you pick</td>
-</tr>
-</table>
-
-Click one to try it.
 
 ## Quick start
 
