@@ -21,7 +21,7 @@ anything Manim can draw. Every picture below is a slide in the example deck.
 
 ### The usual Manim style
 
-Coloured shapes, smooth curves, LaTeX lettering, moving cameras and 3-D, as in 3Blue1Brown's
+Coloured shapes, smooth curves, LaTeX lettering, moving cameras, 3-D and simulations, as in 3Blue1Brown's
 videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX install.
 
 <table>
@@ -34,6 +34,11 @@ videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX instal
 <td width="33%" valign="top"><img src="looks/gallery/classic_fourier.gif" alt="Waves that add up" width="100%"><br><b>Waves that add up</b>: sines to a square wave, then circles on circles drawing a curve</td>
 <td width="33%" valign="top"><img src="looks/gallery/classic_surface.gif" alt="A surface in 3-D" width="100%"><br><b>A surface in 3-D</b>: the camera goes round it, a point rolls downhill</td>
 <td width="33%" valign="top"><img src="looks/gallery/classic_sphere.gif" alt="Four points on a sphere" width="100%"><br><b>Four points on a sphere</b>: the solid they span, the camera going round</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="looks/gallery/classic_pendulum.gif" alt="A double pendulum" width="100%"><br><b>A double pendulum</b>: a simulation, then a second one started almost the same</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_field.gif" alt="A flow" width="100%"><br><b>A flow</b>: a vector field, then points carried along it</td>
+<td width="33%" valign="top"><img src="looks/gallery/classic_galton.gif" alt="Chance adds up" width="100%"><br><b>Chance adds up</b>: balls through rows of pegs, piling into a bell curve</td>
 </tr>
 </table>
 
@@ -162,7 +167,7 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | File | What it gives |
 |---|---|
 | `render_steps.py` | renders a scene into what the deck plays: `step_00.png`, then `step_NN.mp4` and `step_NN.png` for each step |
-| `classic.py` | the usual Manim style: six scenes |
+| `classic.py` | the usual Manim style: nine scenes |
 | `explainer.py` | the explainer style: two scenes and its helpers (`words`, `mono`, `pill`, `panel`, `icon`) |
 | `example_*.py` | the plotter style: thirteen scenes |
 | `plot_look.py`, `schematic.py`, `graphs.py`, `solids.py`, `pictures.py` | plotter helpers: lettering and plot frames, boxes and arrows, timing bars, oblique boxes, image data ([AGENTS.md](AGENTS.md) lists each function) |

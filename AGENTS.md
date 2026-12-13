@@ -21,7 +21,7 @@ python render_steps.py my_scene.py MyScene ../deck/steps/my_scene           # 10
 
 Pick the style first (see [LOOKS.md](LOOKS.md)) and start from its examples:
 
-- the usual Manim style (coloured shapes, LaTeX, 3-D): `classic.py`; slide `data-look="classic"`
+- the usual Manim style (coloured shapes, LaTeX, 3-D, simulations): `classic.py`; slide `data-look="classic"`
 - an explainer-video style (navy, teal, panels, a lit stage row): `explainer.py`; slide
   `data-look="explainer"`
 - a 1960s plotter style (white line on black, image data): `example_*.py` and the helpers; no

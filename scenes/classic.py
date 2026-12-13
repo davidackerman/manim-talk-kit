@@ -1,5 +1,5 @@
 """Scenes in the usual Manim style, the one 3Blue1Brown's videos have: coloured filled shapes,
-smooth curves, LaTeX lettering, moving cameras and 3-D. Needs a LaTeX install.
+smooth curves, LaTeX lettering, moving cameras, 3-D and simulations. Needs a LaTeX install.
 
     python render_steps.py classic.py ClassicGraph ../deck/steps/classic_graph
     python render_steps.py classic.py ClassicTransform ../deck/steps/classic_transform
@@ -7,6 +7,9 @@ smooth curves, LaTeX lettering, moving cameras and 3-D. Needs a LaTeX install.
     python render_steps.py classic.py ClassicFourier ../deck/steps/classic_fourier
     python render_steps.py classic.py ClassicSurface ../deck/steps/classic_surface
     python render_steps.py classic.py ClassicSphere ../deck/steps/classic_sphere
+    python render_steps.py classic.py ClassicPendulum ../deck/steps/classic_pendulum
+    python render_steps.py classic.py ClassicField ../deck/steps/classic_field
+    python render_steps.py classic.py ClassicGalton ../deck/steps/classic_galton
 
 As everywhere in this kit, each ``self.next_section`` is one key press in the deck, and the top
 fifth of the frame is left for the slide's title.
@@ -257,3 +260,172 @@ class ClassicSphere(ThreeDScene):
         self.next_section("round it")
         self.move_camera(theta=80 * DEGREES, run_time=5.0)
         self.wait(0.5)
+
+
+class ClassicPendulum(Scene):
+    """A simulation: a double pendulum, then a second one started a hundredth of a radian away."""
+
+    def construct(self):
+        g, dt, T = 9.8, 1 / 600, 11.0
+
+        def step(s):
+            a, b, wa, wb = s
+            d = a - b
+            den = 3 - np.cos(2 * d)
+            return np.array([
+                wa, wb,
+                (-3 * g * np.sin(a) - g * np.sin(a - 2 * b) - 2 * np.sin(d) * (wb**2 + wa**2 * np.cos(d))) / den,
+                2 * np.sin(d) * (2 * wa**2 + 2 * g * np.cos(a) + wb**2 * np.cos(d)) / den,
+            ])
+
+        def solve(a0):
+            s, out = np.array([a0, 2.2, 0.0, 0.0]), []
+            for _ in range(int(T / dt) + 1):
+                out.append(s[:2].copy())
+                k1 = step(s); k2 = step(s + dt / 2 * k1); k3 = step(s + dt / 2 * k2); k4 = step(s + dt * k3)
+                s = s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            return np.array(out)
+
+        pivot, L = np.array([0, 0.2, 0]), 1.6
+        t = ValueTracker(0)
+
+        def joints(sol, time):
+            a, b = sol[min(int(time / dt), len(sol) - 1)]
+            p1 = pivot + L * np.array([np.sin(a), -np.cos(a), 0])
+            return p1, p1 + L * np.array([np.sin(b), -np.cos(b), 0])
+
+        def pendulum(sol, colour):
+            def arms():
+                p1, p2 = joints(sol, t.get_value())
+                return VGroup(Line(pivot, p1, stroke_width=5), Line(p1, p2, stroke_width=5),
+                              Dot(p1, radius=0.09), Dot(p2, radius=0.13, color=colour)).set_z_index(2)
+
+            def trail():
+                now = t.get_value()
+                pts = [joints(sol, s)[1] for s in np.arange(max(0, now - 2.5), now + 1e-9, 1 / 120)]
+                line = VMobject(stroke_color=colour, stroke_width=3)
+                if len(pts) > 1:
+                    line.set_points_smoothly(pts) if len(pts) < 4 else line.set_points_as_corners(pts)
+                return line
+
+            return always_redraw(trail), always_redraw(arms)
+
+        one = solve(2.0)
+        two = solve(2.01)
+        trail1, arms1 = pendulum(one, BLUE)
+
+        self.next_section("one pendulum")
+        self.play(FadeIn(Dot(pivot, radius=0.07, color=GREY).set_z_index(3)), FadeIn(arms1), run_time=0.8)
+        self.add(trail1)
+        self.play(t.animate.set_value(6), run_time=6, rate_func=linear)
+
+        self.next_section("a second one, almost the same")
+        self.play(t.animate.set_value(0), run_time=1.2)
+        trail2, arms2 = pendulum(two, YELLOW)
+        note = MathTex(r"\Delta\theta = 0.01", color=YELLOW).move_to(RIGHT * 5.0 + DOWN * 0.2)
+        self.add(trail2, arms2, trail1, arms1)
+        self.play(Write(note), run_time=0.8)
+        self.play(t.animate.set_value(10.5), run_time=10.5, rate_func=linear)
+        self.wait(0.3)
+
+
+class ClassicField(Scene):
+    """A simulation: a vector field as arrows, then points carried along it."""
+
+    def construct(self):
+        def flow(p):
+            y = p[1] + 0.7
+            return np.array([y, -np.sin(p[0] * 1.2) - 0.25 * y, 0])
+
+        field = ArrowVectorField(flow, x_range=[-6.3, 6.3, 0.7], y_range=[-3.3, 1.9, 0.65], length_func=lambda n: 0.5 * sigmoid(n))
+
+        self.next_section("a field")
+        self.play(LaggedStartMap(FadeIn, field, lag_ratio=0.004), run_time=2.0)
+        self.wait(0.4)
+
+        self.next_section("points carried along it")
+        rng = np.random.default_rng(3)
+        dots = VGroup(*[Dot([x, y, 0], radius=0.07, color=YELLOW) for x, y in zip(rng.uniform(-6, 6, 36), rng.uniform(-3.1, 1.7, 36))])
+        trails = VGroup(*[TracedPath(d.get_center, stroke_color=YELLOW, stroke_width=2.5, dissipating_time=0.9) for d in dots])
+        self.play(field.animate.set_opacity(0.35), FadeIn(dots, scale=0.5), run_time=0.8)
+        self.add(trails)
+
+        def move(m, dt):
+            for d in m:
+                p = d.get_center()
+                for _ in range(4):
+                    p = p + flow(p) * dt / 4 * 0.9
+                d.move_to(p)
+
+        dots.add_updater(move)
+        self.wait(8)
+        dots.remove_updater(move)
+        self.wait(0.3)
+
+
+class ClassicGalton(Scene):
+    """A simulation: balls fall through rows of pegs and pile up as a bell curve."""
+
+    def construct(self):
+        rows, n, dx, dy, top, floor = 8, 200, 0.62, 0.4, 1.7, -3.6
+        hop, gap, fall, per, pitch = 0.16, 0.04, 0.55, 4, 0.135
+        rng = np.random.default_rng(138)
+
+        pegs = VGroup(*[Dot([(i - r / 2) * dx, top - r * dy, 0], radius=0.05, color=GREY_B) for r in range(rows) for i in range(r + 1)])
+        walls = VGroup(*[Line([(k - rows / 2 - 0.5) * dx, floor, 0], [(k - rows / 2 - 0.5) * dx, top - rows * dy + 0.1, 0], stroke_width=2, color=GREY)
+                         for k in range(rows + 2)], Line([-(rows / 2 + 0.5) * dx, floor, 0], [(rows / 2 + 0.5) * dx, floor, 0], stroke_width=2, color=GREY))
+
+        counts, paths = np.zeros(rows + 1, int), []
+        for k in range(n):
+            xs = np.concatenate([[0.0], np.cumsum(rng.choice([-0.5, 0.5], rows))]) * dx
+            b = int(round(xs[-1] / dx + rows / 2))
+            c = counts[b]; counts[b] += 1
+            rest = np.array([xs[-1] + (c % per - (per - 1) / 2) * pitch, floor + 0.08 + (c // per) * pitch, 0])
+            paths.append((k * gap, xs, rest))
+
+        def place(k, now):
+            start, xs, rest = paths[k]
+            tau = now - start
+            if tau < 0:
+                return None
+            r = int(tau / hop)
+            if r < rows:
+                u = tau / hop - r
+                return np.array([xs[r] + (xs[r + 1] - xs[r]) * u, top + 0.12 - (r + u) * dy + 0.12 * 4 * u * (1 - u), 0])
+            u = min(1.0, (tau - rows * hop) / fall)
+            leave = np.array([xs[-1], top + 0.12 - rows * dy, 0])
+            return leave + (rest - leave) * np.array([u, u * u, 0])
+
+        t = ValueTracker(0)
+        balls = VGroup(*[Dot(radius=0.06, color=BLUE_C) for _ in range(n)])
+
+        def update(m):
+            now = t.get_value()
+            for k, d in enumerate(m):
+                p = place(k, now)
+                d.set_opacity(0 if p is None else 1)
+                if p is not None:
+                    d.move_to(p)
+
+        update(balls)
+        balls.add_updater(update)
+
+        self.next_section("pegs")
+        self.play(FadeIn(pegs, lag_ratio=0.05), Create(walls), run_time=1.5)
+        self.add(balls)
+        self.wait(0.3)
+
+        self.next_section("balls fall, left or right at each peg")
+        end = (n - 1) * gap + rows * hop + fall
+        self.play(t.animate.set_value(end), run_time=end, rate_func=linear)
+        balls.remove_updater(update)
+        self.wait(0.3)
+
+        self.next_section("the pile is a bell curve")
+        sd = np.sqrt(rows) / 2 * dx
+        bell = FunctionGraph(lambda x: floor + 0.08 + n * dx * np.exp(-x * x / (2 * sd * sd)) / (sd * np.sqrt(2 * np.pi)) / per * pitch,
+                             x_range=[-(rows / 2 + 0.5) * dx, (rows / 2 + 0.5) * dx], color=YELLOW, stroke_width=5)
+        law = MathTex(r"\frac{1}{\sigma\sqrt{2\pi}}\,e^{-x^2/2\sigma^2}", color=YELLOW).move_to(RIGHT * 4.8 + DOWN * 1.6)
+        self.play(Create(bell), run_time=1.4)
+        self.play(Write(law), run_time=1.0)
+        self.wait(0.6)

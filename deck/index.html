@@ -266,6 +266,27 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 <aside hidden>scenes/classic.py, ClassicSphere. A translucent sphere, the solid four points span, and the camera going round.</aside>
 </section>
 
+<section id="classic_pendulum" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">A double pendulum</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicPendulum. A simulation solved in the scene; the second pendulum starts a hundredth of a radian away.</aside>
+</section>
+
+<section id="classic_field" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">A flow</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicField. A vector field as arrows, then points carried along it, each leaving a short trail.</aside>
+</section>
+
+<section id="classic_galton" class="clipslide" data-look="classic">
+<video class="clipimg" muted playsinline preload="auto"></video>
+<h2 class="steptitle">Chance adds up</h2>
+<p class="says"></p>
+<aside hidden>scenes/classic.py, ClassicGalton. 200 balls go left or right at each of eight rows of pegs; the piles follow the bell curve.</aside>
+</section>
+
 <section id="style_explainer" class="cov" data-look="explainer">
 <h1>An explainer-video style</h1>
 <p class="lead">A navy ground, solid panels, one teal for what is being talked about, stages across the top with the current one lit.</p>
@@ -402,99 +423,112 @@ section canvas,section img.pick{display:block;border:3px solid var(--fg);backgro
 //   at    seconds into the step at which the caption appears (default: at once)
 const STEPS = {
   clip: [
-    {clip: 'steps/example/step_01.mp4?v=17', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
-    {clip: 'steps/example/step_02.mp4?v=17', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
+    {clip: 'steps/example/step_01.mp4?v=18', pre: 'Before the first press the slide holds the first frame.', says: 'When the arrow shows at the bottom right, press again.'},
+    {clip: 'steps/example/step_02.mp4?v=18', says: 'This slide shows its progress along the bottom. Drag the bar to scroll through it.', at: 0.8},
   ],
   schematic: [
-    {clip: 'steps/schematic/step_01.mp4?v=17', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
-    {clip: 'steps/schematic/step_02.mp4?v=17', says: 'A new threshold. The slow stage does not run again.'},
+    {clip: 'steps/schematic/step_01.mp4?v=18', pre: 'Three stages, nothing computed yet.', says: 'Every stage runs once.'},
+    {clip: 'steps/schematic/step_02.mp4?v=18', says: 'A new threshold. The slow stage does not run again.'},
   ],
   timeline: [
-    {clip: 'steps/timeline/step_01.mp4?v=17', says: ''},
-    {clip: 'steps/timeline/step_02.mp4?v=17', says: ''},
-    {clip: 'steps/timeline/step_03.mp4?v=17', says: 'A step needs no caption when the picture says it.'},
+    {clip: 'steps/timeline/step_01.mp4?v=18', says: ''},
+    {clip: 'steps/timeline/step_02.mp4?v=18', says: ''},
+    {clip: 'steps/timeline/step_03.mp4?v=18', says: 'A step needs no caption when the picture says it.'},
   ],
   solid: [
-    {clip: 'steps/solid/step_01.mp4?v=17', says: 'Image data on the front, the top and the side.'},
-    {clip: 'steps/solid/step_02.mp4?v=17', says: 'Cut into blocks.'},
-    {clip: 'steps/solid/step_03.mp4?v=17', says: 'Pulled apart, each block shows its own three faces.'},
-    {clip: 'steps/solid/step_04.mp4?v=17', says: 'The blocks being worked on are hatched all over.'},
-    {clip: 'steps/solid/step_05.mp4?v=17', says: 'The same data, drawn as outlines.'},
+    {clip: 'steps/solid/step_01.mp4?v=18', says: 'Image data on the front, the top and the side.'},
+    {clip: 'steps/solid/step_02.mp4?v=18', says: 'Cut into blocks.'},
+    {clip: 'steps/solid/step_03.mp4?v=18', says: 'Pulled apart, each block shows its own three faces.'},
+    {clip: 'steps/solid/step_04.mp4?v=18', says: 'The blocks being worked on are hatched all over.'},
+    {clip: 'steps/solid/step_05.mp4?v=18', says: 'The same data, drawn as outlines.'},
   ],
   volume: [
-    {clip: 'steps/volume/step_01.mp4?v=17', says: ''},
-    {clip: 'steps/volume/step_02.mp4?v=17', says: 'Planes come off the front, one at a time.'},
+    {clip: 'steps/volume/step_01.mp4?v=18', says: ''},
+    {clip: 'steps/volume/step_02.mp4?v=18', says: 'Planes come off the front, one at a time.'},
   ],
   drawn: [
-    {clip: 'steps/drawn/step_01.mp4?v=17', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
+    {clip: 'steps/drawn/step_01.mp4?v=18', pre: 'Two drawn outlines of one band: fixed solid, moving dashed.', says: 'One press: a rigid fit, a coarse solve, then block fits where the view is.'},
   ],
   deform: [
-    {clip: 'steps/deform/step_01.mp4?v=17', says: 'Two images that do not line up.'},
-    {clip: 'steps/deform/step_02.mp4?v=17', says: 'The arrows of the deformation, then the tissue moves along them.'},
+    {clip: 'steps/deform/step_01.mp4?v=18', says: 'Two images that do not line up.'},
+    {clip: 'steps/deform/step_02.mp4?v=18', says: 'The arrows of the deformation, then the tissue moves along them.'},
   ],
   search: [
-    {clip: 'steps/search/step_01.mp4?v=17', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
+    {clip: 'steps/search/step_01.mp4?v=18', pre: 'A block, and a window to look for it in.', says: 'Every offset is scored. The ring marks the best so far.'},
   ],
   scroll: [
-    {clip: 'steps/scroll/step_01.mp4?v=17', says: 'One number per slice, a threshold, and the slices past it.'},
-    {clip: 'steps/scroll/step_02.mp4?v=17', says: 'The cursor follows the slice shown.'},
+    {clip: 'steps/scroll/step_01.mp4?v=18', says: 'One number per slice, a threshold, and the slices past it.'},
+    {clip: 'steps/scroll/step_02.mp4?v=18', says: 'The cursor follows the slice shown.'},
   ],
   zoom: [
-    {clip: 'steps/zoom/step_01.mp4?v=17', says: 'A box 100 pixels wide in an image of 1600.'},
-    {clip: 'steps/zoom/step_02.mp4?v=17', says: ''},
+    {clip: 'steps/zoom/step_01.mp4?v=18', says: 'A box 100 pixels wide in an image of 1600.'},
+    {clip: 'steps/zoom/step_02.mp4?v=18', says: ''},
   ],
   turn: [
-    {clip: 'steps/turn/step_01.mp4?v=17', says: ''},
+    {clip: 'steps/turn/step_01.mp4?v=18', says: ''},
   ],
   classic_graph: [
-    {clip: 'steps/classic_graph/step_01.mp4?v=17', says: 'A curve.'},
-    {clip: 'steps/classic_graph/step_02.mp4?v=17', says: 'Rectangles under it, thinner each time.'},
-    {clip: 'steps/classic_graph/step_03.mp4?v=17', says: 'The area.'},
+    {clip: 'steps/classic_graph/step_01.mp4?v=18', says: 'A curve.'},
+    {clip: 'steps/classic_graph/step_02.mp4?v=18', says: 'Rectangles under it, thinner each time.'},
+    {clip: 'steps/classic_graph/step_03.mp4?v=18', says: 'The area.'},
   ],
   classic_transform: [
-    {clip: 'steps/classic_transform/step_01.mp4?v=17', says: 'The plane and its two basis vectors.'},
-    {clip: 'steps/classic_transform/step_02.mp4?v=17', says: 'A shear.'},
-    {clip: 'steps/classic_transform/step_03.mp4?v=17', says: 'Then a quarter turn.'},
+    {clip: 'steps/classic_transform/step_01.mp4?v=18', says: 'The plane and its two basis vectors.'},
+    {clip: 'steps/classic_transform/step_02.mp4?v=18', says: 'A shear.'},
+    {clip: 'steps/classic_transform/step_03.mp4?v=18', says: 'Then a quarter turn.'},
   ],
   classic_network: [
-    {clip: 'steps/classic_network/step_01.mp4?v=17', says: 'Layers of neurons, joined by weights.'},
-    {clip: 'steps/classic_network/step_02.mp4?v=17', says: 'A signal passes through.'},
-    {clip: 'steps/classic_network/step_03.mp4?v=17', says: 'The strongest output.'},
+    {clip: 'steps/classic_network/step_01.mp4?v=18', says: 'Layers of neurons, joined by weights.'},
+    {clip: 'steps/classic_network/step_02.mp4?v=18', says: 'A signal passes through.'},
+    {clip: 'steps/classic_network/step_03.mp4?v=18', says: 'The strongest output.'},
   ],
   classic_fourier: [
-    {clip: 'steps/classic_fourier/step_01.mp4?v=17', says: 'One sine wave.'},
-    {clip: 'steps/classic_fourier/step_02.mp4?v=17', says: 'More of them, added up.'},
-    {clip: 'steps/classic_fourier/step_03.mp4?v=17', says: 'Circles turning on circles draw a curve.'},
+    {clip: 'steps/classic_fourier/step_01.mp4?v=18', says: 'One sine wave.'},
+    {clip: 'steps/classic_fourier/step_02.mp4?v=18', says: 'More of them, added up.'},
+    {clip: 'steps/classic_fourier/step_03.mp4?v=18', says: 'Circles turning on circles draw a curve.'},
   ],
   classic_surface: [
-    {clip: 'steps/classic_surface/step_01.mp4?v=17', says: 'A surface.'},
-    {clip: 'steps/classic_surface/step_02.mp4?v=17', says: 'The camera goes round it.'},
-    {clip: 'steps/classic_surface/step_03.mp4?v=17', says: 'A point rolls downhill.'},
+    {clip: 'steps/classic_surface/step_01.mp4?v=18', says: 'A surface.'},
+    {clip: 'steps/classic_surface/step_02.mp4?v=18', says: 'The camera goes round it.'},
+    {clip: 'steps/classic_surface/step_03.mp4?v=18', says: 'A point rolls downhill.'},
   ],
   classic_sphere: [
-    {clip: 'steps/classic_sphere/step_01.mp4?v=17', says: 'A sphere.'},
-    {clip: 'steps/classic_sphere/step_02.mp4?v=17', says: 'Four points on it, and the solid they span.'},
-    {clip: 'steps/classic_sphere/step_03.mp4?v=17', says: 'The camera goes round it.'},
+    {clip: 'steps/classic_sphere/step_01.mp4?v=18', says: 'A sphere.'},
+    {clip: 'steps/classic_sphere/step_02.mp4?v=18', says: 'Four points on it, and the solid they span.'},
+    {clip: 'steps/classic_sphere/step_03.mp4?v=18', says: 'The camera goes round it.'},
+  ],
+  classic_pendulum: [
+    {clip: 'steps/classic_pendulum/step_01.mp4?v=18', says: 'A double pendulum, simulated.'},
+    {clip: 'steps/classic_pendulum/step_02.mp4?v=18', says: 'A second one, started a hundredth of a radian away.'},
+  ],
+  classic_field: [
+    {clip: 'steps/classic_field/step_01.mp4?v=18', says: 'A field: an arrow at every point.'},
+    {clip: 'steps/classic_field/step_02.mp4?v=18', says: 'Points carried along it.'},
+  ],
+  classic_galton: [
+    {clip: 'steps/classic_galton/step_01.mp4?v=18', says: 'Rows of pegs.'},
+    {clip: 'steps/classic_galton/step_02.mp4?v=18', says: 'Each ball goes left or right at every peg.'},
+    {clip: 'steps/classic_galton/step_03.mp4?v=18', says: 'The piles follow the bell curve.'},
   ],
   explainer_chain: [
-    {clip: 'steps/explainer_chain/step_01.mp4?v=17', says: ''},
-    {clip: 'steps/explainer_chain/step_02.mp4?v=17', says: ''},
-    {clip: 'steps/explainer_chain/step_03.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_chain/step_01.mp4?v=18', says: ''},
+    {clip: 'steps/explainer_chain/step_02.mp4?v=18', says: ''},
+    {clip: 'steps/explainer_chain/step_03.mp4?v=18', says: ''},
   ],
   explainer_compare: [
-    {clip: 'steps/explainer_compare/step_01.mp4?v=17', says: ''},
-    {clip: 'steps/explainer_compare/step_02.mp4?v=17', says: ''},
-    {clip: 'steps/explainer_compare/step_03.mp4?v=17', says: ''},
+    {clip: 'steps/explainer_compare/step_01.mp4?v=18', says: ''},
+    {clip: 'steps/explainer_compare/step_02.mp4?v=18', says: ''},
+    {clip: 'steps/explainer_compare/step_03.mp4?v=18', says: ''},
   ],
   deform3d: [
-    {clip: 'steps/deform3d/step_01.mp4?v=17', says: 'Two volumes that do not line up.'},
-    {clip: 'steps/deform3d/step_02.mp4?v=17', says: 'Arrows in 3-D, then applied, in one press.'},
+    {clip: 'steps/deform3d/step_01.mp4?v=18', says: 'Two volumes that do not line up.'},
+    {clip: 'steps/deform3d/step_02.mp4?v=18', says: 'Arrows in 3-D, then applied, in one press.'},
   ],
   viewer: [
-    {clip: 'steps/viewer/step_01.mp4?v=17', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
-    {clip: 'steps/viewer/step_02.mp4?v=17', says: 'Each is asked for, computed, and kept.'},
-    {clip: 'steps/viewer/step_03.mp4?v=17', says: 'The view pans. Two chunks are new.', at: 1.2},
-    {clip: 'steps/viewer/step_04.mp4?v=17', says: 'The view zooms in. A finer level is computed.', at: 1.2},
+    {clip: 'steps/viewer/step_01.mp4?v=18', pre: 'A chunked dataset, nothing computed.', says: 'A viewer looks at six chunks.'},
+    {clip: 'steps/viewer/step_02.mp4?v=18', says: 'Each is asked for, computed, and kept.'},
+    {clip: 'steps/viewer/step_03.mp4?v=18', says: 'The view pans. Two chunks are new.', at: 1.2},
+    {clip: 'steps/viewer/step_04.mp4?v=18', says: 'The view zooms in. A finer level is computed.', at: 1.2},
   ],
 };
 const LAST = 'end';  // id of the talk's last slide: the counter shows "n / its number"

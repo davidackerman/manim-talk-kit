@@ -13,6 +13,7 @@ filled shapes with gradients, smooth curves, LaTeX lettering, cameras that move,
 |---|---|---|
 | ![The area under a curve](looks/gallery/classic_graph.gif) | ![A matrix moves the plane](looks/gallery/classic_transform.gif) | ![A neural network](looks/gallery/classic_network.gif) |
 | ![Waves that add up](looks/gallery/classic_fourier.gif) | ![A surface in 3-D](looks/gallery/classic_surface.gif) | ![Four points on a sphere](looks/gallery/classic_sphere.gif) |
+| ![A double pendulum](looks/gallery/classic_pendulum.gif) | ![A flow](looks/gallery/classic_field.gif) | ![Chance adds up](looks/gallery/classic_galton.gif) |
 
 Good for mathematics and for anything where the shapes themselves are the subject. Needs a
 LaTeX install.
