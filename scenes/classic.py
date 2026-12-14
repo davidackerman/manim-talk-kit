@@ -1,5 +1,6 @@
 """Scenes in the usual Manim style, the one 3Blue1Brown's videos have: coloured filled shapes,
 smooth curves, LaTeX lettering, moving cameras, 3-D and simulations. Needs a LaTeX install.
+The subjects are familiar ones; the scenes were written for this kit, not copied from a video.
 
     python render_steps.py classic.py ClassicGraph ../deck/steps/classic_graph
     python render_steps.py classic.py ClassicTransform ../deck/steps/classic_transform

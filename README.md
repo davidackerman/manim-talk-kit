@@ -16,7 +16,8 @@ and slides with buttons and sliders.
 
 ## Interactive slides
 
-A slide can be a small program in the same look as the clips: a `<canvas>` and a few lines of script.
+A slide can also be a small program, drawn in the same look as the clips: a `<canvas>` and a
+few lines of script in the deck file.
 
 <table>
 <tr>
@@ -33,10 +34,15 @@ Click one to try it.
 These three are samples, not the limit: the deck plays any clip, so an animation can look like
 anything Manim can draw. Every picture below is a slide in the example deck.
 
+All the example scenes were written for this kit, and their data is made up. None is copied
+from a 3Blue1Brown video or from anyone else's code.
+
 ### The usual Manim style
 
-Coloured shapes, smooth curves, LaTeX lettering, moving cameras, 3-D and simulations, as in 3Blue1Brown's
-videos. Scenes in [`scenes/classic.py`](scenes/classic.py). Needs a LaTeX install.
+What Manim does out of the box, and the look of 3Blue1Brown's videos: coloured shapes, smooth
+curves, LaTeX lettering, moving cameras, 3-D and simulations. The subjects are familiar ones
+(an integral, a Fourier series, a double pendulum), drawn fresh in that style. Scenes in
+[`scenes/classic.py`](scenes/classic.py). Needs a LaTeX install.
 
 <table>
 <tr>
@@ -122,6 +128,8 @@ covers the system libraries. LaTeX is needed only for `classic.py`.
 The deck needs nothing installed: open `deck/index.html` in a browser. It works offline, and
 from a file; to share it, put the `deck` folder on any web server.
 
+### Keys
+
 | Key | Does |
 |---|---|
 | → ↓ space Enter, or a click | next step, line or slide |
@@ -152,11 +160,17 @@ The slide is 1920 × 1080 and scales to the window, so sizes in the CSS are slid
 in the script names the talk's last slide: the counter shows "n / its number", and slides after
 it are backup.
 
+### The progress bar (optional)
 
-A bar along the bottom shows how far a clip has played, and dragging it scrolls through the
-clip. It shows under the pointer; the class `progress` on a slide keeps it on screen.
+A bar along the bottom edge shows how far a clip has played, and dragging it scrolls through
+the clip. It is off by default: it appears only when the pointer is over the bottom edge. To
+keep it on screen for a slide, add the class `progress` to that slide. The example deck does
+this on one slide only.
 
 ## Make a clip
+
+Write a scene, starting from the example nearest to what you want. Each
+`self.next_section("...")` in it starts a step. Then render it:
 
 ```bash
 cd scenes
@@ -172,9 +186,9 @@ python render_steps.py example_scene.py Example ../deck/steps/example --draft  #
 | `example_*.py` | the plotter style: thirteen scenes |
 | `plot_look.py`, `schematic.py`, `graphs.py`, `solids.py`, `pictures.py` | plotter helpers: lettering and plot frames, boxes and arrows, timing bars, oblique boxes, image data ([AGENTS.md](AGENTS.md) lists each function) |
 
-Each `self.next_section("...")` in a scene starts a step.
-
-Then list the steps under the slide's id in `STEPS`:
+Then list the steps under the slide's id in `STEPS` in the deck file. `says` is the caption for
+a step, `pre` the caption before the first press, and `at` delays a caption by that many
+seconds:
 
 ```js
 const STEPS = {

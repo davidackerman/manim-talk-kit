@@ -8,6 +8,7 @@ example scenes to copy from. A fourth, used for narrated films, is shown as pict
 [`scenes/classic.py`](scenes/classic.py). What Manim does out of the box, and what
 3Blue1Brown's videos look like: a black ground, its own blues, teals, greens and yellows,
 filled shapes with gradients, smooth curves, LaTeX lettering, cameras that move, real 3-D.
+The scenes were written for this kit; none is copied from a 3Blue1Brown video.
 
 | | | |
 |---|---|---|
