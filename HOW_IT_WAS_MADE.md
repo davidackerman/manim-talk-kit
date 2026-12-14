@@ -126,9 +126,7 @@ fine one.
 
 ## More kinds of clip
 
-These came from going back through three sets of animations (the talk, an earlier pair of
-narrated films, and a set of slides about image-quality checks) and rebuilding the ones worth
-keeping on made-up data. Each is a scene in `example_extra.py`.
+Each is a scene in `example_extra.py`, on made-up data.
 
 | Kind | How |
 |---|---|
@@ -196,9 +194,6 @@ speech.
 The step, not the clock, ends the sentence: the slide holds on the last frame until the next
 press, so a slow sentence costs nothing. A pause inside a step cannot be fixed while speaking,
 so there are none.
-
-The narrated films ([below](#a-second-look-narrated-films)) go one further and take the length
-from the recorded sentence itself.
 
 ## The deck
 
@@ -305,24 +300,6 @@ tidied. Most are corrections after seeing a draft, which is where the look came 
 
 What worked: point at a reference, ask for a low-resolution draft, look at it, and say what is
 confusing in plain words. Ask for one change at a time when the change is about meaning.
-
-## A second look: narrated films
-
-An earlier pair of films used a different look (dark blue-grey panels, one amber highlight;
-pictures in [LOOKS.md](LOOKS.md)) and a narrator instead of a speaker. The method, in short:
-
-- **The recording is the clock.** The script is a list of sentences. Each is spoken by a
-  text-to-speech model ([Chatterbox](https://github.com/resemble-ai/chatterbox)) and its length is
-  written to a file. A scene plays a sentence, runs its animations, and holds until the sentence
-  ends. Rewording a line re-times the film.
-- **Cues inside a sentence** are fractions of its length, so a visual lands on the word that
-  names it even after a re-record.
-- **Subtitles** are written from the same script on every render.
-- **Check the sound.** Manim drops a sound without warning when it skips a cached animation. A
-  small script samples the audio under every subtitle and fails on silence.
-
-The voice in those films was cloned from a recording of a colleague. A cloned voice needs the
-speaker's consent wherever it is published, so no audio is in this folder.
 
 ## The title slide
 

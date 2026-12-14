@@ -1,7 +1,7 @@
 # Styles
 
 The deck plays any clip, so a talk can be in any style. Three are in this repository, each as
-example scenes to copy from. A fourth, used for narrated films, is shown as pictures.
+example scenes to copy from.
 
 ## The usual Manim style
 
@@ -57,34 +57,6 @@ talk about microscopy software, so its examples are about image data.
 | Fonts | Michroma (names), Courier Prime (numbers) |
 | Shapes | square corners, nothing filled, hatching for shading |
 | Highlight | none: a thicker line, or hatching |
-
-## Film
-
-Shown here as pictures only; its code is not in this repository. Made for a pair of narrated films about a registration pipeline. Dark blue-grey
-ground, rounded filled panels, one amber colour for whatever the film is talking about now. For
-a film that plays by itself with a narrator.
-
-| | |
-|---|---|
-| ![A grid of blocks over an image](looks/film/blocks.png) | ![A search window and a correlation surface](looks/film/search.png) |
-| ![Arrows coloured by confidence](looks/film/arrows.png) | ![Three passes side by side](looks/film/passes.png) |
-
-| | |
-|---|---|
-| Ground | `#10131a`; panels `#1b2030`, lit panel `#273049` |
-| Lettering | `#e6eaf2`, grey `#8a94a6` for secondary |
-| Highlight | amber `#f5b942` for the title and the thing in focus |
-| Good and bad | teal `#5eead4`, red `#fb7185` |
-| The two images | red `#e8556d`, green `#4ade80` |
-| Fonts | Ubuntu (text), Source Code Pro (numbers) |
-| Shapes | rounded panels, thick round-capped strokes |
-
-What it does that the plotter look does not: a title and two lines of explanation on every
-frame, a list of stages down the side with the current one lit, colour used to carry meaning
-(confidence, good, bad). It reads well without a speaker. With a speaker it is too many words.
-
-The images in these frames are synthetic, and the numbers on them are measured on that synthetic
-pair by the real matching code.
 
 ## Starting a new style
 
